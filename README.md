@@ -1,5 +1,19 @@
 # Nisibis — Mardin ve Nusaybin Keşif Rehberi
 
+**In English:** Nisibis is a free, gamified mobile city guide to **Mardin** and **Nusaybin** in
+southeastern Turkey, built with **Expo / React Native** for Android and iOS. The home screen is a
+quest-driven **map**: you see your live location, discover notable stops as markers, tap "take me
+there" or "done", and watch your tour completion climb as a percentage.
+
+Two cities live in one app. Each has its own stops, routes, quests, story and its own separate tour
+percentage, and switching between them never resets your progress. Everything runs **fully offline**
+from local JSON, with no backend and no account; progress is stored per city on the device. Every
+string is available in **Turkish, English and Arabic**.
+
+The full documentation below is in Turkish.
+
+---
+
 Mardin'i ve Nusaybin'i keşfetmek için **ücretsiz**, modern ve oyunlaştırılmış bir mobil şehir rehberi.
 Android ve iOS'ta çalışan bir **Expo / React Native** uygulamasıdır. Ana ekran, görev odaklı
 bir **haritadır**: canlı konumunu görür, önemli durakları işaretçi olarak keşfeder,
