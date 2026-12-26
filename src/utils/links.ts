@@ -6,20 +6,23 @@ export function mapsUrl(coord: LatLng): string {
   return `https://www.google.com/maps/search/?api=1&query=${coord.latitude},${coord.longitude}`;
 }
 
-/** Yürüyüş yol tarifi için Google Haritalar evrensel bağlantısı (web yedeği). */
-export function directionsUrl(coord: LatLng): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${coord.latitude},${coord.longitude}&travelmode=walking`;
+export type Travel = 'walking' | 'driving';
+
+/** Yol tarifi için Google Haritalar evrensel bağlantısı. */
+export function directionsUrl(coord: LatLng, travel: Travel): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${coord.latitude},${coord.longitude}&travelmode=${travel}`;
 }
 
 /**
- * Cihazın varsayılan harita uygulamasında yürüyüş yol tarifini açar.
+ * Cihazın varsayılan harita uygulamasında yol tarifini açar.
  * iOS'ta Apple Haritalar denenir; başarısız olursa veya diğer platformlarda
  * Google Haritalar evrensel bağlantısına düşülür.
  */
-export async function openDirections(coord: LatLng): Promise<void> {
-  const fallback = directionsUrl(coord);
+export async function openDirections(coord: LatLng, travel: Travel): Promise<void> {
+  const fallback = directionsUrl(coord, travel);
   const latlng = `${coord.latitude},${coord.longitude}`;
-  const primary = Platform.OS === 'ios' ? `http://maps.apple.com/?daddr=${latlng}&dirflg=w` : fallback;
+  const flag = travel === 'walking' ? 'w' : 'd';
+  const primary = Platform.OS === 'ios' ? `http://maps.apple.com/?daddr=${latlng}&dirflg=${flag}` : fallback;
   try {
     if (primary !== fallback) {
       const ok = await Linking.canOpenURL(primary);

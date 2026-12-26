@@ -1,4 +1,8 @@
+// Telefonlardaki Hermes'te Intl.PluralRules yoktur; bu olmadan Arapça çoğullar ve İngilizce sıra sayıları yanlış yazılır.
+import 'intl-pluralrules';
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getLocales } from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
@@ -11,32 +15,38 @@ function isSupported(code: string | null | undefined): code is AppLanguage {
   return !!code && (SUPPORTED_LANGUAGES as readonly string[]).includes(code);
 }
 
-function getDeviceLanguage(): AppLanguage {
-  // MVP: uygulama Türkçe başlar (İngilizce/Arapça sonra eklenecek).
-  return 'tr';
+/** Telefonun dili destekleniyorsa o, değilse İngilizce: yabancı misafir Türkçe ile karşılanmasın. */
+function deviceLanguage(): AppLanguage {
+  const code = getLocales()[0]?.languageCode;
+  if (isSupported(code)) return code;
+  return code === 'ku' ? 'tr' : 'en';
 }
 
 if (!i18n.isInitialized) {
-  i18n.use(initReactI18next).init({
+  void i18n.use(initReactI18next).init({
     resources: {
       tr: { translation: tr },
       en: { translation: en },
       ar: { translation: ar },
     },
-    lng: getDeviceLanguage(),
+    lng: deviceLanguage(),
     fallbackLng: 'tr',
     interpolation: { escapeValue: false },
     returnNull: false,
   });
 }
 
-/** Cihazda kayıtlı dil tercihini yükler (varsa). */
+/** Kayıtlı dil tercihini yükler. */
 export async function loadStoredLanguage(): Promise<void> {
   try {
-    const saved = await AsyncStorage.getItem(STORAGE_KEYS.language);
-    if (isSupported(saved) && saved !== i18n.language) {
-      await i18n.changeLanguage(saved);
-    }
+    const [saved, onboarded] = await Promise.all([
+      AsyncStorage.getItem(STORAGE_KEYS.language),
+      AsyncStorage.getItem(STORAGE_KEYS.onboardingComplete),
+    ]);
+    // Önceki sürüm dili hiç sormadan Türkçe açılırdı. Uygulamayı öyle kullanmış birinin
+    // dili güncellemeyle birlikte kendiliğinden değişmesin.
+    const next = isSupported(saved) ? saved : onboarded === 'true' ? 'tr' : null;
+    if (next && next !== i18n.language) await i18n.changeLanguage(next);
   } catch {
     // Sessizce yoksay.
   }

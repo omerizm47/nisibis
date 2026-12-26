@@ -15,7 +15,7 @@ import sharp from 'sharp';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const assetsDir = join(__dirname, '..', 'assets');
 
-/** Eight-pointed star points (cultural motif), matching src/components/Emblem.tsx. */
+/** Eight-pointed star points (cultural motif). */
 function star8(cx, cy, outer, inner) {
   const pts = [];
   for (let i = 0; i < 16; i++) {

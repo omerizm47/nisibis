@@ -1,0 +1,20 @@
+{
+  "mardin-ulu-camii": { "shift": [-5, 76], "near": [0, 0] },
+  "zinciriye-medresesi": { "shift": [-7, -9], "near": [-1, -7] },
+  "mardin-muzesi": { "shift": [21, -45], "near": [0, -35] },
+  "sakip-sabanci-kent-muzesi": { "shift": [0, -45], "near": [1, -49] },
+  "mardin-kalesi": { "shift": [0, -44], "near": [0, 0] },
+  "kirklar-kilisesi": { "shift": [1, -76], "near": [0, -3] },
+  "sehidiye-medresesi": { "shift": [-4, -39], "near": [0, 0] },
+  "latifiye-camii": { "shift": [-37, 58], "near": [-21, 13] },
+  "revakli-carsi": { "shift": [21, 39], "near": [0, 0] },
+  "abbaralar": { "shift": [-1, 46], "near": [-1, 36] },
+  "cumhuriyet-meydani": { "shift": [27, 61], "near": [39, 38] },
+  "mor-yakup-kilisesi": { "shift": [39, 18], "near": [35, 12] },
+  "zeynel-abidin-camii": { "shift": [-72, -56], "near": [-48, -31] },
+  "barsi-parki": { "shift": [5, -66], "near": [19, -44] },
+  "cagcag-deresi": { "shift": [0, 13], "near": [0, 0] },
+  "kultur-inanc-parki": { "shift": [-61, 16], "near": [-41, 33] },
+  "kacakcilar-carsisi": { "shift": [74, -23], "near": [4, 11] },
+  "guzel-ticaret": { "shift": [51, -65], "near": [25, 0] }
+}

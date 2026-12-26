@@ -13,6 +13,46 @@ export interface PlaceImage {
   sourceUrl: string;
 }
 
+/** Günün, bir mekana en çok yakışan bölümü. */
+export type VisitMoment = 'morning' | 'midday' | 'golden';
+
+/** Yapının tarihi. Kaynak yıl vermiyorsa yüzyıl yazılır; ikisi de yoksa alan hiç konmaz. */
+export interface PlaceEra {
+  year?: number;
+  century?: number;
+  /** Tarihin dayanağı: kitabe, yapım, kuruluş, tamamlanma ya da kaynaklardaki tarihleme. */
+  basis: 'inscription' | 'built' | 'founded' | 'completed' | 'dated';
+}
+
+/**
+ * Ziyareti planlamaya yarayan yapılandırılmış bilgiler. Hepsi aynı kaydın `history`,
+ * `tips` ve `safetyNotes` metinlerinden çıkarılır; metinde olmayan bir şey yazılmaz.
+ */
+export interface PlaceVisit {
+  era?: PlaceEra;
+  /** İçine girilemez, yalnızca dışarıdan görülür. */
+  exteriorOnly?: boolean;
+  /** İçine girilemeyen yerin en iyi göründüğü durak; yol tarifi oraya verilir. */
+  viewFrom?: string;
+  /** O durağa götüren düğmenin yazısı. */
+  viewLabel?: string;
+  /** Şehir merkezinden yürünmez, araç gerekir. */
+  byCar?: boolean;
+  /** Şehir saatiyle, "08:30" biçiminde. */
+  hours?: { open: string; close: string; lastEntry?: string };
+  /** Kapalı olduğu günler: 0 pazar .. 6 cumartesi. */
+  closedDays?: number[];
+  /** Açık ama çoğu yerin kapalı olduğu günler. */
+  quietDays?: number[];
+  best?: VisitMoment[];
+  modestDress?: boolean;
+  /** Kadın ziyaretçilerden başörtüsü beklenir. */
+  headscarf?: boolean;
+  shoesOff?: boolean;
+  /** İbadete açık: namaz ya da ayin sırasında gezilmez. */
+  worship?: 'mosque' | 'church';
+}
+
 /**
  * Turistik bir nokta (POI).
  *
@@ -30,6 +70,8 @@ export interface Place {
   name: string;
   slug: string;
   category: PlaceCategory;
+  /** Adın altında yazan: ne olduğu, birkaç sözcükle. */
+  what: string;
   shortDescription: string;
   longDescription: string;
   history: string;
@@ -49,6 +91,7 @@ export interface Place {
   approxLongitude: number | null;
   coordinatesVerified: boolean;
   estimatedVisitMinutes: number;
+  visit: PlaceVisit;
   tags: string[];
   isFeatured: boolean;
   sources: PlaceSource[];

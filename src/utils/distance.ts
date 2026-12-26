@@ -21,9 +21,14 @@ export function haversineDistance(a: LatLng, b: LatLng): number {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-/** Mesafeyi okunabilir biçime çevirir: "350 m" / "1.2 km". */
-export function formatDistance(meters: number): string {
+/** Mesafeyi dile göre yazar: "350 m", "1,2 km" (Türkçe), "1.2 km", "1.2 كم". */
+export function formatDistance(meters: number, language = 'tr'): string {
   if (!Number.isFinite(meters)) return '';
-  if (meters < 1000) return `${Math.round(meters)} m`;
-  return `${(meters / 1000).toFixed(1)} km`;
+  const arabic = language.startsWith('ar');
+  if (meters < 995) {
+    // GPS duyarlığı metreyi vermez; onluğa yuvarlamak daha dürüst.
+    return `${Math.max(10, Math.round(meters / 10) * 10)}\u00a0${arabic ? 'م' : 'm'}`;
+  }
+  const km = (meters / 1000).toFixed(meters < 9950 ? 1 : 0);
+  return `${language.startsWith('tr') ? km.replace('.', ',') : km}\u00a0${arabic ? 'كم' : 'km'}`;
 }

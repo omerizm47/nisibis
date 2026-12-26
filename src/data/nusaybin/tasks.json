@@ -1,101 +1,91 @@
 [
   {
     "id": "gorev-mor-yakup-oku",
-    "title": "Mor Yakup Kilisesi'ni keşfet",
-    "description": "Antik Nisibis'in simgesi Mor Yakup Kilisesi hakkında bilgi oku ve Nusaybin Okulu'nun mirasını öğren.",
+    "title": "Mor Yakup Kilisesi’ni gez",
+    "description": "Orta frizdeki Yunanca kitabeyi bul; yapının 359’da vaftizhane olarak yapıldığını söyler.",
     "relatedPoiId": "mor-yakup-kilisesi",
     "points": 10,
-    "category": "inanc-kultur",
-    "icon": "book-open-variant"
+    "category": "inanc-kultur"
   },
   {
     "id": "gorev-zeynel-abidin-ziyaret",
-    "title": "Zeynel Abidin Camii ve Türbesi'ni ziyaret et",
-    "description": "Kentin en önemli camisini ve türbe bölümünü saygıyla ziyaret et.",
+    "title": "Zeynel Abidin Camii ve Türbesi’ni ziyaret et",
+    "description": "Avludaki türbeler Zeynel Abidin ile kız kardeşi Zeyneb’e atfedilir. Sessizce gez.",
     "relatedPoiId": "zeynel-abidin-camii",
     "points": 15,
-    "category": "inanc-kultur",
-    "icon": "mosque"
+    "category": "inanc-kultur"
   },
   {
     "id": "gorev-kultur-inanc-parki",
-    "title": "Kültür İnanç Parkı rotasını tamamla",
-    "description": "Kültür İnanç Parkı'nda kısa bir yürüyüş yap ve dinlen.",
+    "title": "Kültür İnanç Parkı’nda mola ver",
+    "description": "Cami ile kiliseyi gezdikten sonra gölgeli yollarında biraz yürü.",
     "relatedPoiId": "kultur-inanc-parki",
     "points": 10,
-    "category": "park",
-    "icon": "tree"
+    "category": "park"
   },
   {
     "id": "gorev-kacakcilar-carsisi",
-    "title": "Kaçakçılar Çarşısı'nı gez",
-    "description": "Yerel esnafla sohbet et, yöresel ürünlere ve baharatlara göz at.",
+    "title": "Kaçakçılar Çarşısı’nı gez",
+    "description": "Baharatlara ve yöresel ürünlere bak, esnafla sohbet et.",
     "relatedPoiId": "kacakcilar-carsisi",
     "points": 10,
-    "category": "carsi",
-    "icon": "storefront"
+    "category": "carsi"
   },
   {
     "id": "gorev-guzel-zuccaciye-ziyaret",
-    "title": "Güzel Züccaciye'yi ziyaret et",
-    "description": "Çarşının köklü esnaflarından Güzel Züccaciye'ye uğra; bir bardak çay eşliğinde züccaciye tezgâhına göz at ve esnafa Nusaybin'in tarihini sor.",
+    "title": "Güzel Züccaciye’yi ziyaret et",
+    "description": "Çarşının köklü esnaflarından Güzel Züccaciye’ye uğra; bir bardak çay eşliğinde züccaciye tezgâhına göz at ve esnafa Nusaybin’in tarihini sor.",
     "relatedPoiId": "guzel-ticaret",
     "points": 10,
-    "category": "carsi",
-    "icon": "store"
+    "category": "carsi"
   },
   {
     "id": "gorev-mirra-kahve",
-    "title": "Yerel kahve (mırra) dene",
-    "description": "Yörenin geleneksel acı kahvesi mırrayı bir esnaf önerisiyle tat.",
+    "title": "Mırra iç",
+    "description": "Yörenin geleneksel acı kahvesi. Nerede içileceğini esnafa sor.",
     "relatedPoiId": null,
     "points": 10,
-    "category": "yemek-icecek",
-    "icon": "coffee"
+    "category": "yemek-icecek"
   },
   {
     "id": "gorev-badem-sekeri",
-    "title": "Badem şekeri veya yerel tatlı önerisini incele",
-    "description": "Yörenin tatlı mirası badem şekerini keşfet ve bir öneri not al.",
+    "title": "Badem şekeri ye",
+    "description": "Yörenin tatlısı. İyisi nerede, esnafa sor.",
     "relatedPoiId": null,
     "points": 10,
-    "category": "yerel-deneyim",
-    "icon": "candy"
+    "category": "yerel-deneyim"
   },
   {
     "id": "gorev-fotograf-noktasi",
-    "title": "Bir fotoğraf noktasında güzel bir kare yakala",
-    "description": "Çağ Çağ Deresi kıyısı gibi fotojenik bir noktada altın saatte fotoğraf çek.",
+    "title": "Çağ Çağ kıyısında fotoğraf çek",
+    "description": "En güzel ışık gün doğumunda ve gün batımında.",
     "relatedPoiId": "cagcag-deresi",
     "points": 10,
-    "category": "fotograf",
-    "icon": "camera"
+    "category": "fotograf"
   },
   {
     "id": "gorev-merkez-yuruyus",
-    "title": "Şehir merkezinde kısa yürüyüş rotasını tamamla",
-    "description": "Barış Parkı ve çevresinde ferah bir yürüyüş yap.",
+    "title": "Barış Parkı’nda yürü",
+    "description": "Ağaçlıklı yollarda kısa bir tur at, sonra bir banka otur.",
     "relatedPoiId": "barsi-parki",
     "points": 10,
-    "category": "park",
-    "icon": "walk"
+    "category": "park"
   },
   {
     "id": "gorev-beyazsu-mola",
-    "title": "Beyazsu'da doğa molası ver",
-    "description": "Şehir dışındaki Beyazsu'da yeşil vadiyi ve berrak suyu keşfet.",
+    "title": "Beyazsu’ya git",
+    "description": "Nusaybin-Midyat yolunda, şehrin dışında. Suyun kıyısında biraz yürü.",
     "relatedPoiId": "beyazsu",
     "points": 15,
-    "category": "park",
-    "icon": "pine-tree"
+    "category": "park"
   },
   {
     "id": "gorev-nisibis-tarih",
-    "title": "Antik Nisibis'in tarihini keşfet",
-    "description": "Nusaybin'in antik adı Nisibis'in çok katmanlı tarihini uygulamadan oku.",
+    "title": "Nisibis’in hikâyesini oku",
+    "description": "Nusaybin’in antik adı Nisibis’ti. Hikâyesi uygulamanın içinde.",
     "relatedPoiId": null,
+    "opens": "story",
     "points": 10,
-    "category": "tarihi",
-    "icon": "book"
+    "category": "tarihi"
   }
 ]

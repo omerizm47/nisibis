@@ -1,388 +1,162 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 
-import { CityEmblem, KilimBand, OrnamentDivider, PrimaryButton, ScreenHeader, StoneLattice } from '@/components';
-import { getPlaceById, useCity } from '@/hooks';
-import { colors, fontFamily, gradients, radius, spacing, typography } from '@/theme';
-import { withAlpha } from '@/utils/color';
-import type { MciName } from '@/utils/icons';
+import { PRINTS } from '@/art/print';
+import { CITY_NAMES, type CityName } from '@/brand/cityNames';
+import { Button, Cover, Section, TopBar, Txt } from '@/components';
+import { getPlaceById, useCity, useContent, useFrame, usePhase, useStatusBar } from '@/hooks';
+import { fonts, gutter, makeStyles, useTheme } from '@/theme';
 
-interface Block {
-  icon: MciName;
+interface Chapter {
   title: string;
   body: string;
   placeId?: string;
 }
 
-interface TimelineItem {
+interface Layer extends Chapter {
   year: string;
-  title: string;
-  body: string;
-  placeId?: string;
 }
 
-/** Tarih metnini o dönemin gezilebilir durağına bağlar. Mekan aktif şehirde yoksa hiç çizilmez. */
-function PlaceLink({ placeId }: { placeId?: string }) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const place = placeId ? getPlaceById(placeId) : undefined;
-  if (!place) return null;
-  return (
-    <Pressable
-      onPress={() => router.push(`/place/${place.id}`)}
-      accessibilityRole="link"
-      accessibilityLabel={t('checklist.goToPlace', { place: place.name })}
-      style={({ pressed }) => [styles.placeLink, pressed && styles.placeLinkPressed]}
-    >
-      <MaterialCommunityIcons name="map-marker-outline" size={13} color={colors.primary} />
-      <Text style={styles.placeLinkText} numberOfLines={2}>
-        {place.name}
-      </Text>
-    </Pressable>
-  );
-}
+/** Ebû Nüvâs'a atfedilen dize; nasîb (pay) ile Nasîbîn adının ses oyunu. */
+const VERSE = 'يا ليت حظي من الدنيا نصيبين';
 
 export default function StoryScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const router = useRouter();
-  const { city, cityId } = useCity();
+  const frame = useFrame();
+  const s = useStyles();
+  const phase = usePhase();
+  const { cityId } = useCity();
+  const { cityName } = useContent();
+  const scrollRef = useRef<ScrollView>(null);
+  useStatusBar('ground');
 
-  const s = (key: string) => t(`story.${cityId}.${key}`);
+  const say = (key: string) => t(`story.${cityId}.${key}`);
   const list = <T,>(key: string): T[] => {
     const raw = t(`story.${cityId}.${key}`, { returnObjects: true });
     return Array.isArray(raw) ? (raw as T[]) : [];
   };
-  const blocks = list<Block>('blocks');
-  const timeline = list<TimelineItem>('timeline');
-
-  // Dogrudan baglantiyla acildiginda yigin tek ekranliktir ve router.back() olu kalir.
-  const geriDon = () => (router.canGoBack() ? router.back() : router.dismissTo('/'));
+  // Bugün üstte. En eski iz ayrı ve daha geniş anlatılır.
+  const layers: Layer[] = [
+    ...list<Layer>('timeline').slice(1).reverse(),
+    { year: say('antiquityStat'), title: say('antiquityTitle'), body: say('antiquityBody') },
+  ];
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + spacing.xs }]}>
-      <ScreenHeader title={s('title')} onBack={geriDon} />
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.hero}>
-          <LinearGradient colors={gradients.hero} style={StyleSheet.absoluteFill} />
-          <StoneLattice patternId="story-hero-lattice" color={colors.clay} opacity={0.16} tile={34} />
-          <CityEmblem size={98} color={colors.primary} accent={colors.copper} style={styles.emblem} />
-          <Text style={styles.heroOverline}>{city.ancientName}</Text>
-          <Text style={styles.heroTitle}>{s('cardTitle')}</Text>
-          <KilimBand patternId="hero-kilim" color={colors.copper} accent={colors.primary} height={14} style={styles.heroKilim} />
+    <View style={s.screen}>
+      <TopBar title={cityName(cityId)} />
+      <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 34 }}>
+        <Cover
+          cityId={cityId}
+          phase={phase}
+          width={frame.width}
+          height={Math.round(frame.width * 0.62)}
+          focus={PRINTS[cityId].width * (cityId === 'mardin' ? 0.5 : 0.36)}
+        />
+        <View style={s.intro}>
+          <Txt v="display" heading>{say('cardTitle')}</Txt>
+          <Txt v="lead">{say('intro')}</Txt>
         </View>
 
-        <View style={styles.introWrap}>
-          <View style={styles.dropCap}>
-            <Text style={styles.dropCapText}>{s('intro').trim().charAt(0)}</Text>
-          </View>
-          <Text style={styles.introText}>{s('intro').trim().slice(1)}</Text>
-        </View>
-
-        <OrnamentDivider style={{ marginVertical: spacing.xs }} />
-
-        <Animated.View entering={FadeInDown.duration(320)} style={styles.antiquity}>
-          <StoneLattice patternId="antiquity-lattice" color={colors.copper} opacity={0.1} tile={32} />
-          <View style={styles.antiquityHeader}>
-            <MaterialCommunityIcons name="history" size={18} color={colors.primary} />
-            <Text style={styles.antiquityOverline}>{t('story.antiquityOverline')}</Text>
-          </View>
-          <Text style={styles.antiquityStat}>{s('antiquityStat')}</Text>
-          <Text style={styles.antiquityTitle}>{s('antiquityTitle')}</Text>
-          <Text style={styles.antiquityBody}>{s('antiquityBody')}</Text>
-        </Animated.View>
-
-        {blocks.map((b, i) => (
-          <Animated.View
-            key={b.title}
-            entering={FadeInDown.duration(320).delay(i * 90)}
-            style={styles.block}
-          >
-            <View style={styles.blockIcon}>
-              <MaterialCommunityIcons name={b.icon} size={22} color={colors.primary} />
+        <Section title={t('story.names')}>
+          <View style={s.ruled}>{CITY_NAMES[cityId].map((name) => <NameRow key={name.language} name={name} />)}</View>
+          {cityId === 'nusaybin' ? (
+            <View style={s.verse}>
+              <Txt v="title" c="accent">{VERSE}</Txt>
+              {i18n.language.startsWith('ar') ? null : <Txt v="read">{t('story.verse')}</Txt>}
+              <Txt v="small" c="ink3">{t('story.attributed')}</Txt>
             </View>
-            <View style={styles.blockBody}>
-              <Text style={styles.blockTitle}>{b.title}</Text>
-              <Text style={styles.blockText}>{b.body}</Text>
-              <PlaceLink placeId={b.placeId} />
-            </View>
-          </Animated.View>
+          ) : null}
+        </Section>
+
+        {list<Chapter>('blocks').map((chapter) => (
+          <Section key={chapter.title} title={chapter.title}>
+            <Txt v="read">{chapter.body}</Txt>
+            <PlaceLink placeId={chapter.placeId} />
+          </Section>
         ))}
 
-        {timeline.length > 0 ? (
-          <View style={styles.timeline}>
-            <Text style={styles.timelineTitle}>{t('story.timelineTitle')}</Text>
-            <View style={styles.timelineList}>
-              {timeline.map((item, i) => (
-                <Animated.View
-                  key={`${item.year}-${i}`}
-                  entering={FadeInDown.duration(300).delay(Math.min(i, 6) * 60)}
-                  style={styles.tlRow}
-                >
-                  <View style={styles.tlRail}>
-                    <View style={styles.tlNode}>
-                      <View style={styles.tlNodeInner} />
-                    </View>
-                    {i < timeline.length - 1 ? <View style={styles.tlLine} /> : null}
-                  </View>
-                  <View style={styles.tlContent}>
-                    <View style={styles.tlYearBadge}>
-                      <Text style={styles.tlYear}>{item.year}</Text>
-                    </View>
-                    <Text style={styles.tlTitle}>{item.title}</Text>
-                    <Text style={styles.tlBody}>{item.body}</Text>
-                    <PlaceLink placeId={item.placeId} />
-                  </View>
-                </Animated.View>
-              ))}
+        <View style={s.intro}>
+          <Txt v="display" heading>{say('title')}</Txt>
+          <Txt v="lead">{t('story.dig')}</Txt>
+        </View>
+        <View style={s.years}>
+          {layers.map((layer) => (
+            <View key={layer.year + layer.title} style={s.year}>
+              <Txt v="title" c="accent" style={s.digits}>{layer.year}</Txt>
+              <Txt v="name" heading>{layer.title}</Txt>
+              <Txt v="read">{layer.body}</Txt>
+              <PlaceLink placeId={layer.placeId} />
             </View>
-          </View>
-        ) : null}
-
-        <PrimaryButton
-          label={t('story.cta')}
-          icon="compass-outline"
-          onPress={geriDon}
-          style={styles.cta}
-        />
+          ))}
+          <Button label={t('story.back')} kind="link" onPress={() => scrollRef.current?.scrollTo({ y: 0, animated: true })} />
+        </View>
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    padding: spacing.lg,
-    gap: spacing.md,
-    paddingBottom: spacing.x3l,
-  },
-  hero: {
-    borderRadius: radius.x2l,
-    overflow: 'hidden',
-    paddingTop: spacing.xl,
-    paddingHorizontal: spacing.xl,
-    gap: spacing.sm,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.25),
-  },
-  emblem: {
-    marginBottom: spacing.xs,
-  },
-  heroKilim: {
-    alignSelf: 'stretch',
-    marginTop: spacing.md,
-    marginHorizontal: -spacing.xl,
-  },
-  introWrap: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    alignItems: 'flex-start',
-    paddingHorizontal: spacing.xs,
-  },
-  dropCap: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: withAlpha(colors.primary, 0.1),
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.4),
-  },
-  dropCapText: {
-    fontFamily: fontFamily.displayBold,
-    fontSize: 32,
-    lineHeight: 38,
-    color: colors.primary,
-  },
-  introText: {
-    ...typography.body,
-    color: colors.mutedText,
-    flex: 1,
-  },
-  heroIcon: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: withAlpha(colors.primary, 0.12),
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.3),
-    marginBottom: spacing.sm,
-  },
-  heroOverline: {
-    ...typography.overline,
-    color: colors.primary,
-    letterSpacing: 3,
-    textAlign: 'center',
-  },
-  heroTitle: {
-    ...typography.h1,
-    color: colors.text,
-    textAlign: 'center',
-  },
-  block: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.lg,
-  },
-  blockIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.cardAlt,
-  },
-  blockBody: {
-    flex: 1,
-    gap: spacing.xs,
-  },
-  blockTitle: {
-    ...typography.title,
-    color: colors.text,
-  },
-  blockText: {
-    ...typography.body,
-    color: colors.mutedText,
-  },
-  placeLink: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: 4,
-    minHeight: 32,
-    marginTop: spacing.xs,
-    paddingVertical: spacing.xs,
-    paddingHorizontal: spacing.sm,
-    borderRadius: radius.sm,
-    backgroundColor: withAlpha(colors.primary, 0.08),
-  },
-  placeLinkPressed: {
-    opacity: 0.85,
-  },
-  placeLinkText: {
-    ...typography.overline,
-    color: colors.primary,
-    flexShrink: 1,
-  },
-  cta: {
-    marginTop: spacing.sm,
-  },
-  antiquity: {
-    backgroundColor: colors.card,
-    borderRadius: radius.x2l,
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.25),
-    padding: spacing.lg,
-    gap: spacing.xs,
-    overflow: 'hidden',
-  },
-  antiquityHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  antiquityOverline: {
-    ...typography.overline,
-    color: colors.primary,
-    letterSpacing: 2,
-  },
-  antiquityStat: {
-    ...typography.h1,
-    color: colors.primary,
-    marginTop: spacing.xs,
-  },
-  antiquityTitle: {
-    ...typography.title,
-    color: colors.text,
-  },
-  antiquityBody: {
-    ...typography.body,
-    color: colors.mutedText,
-  },
-  timeline: {
-    gap: spacing.md,
-    marginTop: spacing.xs,
-  },
-  timelineTitle: {
-    ...typography.h2,
-    color: colors.text,
-  },
-  timelineList: {
-    marginTop: spacing.xs,
-  },
-  tlRow: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  tlRail: {
-    width: 18,
-    alignItems: 'center',
-  },
-  tlNode: {
-    width: 14,
-    height: 14,
-    borderRadius: 2,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '45deg' }],
-    marginTop: 5,
-  },
-  tlNodeInner: {
-    width: 5,
-    height: 5,
-    backgroundColor: colors.card,
-  },
-  tlLine: {
-    flex: 1,
-    width: 2,
-    backgroundColor: colors.border,
-    marginTop: 2,
-  },
-  tlContent: {
-    flex: 1,
-    paddingBottom: spacing.lg,
-    gap: 2,
-  },
-  tlYearBadge: {
-    alignSelf: 'flex-start',
-    backgroundColor: withAlpha(colors.primary, 0.12),
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    marginBottom: 2,
-  },
-  tlYear: {
-    ...typography.overline,
-    color: colors.primary,
-    letterSpacing: 1,
-  },
-  tlTitle: {
-    ...typography.title,
-    color: colors.text,
-  },
-  tlBody: {
-    ...typography.body,
-    color: colors.mutedText,
-  },
-});
+const NAME_SIZE = 30;
+
+function NameRow({ name }: { name: CityName }) {
+  const { t } = useTranslation();
+  const { c } = useTheme();
+  const s = useStyles();
+  const { outline } = name;
+  const k = NAME_SIZE / 100;
+  return (
+    <View style={s.name} accessible accessibilityLabel={`${t(`story.language.${name.language}`)}: ${name.text}`}>
+      <Txt v="small" c="ink3" style={s.language}>{t(`story.language.${name.language}`)}</Txt>
+      {outline ? (
+        <Svg
+          width={(outline.box[2] - outline.box[0]) * k}
+          height={(outline.box[3] - outline.box[1]) * k}
+          viewBox={`${outline.box[0]} ${outline.box[1]} ${outline.box[2] - outline.box[0]} ${outline.box[3] - outline.box[1]}`}
+        >
+          <Path d={outline.d} fill={c.ink} />
+        </Svg>
+      ) : (
+        <Txt v="title" style={s.nameText}>{name.text}</Txt>
+      )}
+    </View>
+  );
+}
+
+function PlaceLink({ placeId }: { placeId?: string }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const s = useStyles();
+  const { nameOf } = useContent();
+  const place = placeId ? getPlaceById(placeId) : undefined;
+  if (!place) return null;
+  return (
+    <Pressable
+      onPress={() => router.push(`/place/${place.id}`)}
+      hitSlop={6}
+      accessibilityRole="link"
+      accessibilityLabel={t('story.openPlace', { place: nameOf(place) })}
+      style={s.link}
+    >
+      <Txt v="uiStrong" c="accent" style={s.underlined}>{nameOf(place)}</Txt>
+    </Pressable>
+  );
+}
+
+const useStyles = makeStyles((c) => ({
+  screen: { flex: 1, backgroundColor: c.ground },
+  intro: { paddingHorizontal: gutter, paddingTop: 18, paddingBottom: 30, gap: 10 },
+  ruled: { borderTopWidth: 1.5, borderTopColor: c.ink },
+  name: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, borderBottomWidth: 1, borderBottomColor: c.line },
+  language: { width: 104 },
+  nameText: { fontFamily: fonts.strong, fontSize: NAME_SIZE - 2, lineHeight: 46 },
+  verse: { paddingTop: 16, gap: 4 },
+  years: { marginHorizontal: gutter },
+  year: { gap: 3, paddingTop: 12, paddingBottom: 22, borderTopWidth: 1.5, borderTopColor: c.ink },
+  digits: { fontVariant: ['lining-nums'] },
+  link: { alignSelf: 'flex-start', paddingTop: 4 },
+  underlined: { textDecorationLine: 'underline' },
+}));

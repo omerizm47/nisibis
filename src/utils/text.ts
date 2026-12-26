@@ -1,16 +1,19 @@
-/**
- * Yerel ayara duyarlı büyük harf dönüşümü.
- *
- * CSS `text-transform: uppercase` ve varsayılan `toUpperCase()`, Türkçe i/ı
- * kurallarını bilmez ve "Dil" → "DIL", "Gizlilik" → "GIZLILIK" gibi yanlış
- * sonuçlar üretir. Bu yardımcı Türkçe için i→İ ve ı→I dönüşümünü uygular.
- */
-export function upperLocale(value: string, language?: string): string {
-  const lang = (language ?? 'tr').split('-')[0];
-  if (lang === 'tr') {
-    return value.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase();
-  }
-  return value.toUpperCase();
+/** Bilgileri virgülle dizer, boş olanları atlar. Arapçanın virgülü ayrıdır. */
+export function commas(parts: readonly (string | null | undefined)[], language: string): string {
+  return parts.filter(Boolean).join(language.startsWith('ar') ? '، ' : ', ');
+}
+
+/** Bilgileri tek cümle gibi dizer: ilki büyük harfle başlar, ötekiler küçükle. Türkçenin i'si ayrı büyür. */
+export function phrase(parts: readonly (string | null | undefined)[], language: string): string {
+  const tr = language.startsWith('tr');
+  const upper = (ch: string) => (tr && ch === 'i' ? 'İ' : ch.toUpperCase());
+  const lower = (ch: string) => (tr && ch === 'İ' ? 'i' : tr && ch === 'I' ? 'ı' : ch.toLowerCase());
+  return commas(parts.filter(Boolean).map((p, i) => (i ? lower : upper)(p![0]) + p!.slice(1)), language);
+}
+
+/** Veride "08:30" yazan saati dile göre yazar: Türkçede "08.30". */
+export function localClock(clock: string, language?: string): string {
+  return (language ?? 'tr').startsWith('tr') ? clock.replace(':', '.') : clock;
 }
 
 /**
@@ -31,6 +34,7 @@ const ARAMA_KATLAMA: Record<string, string> = {
   â: 'a', Â: 'a',
   î: 'i', Î: 'i',
   û: 'u', Û: 'u',
+  '’': "'",
 };
 
 export function foldForSearch(value: string): string {

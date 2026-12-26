@@ -1,124 +1,158 @@
 [
   {
     "id": "mardin-eski-sehir-tam-kesif",
-    "title": "Eski Şehir Tam Keşif Rotası",
-    "description": "Mardin'in taş şehrini tek bir günde baştan sona yürümek isteyenler için kapsamlı rota. Cumhuriyet Meydanı'ndan başlar, müzeyle şehrin hafızasına girer, Kırklar Kilisesi ve Latifiye Camii'nden geçerek Ulu Cami'ye çıkar, Revaklı Çarşı'nın bakırcı seslerine dalar, Şehidiye'nin burmalı minaresini görür ve rota Zinciriye Medresesi'nin terasında, ova gün batımına dönerken biter.",
-    "estimatedDuration": "≈ 5-6 saat",
-    "poiIds": ["cumhuriyet-meydani", "mardin-muzesi", "kirklar-kilisesi", "latifiye-camii", "mardin-ulu-camii", "revakli-carsi", "abbaralar", "sehidiye-medresesi", "sakip-sabanci-kent-muzesi", "zinciriye-medresesi"],
+    "title": "Eski Şehir, Baştan Sona",
+    "description": "Cumhuriyet Meydanı’ndan başlar; müze, Kırklar Kilisesi ve Latifiye Camii’nden Ulu Cami’ye çıkar. Çarşıyı ve Şehidiye’yi geçip gün batımında Zinciriye’nin terasında biter.",
+    "estimatedDuration": "≈ 7-8 saat",
+    "poiIds": [
+      "cumhuriyet-meydani",
+      "mardin-muzesi",
+      "kirklar-kilisesi",
+      "latifiye-camii",
+      "mardin-ulu-camii",
+      "revakli-carsi",
+      "sehidiye-medresesi",
+      "sakip-sabanci-kent-muzesi",
+      "abbaralar",
+      "zinciriye-medresesi"
+    ],
     "difficulty": "zor",
-    "recommendedTime": "Sabah başlangıç",
+    "recommendedTime": "gunboyu",
     "highlights": [
-      "Mardin Müzesi'nde Sürekli Definesi ve bölgenin bütün katmanları",
-      "Kırklar Kilisesi'nin oyma taş sunak perdeleri",
-      "Ulu Cami'nin Artuklu minberi ve kaburgalı kubbesi",
-      "Revaklı Çarşı'da elle çalışan bakırcılar ve telkari atölyeleri",
+      "Mardin Müzesi’nde Sürekli Definesi ve bölgenin bütün katmanları",
+      "Kırklar Kilisesi’nin oyma taş sunak perdeleri",
+      "Ulu Cami’nin Artuklu minberi ve kaburgalı kubbesi",
+      "Revaklı Çarşı’da elle çalışan bakırcılar ve telkari atölyeleri",
       "Abbaraların altından geçen serin yürüyüş",
       "Zinciriye terasında ova üzerinde gün batımı"
     ],
     "safetyNotes": [
       "Rota baştan sona yokuş ve merdivendir, rahat ayakkabı şart.",
-      "Yaz aylarında öğlen sıcağından kaçının, bol su ve şapka alın.",
-      "İbadet mekanlarında mütevazı kıyafet tercih edin ve namaz vakitlerini kollayın.",
-      "Mardin Müzesi pazartesi kapalıdır, rotayı ona göre planlayın."
+      "Yaz aylarında öğlen sıcağından kaçın, bol su ve şapka al.",
+      "İbadet mekânlarında mütevazı kıyafet tercih et ve namaz vakitlerini kolla.",
+      "Mardin Müzesi pazartesi kapalıdır, rotayı ona göre planla."
     ]
   },
   {
     "id": "mardin-hizli-tur-2-saat",
-    "title": "2 Saatlik Hızlı Mardin Turu",
-    "description": "Az vaktin varsa şehrin karakterini en hızlı veren üç durak: Artuklu mimarisinin zirvesi Zinciriye, çarşının canlı hattı ve Ulu Cami.",
-    "estimatedDuration": "≈ 2 saat",
-    "poiIds": ["zinciriye-medresesi", "mardin-ulu-camii", "revakli-carsi"],
+    "title": "Kısa Mardin Turu",
+    "description": "Az vaktin varsa şehrin en bilinen üç yeri; araları birkaç sokak.",
+    "estimatedDuration": "≈ 2-3 saat",
+    "poiIds": [
+      "zinciriye-medresesi",
+      "mardin-ulu-camii",
+      "revakli-carsi"
+    ],
     "difficulty": "kolay",
-    "recommendedTime": "Sabah",
+    "recommendedTime": "sabah",
     "highlights": [
       "Zinciriye Medresesi terasından Mezopotamya ovası",
-      "Ulu Cami'nin Artuklu minberi",
-      "Revaklı Çarşı'da bakırcı tezgahları"
+      "Ulu Cami’nin Artuklu minberi",
+      "Revaklı Çarşı’da bakırcı tezgâhları"
     ],
     "safetyNotes": [
-      "Zinciriye'ye çıkan yol diktir, acele etmeyin.",
+      "Zinciriye’ye çıkan yol diktir, acele etme.",
       "Namaz vakitleri dışında cami ziyareti daha rahattır."
     ]
   },
   {
     "id": "mardin-kultur-inanc-rotasi",
     "title": "Kültür ve İnanç Rotası",
-    "description": "Bir camiden bir kiliseye, bir medreseden bir manastıra: Mardin'in yüzyıllardır yan yana yaşayan inançlarını tek bir hatta izleyen rota.",
+    "description": "İki cami, bir kilise, bir medrese, bir manastır. Kasımiye ile Deyrulzafaran’a araçla gidilir.",
     "estimatedDuration": "≈ 4 saat",
-    "poiIds": ["mardin-ulu-camii", "kirklar-kilisesi", "latifiye-camii", "kasimiye-medresesi", "deyrulzafaran-manastiri"],
+    "poiIds": [
+      "mardin-ulu-camii",
+      "kirklar-kilisesi",
+      "latifiye-camii",
+      "kasimiye-medresesi",
+      "deyrulzafaran-manastiri"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Sabah başlangıç",
+    "recommendedTime": "sabah",
     "highlights": [
-      "Ulu Cami'nin Artuklu taş ve ahşap işçiliği",
-      "Kırklar Kilisesi'nde Süryani sunak geleneği",
+      "Ulu Cami’nin Artuklu taş ve ahşap işçiliği",
+      "Kırklar Kilisesi’nde Süryani sunak geleneği",
       "Kasımiye avlusunda ömrü anlatan su kanalı",
-      "Deyrulzafaran'da sekiz yüzyıllık patriklik merkezi"
+      "Deyrulzafaran’da sekiz yüzyıllık patriklik merkezi"
     ],
     "safetyNotes": [
       "Kasımiye ve Deyrulzafaran merkeze yürüme mesafesinde değildir, araç gerekir.",
-      "Bütün duraklar ibadet mekanıdır, omuz ve diz kapalı kıyafet tercih edin.",
+      "Bütün duraklar ibadet mekânıdır, omuz ve diz kapalı kıyafet tercih et.",
       "Deyrulzafaran ziyaretleri belirli saatlerde ve rehber eşliğindedir."
     ]
   },
   {
     "id": "mardin-carsi-zanaat-rotasi",
     "title": "Çarşı ve Zanaat Rotası",
-    "description": "Mardin'i vitrinden değil tezgahtan tanımak isteyenler için. Bakır, gümüş ve taşın hâlâ elle işlendiği hatta yürür, abbaraların gölgesinde dinlenir ve kent müzesinde zanaatların hikayesini tamamlarsın.",
+    "description": "Bakırın, gümüşün ve taşın hâlâ elle işlendiği hat. Abbaraların gölgesinden geçer, kent müzesinde biter.",
     "estimatedDuration": "≈ 3 saat",
-    "poiIds": ["revakli-carsi", "abbaralar", "sehidiye-medresesi", "sakip-sabanci-kent-muzesi"],
+    "poiIds": [
+      "revakli-carsi",
+      "sehidiye-medresesi",
+      "abbaralar",
+      "sakip-sabanci-kent-muzesi"
+    ],
     "difficulty": "kolay",
-    "recommendedTime": "Sabah, ustalar tezgah başındayken",
+    "recommendedTime": "zanaat",
     "highlights": [
       "Bakırcıların elle dövme işi ve çekiç sesi",
       "Telkari gümüş atölyelerinde ince işçilik",
       "Abbaraların altından geçen serin ara sokaklar",
-      "Kent müzesinde Mardin zanaatlarının hikayesi"
+      "Kent müzesinde Mardin zanaatlarının hikâyesi"
     ],
     "safetyNotes": [
-      "Ustaları fotoğraflamadan önce izin isteyin.",
-      "Atölyelerde sıcak metal ve kıvılcım olabilir, tezgaha yaklaşmayın.",
-      "Pazar günleri birçok dükkan kapalıdır."
+      "Ustaları fotoğraflamadan önce izin iste.",
+      "Atölyelerde sıcak metal ve kıvılcım olabilir, tezgâha yaklaşma.",
+      "Pazar günleri birçok dükkân kapalıdır."
     ]
   },
   {
     "id": "mardin-sehir-disi-rotasi",
-    "title": "Şehir Dışı: Manastır, Antik Kent ve Ova",
-    "description": "Bir günü şehrin dışına ayır. Deyrulzafaran'ın yeraltı güneş odasından Dara'nın kayaya oyulmuş dev sarnıçlarına, oradan Kızıltepe'nin Artuklu mihrabına uzanan, araçla yapılan tam gün rotası.",
+    "title": "Şehir Dışı Rotası",
+    "description": "Deyrulzafaran’ın yeraltı odası, Dara’nın kayaya oyulmuş sarnıçları, Kızıltepe’nin Artuklu mihrabı. Araçla, tam gün.",
     "estimatedDuration": "≈ 6-7 saat, araçla",
-    "poiIds": ["deyrulzafaran-manastiri", "dara-antik-kenti", "kiziltepe-ulu-camii"],
+    "poiIds": [
+      "deyrulzafaran-manastiri",
+      "dara-antik-kenti",
+      "kiziltepe-ulu-camii"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Erken sabah çıkış",
+    "recommendedTime": "erken",
     "highlights": [
-      "Deyrulzafaran'ın yeraltı tonozlu güneş odası",
-      "Dara'da kayaya oyulmuş dev sarnıçlar ve nekropol",
-      "Kızıltepe Ulu Camii'nin oyma mihrabı"
+      "Deyrulzafaran’ın yeraltı tonozlu güneş odası",
+      "Dara’da kayaya oyulmuş dev sarnıçlar ve nekropol",
+      "Kızıltepe Ulu Camii’nin oyma mihrabı"
     ],
     "safetyNotes": [
       "Üç durak da araç gerektirir, toplam yol yaklaşık yüz kilometredir.",
-      "Dara'da gölge azdır ve zemin engebelidir, bol su ve sağlam ayakkabı alın.",
-      "Deyrulzafaran ve Kızıltepe ibadet mekanıdır, kıyafetinize dikkat edin."
+      "Dara’da gölge azdır ve zemin engebelidir, bol su ve sağlam ayakkabı al.",
+      "Deyrulzafaran ve Kızıltepe ibadet mekânıdır, kıyafetine dikkat et."
     ]
   },
   {
     "id": "mardin-fotograf-rotasi",
-    "title": "Işık ve Taş: Fotoğraf Rotası",
-    "description": "Mardin'i ışığa göre gezen rota. Sabah kaleye çıkan sokaklardan taş şehrin kademeli dokusunu, öğlen abbaraların karanlığından çıkan ışık dikdörtgenini, akşam da Cumhuriyet Meydanı teraslarından ovanın üzerine inen gün batımını çekersin. Arada Zinciriye'nin ikiz kubbeleri ve Şehidiye'nin burmalı minaresi var.",
+    "title": "Fotoğraf Rotası",
+    "description": "Zinciriye’nin kubbeleriyle başlar. Öğlen abbaranın ucundaki ışık, akşam Cumhuriyet Meydanı’ndan gün batımı; arada Şehidiye’nin burmalı minaresi var.",
     "estimatedDuration": "≈ 3-4 saat",
-    "poiIds": ["mardin-kalesi", "zinciriye-medresesi", "sehidiye-medresesi", "abbaralar", "cumhuriyet-meydani"],
+    "poiIds": [
+      "zinciriye-medresesi",
+      "sehidiye-medresesi",
+      "abbaralar",
+      "cumhuriyet-meydani"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Sabah erken başla, akşamüstü bitir",
+    "recommendedTime": "gunboyu",
     "highlights": [
-      "Kaleye çıkan sokaklardan taş şehrin kademeli silüeti",
       "Zinciriye terasında ikiz kubbeler ve ova",
-      "Şehidiye'nin bitkisel bezemeli burmalı minaresi",
+      "Şehidiye’nin bitkisel bezemeli burmalı minaresi",
       "Abbaranın ucundaki ışık dikdörtgeni",
       "Cumhuriyet Meydanı teraslarında ova üzerinde gün batımı"
     ],
     "safetyNotes": [
-      "Mardin Kalesi askeri bölgedir; kaleyi, tesisleri ve personeli fotoğraflamayın, yalnızca aşağıdan şehir dokusunu çekin.",
-      "Teras ve üst sokak kenarlarında korkuluk her yerde yoktur, kadraja bakarken kenardan uzak durun.",
-      "İnsanları ve tezgah başındaki ustaları çekmeden önce izin isteyin.",
-      "Abbaralar loş ve zaman zaman ıslaktır, adımınıza dikkat edin."
+      "Mardin Kalesi askeri bölgedir; kaleyi, tesisleri ve personeli fotoğraflama, yalnızca aşağıdan şehir dokusunu çek.",
+      "Teras ve üst sokak kenarlarında korkuluk her yerde yoktur, kadraja bakarken kenardan uzak dur.",
+      "İnsanları ve tezgâh başındaki ustaları çekmeden önce izin iste.",
+      "Abbaralar loş ve zaman zaman ıslaktır, adımına dikkat et."
     ]
   }
 ]

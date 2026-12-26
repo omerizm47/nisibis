@@ -1,177 +1,108 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import type { Place } from '@/types';
+import { Pressable, View, type LayoutChangeEvent } from 'react-native';
+import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
+
+import { DRIVES } from '@/art/paths';
 import { getPlaceImageSource } from '@/data/placeImages';
-import { colors, gradients, radius, shadow, spacing, typography } from '@/theme';
-import { placeHasMapLocation } from '@/utils/map';
-import { CategoryBadge } from './CategoryBadge';
-import { PressableScale } from './PressableScale';
-import { RemoteImage } from './RemoteImage';
+import { useCity, useCityMoment, useContent, useGo, useMetersTo, useProgress } from '@/hooks';
+import { gutter, makeStyles } from '@/theme';
+import type { Place } from '@/types';
+import { formatDistance } from '@/utils/distance';
+import { hapticSuccess } from '@/utils/haptics';
+import { isShut, openingOf, reasonFor } from '@/utils/host';
+import { localClock, phrase } from '@/utils/text';
+import { Button } from './Button';
+import { Photo } from './Photo';
+import { Txt } from './Txt';
+
+export type CardRole = 'suggested' | 'here' | 'next' | 'picked';
 
 interface PlaceCardProps {
   place: Place;
-  onPress: () => void;
-  variant?: 'list' | 'featured';
-  completed?: boolean;
-  distanceLabel?: string;
-  style?: StyleProp<ViewStyle>;
+  role: CardRole;
+  /** Yürünen rotadaki sırası; rotada değilse 0. */
+  step: number;
+  walking: boolean;
+  onLayout: (e: LayoutChangeEvent) => void;
 }
 
-/** Rozetler görselin üst kenarına yapışmasın diye bu kadar aşağıdan başlar. */
-const BADGE_TOP = 26;
+/** Haritanın altındaki kart: seçili yer nedir, neden şimdi, nasıl gidilir. Hep aynı yerde durur. */
+export function PlaceCard({ place, role, step, walking, onLayout }: PlaceCardProps) {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const s = useStyles();
+  const go = useGo();
+  const { cityId } = useCity();
+  const { cityName, nameOf, viewOf, whatOf } = useContent();
+  const { seen: visited, isSeen, toggleSeen } = useProgress();
+  const { moment } = useCityMoment();
+  const meters = useMetersTo()(place);
+  const seen = isSeen(place.id);
+  const name = nameOf(place);
 
-export function PlaceCard({
-  place,
-  onPress,
-  variant = 'list',
-  completed = false,
-  distanceLabel,
-  style,
-}: PlaceCardProps) {
-  const { t } = useTranslation();
-  const featured = variant === 'featured';
-  const showApprox = !place.coordinatesVerified && placeHasMapLocation(place);
+  const opening = openingOf(place, moment);
+  const warn = isShut(opening) || opening?.kind === 'exterior' || opening?.kind === 'quietToday';
+  const idea = role === 'suggested' && !warn;
+  const reason = idea ? reasonFor(place, moment, meters) : null;
+  // Kart tek cümle söyler: önerinin sebebi varsa o, yoksa yerin kendisi.
+  const line = reason
+    ? t(`reason.${reason.key}`, {
+        count: 'minutes' in reason ? reason.minutes : 0,
+        distance: 'meters' in reason ? formatDistance(reason.meters, i18n.language) : '',
+      })
+    : phrase(
+        [
+          step ? t('map.stop', { count: step }) : null,
+          warn ? t(`opening.${opening?.kind}`) : null,
+          role === 'here' ? t('map.here') : idea ? t(visited.length ? 'map.nextIdea' : 'map.firstIdea') : null,
+          warn || role === 'here' || idea ? null : whatOf(place),
+          warn || role === 'here' ? null : meters != null
+            ? t('map.away', { distance: formatDistance(meters, i18n.language) })
+            : place.visit.byCar ? t('map.drive', { city: cityName(cityId), distance: formatDistance(DRIVES[place.id], i18n.language) }) : null,
+          warn ? null : opening ? t(`opening.${opening.kind}`, { time: 'time' in opening ? localClock(opening.time, i18n.language) : '' }) : t('map.visit', { count: place.estimatedVisitMinutes }),
+        ],
+        i18n.language,
+      );
+
+  const open = () => router.push(`/place/${place.id}`);
+  const mark = () => {
+    if (toggleSeen(place.id)) hapticSuccess();
+  };
+  // Yerine varan için asıl iş "gezdim" demektir, yol tarifi gerekmez. Rotada ikisi yan yanadır.
+  const arrived = role === 'here' && !seen;
+  const marking = walking && !seen && !arrived;
+  const done = t(role === 'next' || (arrived && walking) ? 'seen.markNext' : 'seen.mark');
 
   return (
-    <PressableScale
-      onPress={onPress}
-      accessibilityRole="button"
-      style={[styles.card, featured ? styles.featuredCard : styles.listCard, shadow.md, style]}
-    >
-      <View style={featured ? styles.featuredImage : styles.listImage}>
-        <RemoteImage source={getPlaceImageSource(place)} style={StyleSheet.absoluteFill} />
-        <LinearGradient colors={gradients.imageScrim} style={StyleSheet.absoluteFill} />
-        <View style={styles.badgeRow}>
-          <CategoryBadge category={place.category} />
+    <Animated.View entering={FadeInDown.duration(260)} exiting={FadeOut.duration(120)} onLayout={onLayout} style={s.card} accessibilityLiveRegion="polite">
+      <Animated.View key={place.id} entering={FadeIn.duration(220)} style={s.inner}>
+        <Pressable onPress={open} accessibilityRole="button" accessibilityLabel={`${name}. ${line}. ${t('map.details')}`} style={({ pressed }) => [s.about, pressed && s.pressed]}>
+          <Photo source={getPlaceImageSource(place)} style={s.photo} />
+          <View style={s.words}>
+            <Txt v="heading" numberOfLines={3} maxFontSizeMultiplier={1.3} style={s.name}>{name}</Txt>
+            <Txt v="small" c={warn ? 'alert' : 'ink2'} numberOfLines={4} maxFontSizeMultiplier={1.3}>{line}</Txt>
+            {marking ? <Txt v="smallStrong" c="accent" maxFontSizeMultiplier={1.3} style={s.link}>{t('map.details')}</Txt> : null}
+          </View>
+        </Pressable>
+        <View style={s.actions}>
+          {arrived ? <Button label={done} onPress={mark} style={s.wide} /> : <Button label={viewOf(place) ?? t('map.go')} onPress={() => go(place)} style={s.wide} />}
+          {marking ? <Button label={done} kind="quiet" onPress={mark} style={s.wide} /> : <Button label={t('map.details')} kind="quiet" onPress={open} style={s.wide} />}
         </View>
-        {completed ? (
-          <View style={styles.completedBadge}>
-            <MaterialCommunityIcons name="check-bold" size={14} color={colors.onPrimary} />
-          </View>
-        ) : null}
-        {featured ? (
-          <View style={styles.overlayTitleWrap}>
-            <Text style={styles.overlayTitle} numberOfLines={2}>
-              {place.name}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-
-      <View style={styles.body}>
-        {!featured ? (
-          <Text style={styles.title} numberOfLines={2}>
-            {place.name}
-          </Text>
-        ) : null}
-        <Text style={styles.desc} numberOfLines={2}>
-          {place.shortDescription}
-        </Text>
-        <View style={styles.metaRow}>
-          <View style={styles.metaItem}>
-            <MaterialCommunityIcons name="clock-outline" size={14} color={colors.subtleText} />
-            <Text style={styles.metaText}>
-              {t('common.minutes', { count: place.estimatedVisitMinutes })}
-            </Text>
-          </View>
-          {distanceLabel ? (
-            <View style={styles.metaItem}>
-              <MaterialCommunityIcons name="map-marker-outline" size={14} color={colors.subtleText} />
-              <Text style={styles.metaText}>{distanceLabel}</Text>
-            </View>
-          ) : null}
-          {showApprox ? (
-            <View style={styles.metaItem}>
-              <MaterialCommunityIcons
-                name="map-marker-question-outline"
-                size={14}
-                color={colors.subtleText}
-              />
-              <Text style={styles.metaText}>{t('common.approxLocation')}</Text>
-            </View>
-          ) : null}
-        </View>
-      </View>
-    </PressableScale>
+      </Animated.View>
+    </Animated.View>
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  listCard: {
-    width: '100%',
-  },
-  featuredCard: {
-    width: 264,
-  },
-  pressed: {
-    opacity: 0.92,
-  },
-  listImage: {
-    height: 168,
-  },
-  featuredImage: {
-    height: 150,
-  },
-  badgeRow: {
-    position: 'absolute',
-    top: BADGE_TOP + spacing.xs,
-    left: spacing.md,
-  },
-  completedBadge: {
-    position: 'absolute',
-    top: BADGE_TOP + spacing.xs,
-    right: spacing.md,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.success,
-  },
-  overlayTitleWrap: {
-    position: 'absolute',
-    left: spacing.md,
-    right: spacing.md,
-    bottom: spacing.sm,
-  },
-  overlayTitle: {
-    ...typography.title,
-    color: colors.text,
-  },
-  body: {
-    padding: spacing.md,
-    gap: spacing.xs,
-  },
-  title: {
-    ...typography.title,
-    color: colors.text,
-  },
-  desc: {
-    ...typography.body,
-    color: colors.mutedText,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-    marginTop: 2,
-  },
-  metaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  metaText: {
-    ...typography.caption,
-    color: colors.subtleText,
-  },
-});
+const useStyles = makeStyles((c) => ({
+  card: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: c.ground, borderTopWidth: 1.5, borderTopColor: c.ink },
+  inner: { paddingHorizontal: gutter, paddingTop: 13, paddingBottom: 13, gap: 12 },
+  about: { flexDirection: 'row', gap: 14 },
+  pressed: { opacity: 0.6 },
+  photo: { width: 108, height: 88 },
+  words: { flex: 1, gap: 2 },
+  name: { marginTop: -2, fontSize: 20.5, lineHeight: 24 },
+  link: { textDecorationLine: 'underline' },
+  actions: { flexDirection: 'row', gap: 10 },
+  wide: { flex: 1, paddingHorizontal: 6 },
+}));

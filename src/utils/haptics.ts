@@ -17,11 +17,6 @@ export function hapticLight(): void {
   if (nativeOnly) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 }
 
-/** Daha belirgin bir etkileşim için orta darbe. */
-export function hapticMedium(): void {
-  if (nativeOnly) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-}
-
 /** Görev/tamamlama başarısı için bildirim geri bildirimi. */
 export function hapticSuccess(): void {
   if (nativeOnly) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);

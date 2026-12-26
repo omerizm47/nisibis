@@ -1,540 +1,278 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_DEFAULT, UrlTile } from '@/components/PlatformMap';
+import { Pressable, useWindowDimensions, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BottomPlaceSheet, CityChip, LoadingState, ProgressRing } from '@/components';
-import { getMarkerImageSource, userMarkerImage } from '@/components/MapMarker';
-import { getPlaceById, getRouteById, getRoutePlaces, useCity, useLocation, useProgress, useRoutes } from '@/hooks';
-import type { Place, TourRoute } from '@/types';
-import { colors, radius, shadow, spacing, typography } from '@/theme';
-import { MAP_ATTRIBUTION, MAP_STYLE, MAP_TILE_URL } from '@/utils/constants';
-import { withAlpha } from '@/utils/color';
-import { hapticLight } from '@/utils/haptics';
-import { openDirections } from '@/utils/links';
-import type { MciName } from '@/utils/icons';
+import { ROUTE_PATHS } from '@/art/paths';
 import {
-  getDisplayCoordinate,
-  regionForCoordinate,
-  regionForPlaces,
-} from '@/utils/map';
+  Button, Header, HEADER, PictureMap, PinPicture, PlaceCard, RoadSign, Txt, WhereAmI, Words, type CardRole, type PictureMapHandle,
+} from '@/components';
+import { cityOf } from '@/data/cities';
+import {
+  getPlaceById, useCity, useCityMoment, useContent, useFrame, useHere, useMapLayout, useMetersTo, useOnboarding, useProgress, useStatusBar, useWalk,
+} from '@/hooks';
+import { setAppLanguage } from '@/i18n';
+import { gutter, makeStyles, useTheme } from '@/theme';
+import type { CityId, Place } from '@/types';
+import { lookAt, type Size } from '@/utils/camera';
+import { MAP_ATTRIBUTION, SUPPORTED_LANGUAGES, type AppLanguage } from '@/utils/constants';
+import { hapticSelection } from '@/utils/haptics';
+import { suggestPlace } from '@/utils/host';
+import { frameSpots } from '@/utils/spots';
+import { toWorld } from '@/utils/world';
 
-function MapPill({ icon, label, onPress }: { icon: MciName; label: string; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
-    >
-      <MaterialCommunityIcons name={icon} size={16} color={colors.primary} />
-      <Text style={styles.pillText}>{label}</Text>
-    </Pressable>
-  );
-}
+const LANGUAGE_NAMES = { tr: 'Türkçe', en: 'English', ar: 'العربية' } as const;
+const LANGUAGES = SUPPORTED_LANGUAGES.map((value) => ({ value, label: LANGUAGE_NAMES[value] }));
 
+/** Kullanıcı bir yere bu kadar yakınsa oradadır, metre. */
+const HERE = 80;
+/** Şehirler arası yolda en çok bu kadar yaklaşılır; sokaklar orada çizili değildir. */
+const ROAD = 0.07;
+
+/** Uygulama haritayla açılır. İlk açılışta da soru haritanın üstünde sorulur: hangi şehir? */
 export default function MapScreen() {
-  const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
-  const mapRef = useRef<MapView>(null);
+  const insets = useSafeAreaInsets();
+  const frame = useFrame();
+  const { fontScale } = useWindowDimensions();
+  const s = useStyles();
+  const { refresh } = useTheme();
+  const { completed, markComplete } = useOnboarding();
+  const { city, cityId, setCity } = useCity();
+  const { cityName, titleOf } = useContent();
+  const { moment } = useCityMoment();
+  const metersTo = useMetersTo();
+  const user = useHere();
+  const { loaded, seen, isSeen, allSeen } = useProgress();
+  const walk = useWalk();
+  const params = useLocalSearchParams<{ focus?: string; ts?: string }>();
+  useStatusBar('ground');
 
-  const { city, cityId } = useCity();
-  const places = useMemo(
-    () => city.places.filter((p) => getDisplayCoordinate(p) != null),
-    [city.places],
+  const welcome = completed === false;
+  const [tall, setTall] = useState(0);
+  const size = useMemo<Size | null>(() => (tall ? { width: frame.width, height: tall, text: fontScale } : null), [frame.width, tall, fontScale]);
+  const [card, setCard] = useState(186);
+  const [pickedId, setPicked] = useState<string | null>(null);
+  const [where, setWhere] = useState<CityId | null>(welcome ? null : cityId);
+  const mapRef = useRef<PictureMapHandle>(null);
+
+  const top = insets.top + HEADER;
+  const greeting = insets.top + 170;
+  // Levha ile konum düğmesi hiçbir yerin adını örtmesin.
+  const inset = useMemo(() => ({ top, bottom: card + 70 }), [top, card]);
+  const wide = useMemo(() => ({ top: welcome ? greeting : top, bottom: welcome ? insets.bottom + 16 : 70 }), [welcome, greeting, top, insets.bottom]);
+  const layout = useMapLayout(size, inset, wide, isSeen, welcome);
+
+  // Kartta hangi yer durur: dokunulan, yoksa yanında olunan, yoksa rotadaki sıradaki, yoksa öneri.
+  const picked = pickedId ? getPlaceById(pickedId) ?? null : null;
+  const here = useMemo(() => {
+    const close = city.places
+      .filter((p) => !p.visit.exteriorOnly && !isSeen(p.id))
+      .map((p) => ({ p, meters: metersTo(p) ?? Infinity }))
+      .sort((a, b) => a.meters - b.meters)[0];
+    return close && close.meters <= HERE ? close.p : null;
+  }, [city.places, isSeen, metersTo]);
+  const suggestion = useMemo(() => suggestPlace(city.places, seen, moment, metersTo), [city.places, seen, moment, metersTo]);
+  const shown: Place | null = picked ?? here ?? (walk.route ? walk.next : suggestion);
+  const role: CardRole = picked ? 'picked' : here ? 'here' : walk.route ? 'next' : 'suggested';
+  // Yörenin bütününe bakarken yalnızca dokunulan yerin kartı çıkar; öneri şehrin içindedir.
+  const inTown = where !== null || !!walk.route;
+  const showCard = !welcome && loaded && !!shown && (inTown || !!picked);
+
+  const spots = useMemo(() => {
+    if (!layout) return [];
+    if (welcome) return layout.towns;
+    if (!walk.route) return layout.spots;
+    const steps = new Map(walk.stops.map((p, i) => [p.id, i + 1]));
+    // Şehirden arabayla çıkılıyorsa, uzaktan bakınca duraklarının yerine şehrin kendisi görünür.
+    const drive = walk.stops.some((p) => p.visit.byCar);
+    return layout.spots.filter((q) => steps.has(q.id) || (drive && q.id === cityId)).map((q) => ({ ...q, step: steps.get(q.id) }));
+  }, [layout, walk.route, walk.stops, welcome, cityId]);
+
+  const goTown = useCallback(
+    (id: CityId) => {
+      setPicked(null);
+      setCity(id);
+      if (layout) mapRef.current?.fly(layout.home[id]);
+    },
+    [layout, setCity],
   );
-  const initialRegion = city.region;
-  const signatureLink = useMemo(() => {
-    if (!city.signatureLink) return null;
-    const [firstId, secondId] = city.signatureLink;
-    const first = getPlaceById(firstId);
-    const second = getPlaceById(secondId);
-    const a = first ? getDisplayCoordinate(first) : null;
-    const b = second ? getDisplayCoordinate(second) : null;
-    return a && b ? [a, b] : null;
-  }, [city]);
 
-  const { location, permission, requestPermission } = useLocation();
-  const { percent, isPlaceCompleted, togglePlaceVisited } = useProgress();
-  const [selected, setSelected] = useState<Place | null>(null);
-  const [mapReady, setMapReady] = useState(false);
-  const [routeId, setRouteId] = useState<string | null>(null);
-  const params = useLocalSearchParams<{ focus?: string; route?: string; ts?: string }>();
-
-  // routes dizisi sehre bagli: sehir degisince kimlik degisir ve rota aninda dusen
-  // sehre gore yeniden cozulur. Efektin temizlemesini beklemeye gerek kalmaz.
-  const routes = useRoutes();
-  const activeRoute = useMemo<TourRoute | null>(
-    () => (routeId ? routes.find((r) => r.id === routeId) ?? null : null),
-    [routeId, routes],
-  );
-  const routeCoords = useMemo(
-    () =>
-      activeRoute
-        ? getRoutePlaces(activeRoute)
-            .map((p) => getDisplayCoordinate(p))
-            .filter((c): c is { latitude: number; longitude: number } => c != null)
-        : [],
-    [activeRoute],
-  );
-
-  const focus = (coord: { latitude: number; longitude: number }, delta = 0.02) => {
-    mapRef.current?.animateToRegion(regionForCoordinate(coord, delta), 600);
-  };
-
-  // ts, ayni mekan icin ikinci kez "Haritada goster"e basildiginda da efektin
-  // yeniden calismasini saglar. Harita sekmesi yeniden kullanildigi icin sart.
-  useEffect(() => {
-    if (!params.focus) return;
-    const target = getPlaceById(params.focus);
-    if (!target) return;
-    const coord = getDisplayCoordinate(target);
-    if (coord) {
-      setSelected(target);
-      mapRef.current?.animateToRegion(regionForCoordinate(coord, 0.01), 600);
-    }
-  }, [params.focus, params.ts]);
-
-  useEffect(() => {
-    if (!params.route) return;
-    const r = getRouteById(params.route);
-    if (!r) return;
-    setRouteId(params.route);
-    setSelected(null);
-    mapRef.current?.animateToRegion(regionForPlaces(getRoutePlaces(r)), 700);
-  }, [params.route, params.ts]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMapReady(true), 2500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Yalnizca gercek sehir degisiminde calisir. Mount'ta da calissaydi, ayni akista once
-  // gelen focus/route efektlerinin kurdugu secimi silerdi ve "Haritada goster" bozulurdu.
-  // Eski params temizlenmiyor: setParams odaktaki sekmeye gider, sehir baska sekmeden de
-  // degistirilebiliyor. Kalan focus/route zaten oteki sehrin kimligi, cozulmuyor.
-  const oncekiSehir = useRef(cityId);
-  useEffect(() => {
-    if (oncekiSehir.current === cityId) return;
-    oncekiSehir.current = cityId;
-    setSelected(null);
-    setRouteId(null);
-    mapRef.current?.animateToRegion(city.region, 600);
-  }, [cityId, city.region]);
-
-  const handleMarkerPress = (place: Place) => {
-    setSelected(place);
-    const coord = getDisplayCoordinate(place);
-    if (coord) focus(coord, 0.02);
-  };
-
-  const handleDirections = (place: Place) => {
-    const coord = getDisplayCoordinate(place);
-    if (!coord) return;
-    hapticLight();
-    void openDirections(coord);
-  };
-
-  const clearRoute = () => {
-    hapticLight();
-    setRouteId(null);
-    router.setParams({ route: '' });
-    mapRef.current?.animateToRegion(initialRegion, 500);
-  };
-
-  const handleDetails = (place: Place) => {
-    setSelected(null);
-    router.push(`/place/${place.id}`);
-  };
-
-  const handleNearby = () => {
-    if (location) {
-      focus({ latitude: location.latitude, longitude: location.longitude }, 0.02);
-    } else if (permission !== 'granted') {
-      void requestPermission();
-    } else {
-      mapRef.current?.animateToRegion(initialRegion, 600);
-    }
-  };
-
-  const handleRecenter = () => {
-    if (location) {
-      focus({ latitude: location.latitude, longitude: location.longitude }, 0.01);
-    } else {
-      void requestPermission();
-    }
-  };
-
-  const handleMapReady = () => {
-    setMapReady(true);
-    if (params.route) {
-      const r = getRouteById(params.route);
-      if (r) {
-        mapRef.current?.animateToRegion(regionForPlaces(getRoutePlaces(r)), 0);
-        return;
+  const onPick = (id: string) => {
+    hapticSelection();
+    if (id === 'mardin' || id === 'nusaybin') {
+      if (welcome) {
+        // Karşılandığı dil kalıcı olsun; kaydedilmezse sonraki açılışta eski kullanıcı sanılıp Türkçeye döner.
+        void setAppLanguage(i18n.language as AppLanguage);
+        markComplete();
       }
+      goTown(id);
+      return;
     }
-    if (!params.focus) {
-      mapRef.current?.animateToRegion(initialRegion, 0);
+    if (welcome) return;
+    const owner = cityOf('places', id);
+    if (owner && owner !== cityId) setCity(owner);
+    setPicked(id);
+    const spot = layout?.spots.find((q) => q.id === id);
+    if (spot) mapRef.current?.reveal(spot);
+  };
+
+  const onWhere = (at: CityId | null) => {
+    setWhere(at);
+    // Rota yürünürken harita kaydırıldı diye şehir değişmez; yoksa rota elden giderdi.
+    if (at && at !== cityId && !welcome && !walk.route) {
+      setCity(at);
+      setPicked(null);
     }
+  };
+
+  // Başka sayfadan "haritada göster" denince o yere gider. ts, aynı yer ikinci kez istenince de çalışsın diye.
+  useEffect(() => {
+    const spot = params.focus ? layout?.spots.find((q) => q.id === params.focus) : undefined;
+    if (!spot) return;
+    const timer = setTimeout(() => {
+      setPicked(spot.id);
+      // Şehir dışındaki yer, iki şehre göre nerede olduğu görülecek kadar uzaktan gösterilir.
+      mapRef.current?.fly(lookAt(spot, spot.kind === 'road' ? layout!.region.z * 1.7 : spot.z0 * 2, inset));
+    }, 80);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.focus, params.ts, !!layout]);
+
+  // Rota başlarken ve biterken yürünen bütün durakları gösterir, arada sıradakini.
+  const routeId = walk.route?.id;
+  const nextId = walk.next?.id;
+  const framed = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!layout || !size) return;
+    setPicked(null);
+    const key = routeId && `${routeId} ${params.ts ?? ''}`;
+    const fresh = key !== framed.current;
+    framed.current = key;
+    if (!routeId) return;
+    const stops = walk.stops.flatMap((p) => layout.spots.find((q) => q.id === p.id) ?? []);
+    const i = stops.findIndex((q) => q.id === nextId);
+    if (fresh || i < 0) {
+      const onFoot = stops.filter((q) => q.kind === 'city');
+      mapRef.current?.fly(frameSpots(onFoot.length ? onFoot : stops, size, inset, { most: onFoot.length ? layout.home[cityId].z * 2.2 : ROAD, far: layout.region.z }));
+    } else if (i && stops[i].kind === 'road') {
+      // Arabayla gidilecekse iki durak ve aradaki yol birlikte görünür.
+      mapRef.current?.fly(frameSpots([stops[i - 1].kind === 'city' ? layout.towns.find((q) => q.city === cityId)! : stops[i - 1], stops[i]], size, inset, { margin: 24, most: ROAD, far: layout.region.z }));
+    } else mapRef.current?.reveal(stops[i]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeId, nextId, params.ts, !!layout]);
+
+  useEffect(() => refresh(), [refresh, params.ts]);
+
+  const stopsDone = walk.stops.filter((p) => isSeen(p.id)).length;
+  const leave = () => {
+    walk.endWalk();
+    goTown(cityId);
   };
 
   return (
-    <View style={styles.container}>
-      <MapView
-        ref={mapRef}
-        provider={PROVIDER_DEFAULT}
-        style={StyleSheet.absoluteFill}
-        initialRegion={initialRegion}
-        onMapReady={handleMapReady}
-        customMapStyle={MAP_STYLE}
-        showsPointsOfInterest={false}
-        showsMyLocationButton={false}
-        toolbarEnabled={false}
-        showsCompass={false}
-      >
-        <UrlTile urlTemplate={MAP_TILE_URL} maximumZ={19} flipY={false} zIndex={-1} />
-        {!activeRoute && signatureLink ? (
-          <Polyline
-            coordinates={signatureLink}
-            strokeColor={colors.primary}
-            strokeWidth={2}
-            lineDashPattern={[6, 6]}
-          />
-        ) : null}
-        {routeCoords.length >= 2 ? (
-          <>
-            <Polyline
-              coordinates={routeCoords}
-              strokeColor={withAlpha(colors.primary, 0.22)}
-              strokeWidth={12}
-              lineCap="round"
-              lineJoin="round"
-            />
-            <Polyline
-              coordinates={routeCoords}
-              strokeColor={colors.primary}
-              strokeWidth={4}
-              lineCap="round"
-              lineJoin="round"
-            />
-          </>
-        ) : null}
-        {places.map((place) => {
-          const coord = getDisplayCoordinate(place);
-          if (!coord) return null;
-          return (
-            <Marker
-              key={place.id}
-              coordinate={coord}
-              onPress={() => handleMarkerPress(place)}
-              anchor={{ x: 0.5, y: 0.5 }}
-              image={getMarkerImageSource(place.category, isPlaceCompleted(place.id))}
-            />
-          );
-        })}
-        {location ? (
-          <Marker
-            coordinate={{ latitude: location.latitude, longitude: location.longitude }}
-            anchor={{ x: 0.5, y: 0.5 }}
-            flat
-            image={userMarkerImage}
-          />
-        ) : null}
-      </MapView>
-
-      <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>
-        <View style={[styles.topBar, { marginTop: insets.top + spacing.sm }]}>
-          <View style={styles.topLeft}>
-            <View style={styles.brandBlock}>
-              <Text style={styles.brand}>{t('app.name')}</Text>
-              <Text style={styles.tagline}>{t('app.tagline')}</Text>
-            </View>
-            <View style={styles.chipRow}>
-              <CityChip />
-              <Pressable
-                onPress={() => router.push('/story')}
-                accessibilityRole="button"
-                accessibilityLabel={t('story.shortcut')}
-                style={({ pressed }) => [styles.storyChip, pressed && styles.pressed]}
-              >
-                <MaterialCommunityIcons name="book-open-page-variant-outline" size={14} color={colors.primary} />
-                <Text style={styles.storyChipText}>{t('story.shortcut')}</Text>
-              </Pressable>
-            </View>
-          </View>
-          <Pressable
-            onPress={() => router.push('/checklist')}
-            accessibilityRole="button"
-            accessibilityLabel={t('progress.tourProgress', { city: city.name })}
-            style={({ pressed }) => [styles.progressChip, shadow.md, pressed && styles.pressed]}
-          >
-            <ProgressRing percent={percent} size={42} strokeWidth={5}>
-              <Text style={styles.progressChipText}>{percent}%</Text>
-            </ProgressRing>
-          </Pressable>
-        </View>
-
-        {activeRoute ? (
-          <Pressable
-            onPress={() => router.push(`/route/${activeRoute.id}`)}
-            accessibilityRole="button"
-            style={[styles.routeBanner, shadow.md]}
-          >
-            <View style={styles.routeBannerIcon}>
-              <MaterialCommunityIcons name="map-marker-path" size={18} color={colors.onPrimary} />
-            </View>
-            <View style={styles.routeBannerTexts}>
-              <Text style={styles.routeBannerTitle} numberOfLines={1}>
-                {activeRoute.title}
-              </Text>
-              <Text style={styles.routeBannerMeta}>
-                {t('routes.stops', { count: activeRoute.poiIds.length })}
-              </Text>
-            </View>
-            <Pressable
-              onPress={clearRoute}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.close')}
-              style={styles.routeBannerClose}
-            >
-              <MaterialCommunityIcons name="close" size={18} color={colors.mutedText} />
-            </Pressable>
-          </Pressable>
-        ) : null}
-
-        <View style={{ flex: 1 }} />
-
-        <View style={[styles.bottomBar, { marginBottom: spacing.lg }]}>
-          <View style={styles.attributionWrap}>
-            <Text style={styles.attribution}>{MAP_ATTRIBUTION}</Text>
-          </View>
-          <View style={styles.controlsRow}>
-            <View style={styles.pills}>
-              <MapPill icon="crosshairs-gps" label={t('map.nearby')} onPress={handleNearby} />
-              <MapPill icon="map-marker-path" label={t('map.dailyRoute')} onPress={() => router.push('/routes')} />
-            </View>
-            <Pressable
-              onPress={handleRecenter}
-              accessibilityRole="button"
-              accessibilityLabel={t('map.recenter')}
-              style={({ pressed }) => [styles.fab, shadow.gold, pressed && styles.pressed]}
-            >
-              <MaterialCommunityIcons name="crosshairs-gps" size={22} color={colors.onPrimary} />
-            </Pressable>
-          </View>
-
-          {permission === 'denied' ? (
-            <Pressable
-              onPress={() => void requestPermission()}
-              accessibilityRole="button"
-              style={styles.locationHint}
-            >
-              <MaterialCommunityIcons name="map-marker-alert-outline" size={16} color={colors.mutedText} />
-              <Text style={styles.locationHintText}>{t('map.enableLocation')}</Text>
-            </Pressable>
-          ) : null}
-        </View>
-      </View>
-
-      {!mapReady ? (
-        <View style={styles.loadingOverlay} pointerEvents="none">
-          <LoadingState label={t('map.loadingMap')} />
-        </View>
+    <View style={s.screen} onLayout={(e) => setTall(Math.round(e.nativeEvent.layout.height))}>
+      {layout && size ? (
+        <PictureMap
+          ref={mapRef}
+          spots={spots}
+          towns={layout.towns}
+          selected={showCard ? shown?.id ?? null : null}
+          start={welcome ? layout.region : layout.home[cityId]}
+          far={layout.region.z}
+          size={size}
+          inset={inTown || picked ? inset : wide}
+          user={user ? toWorld(user) : null}
+          path={routeId ? ROUTE_PATHS[routeId] : undefined}
+          onPick={onPick}
+          onClear={() => setPicked(null)}
+          onWhere={onWhere}
+        />
       ) : null}
 
-      <BottomPlaceSheet
-        place={selected}
-        completed={selected ? isPlaceCompleted(selected.id) : false}
-        onClose={() => setSelected(null)}
-        onDetails={handleDetails}
-        onDirections={handleDirections}
-        onToggleComplete={(place) => togglePlaceVisited(place.id)}
-      />
+      <View style={s.top}>
+        {welcome ? (
+          <View style={[s.bar, s.greeting, { height: greeting, paddingTop: insets.top + 4 }]}>
+            <Words options={LANGUAGES} value={i18n.language.split('-')[0] as AppLanguage} onChange={(l) => void setAppLanguage(l)} />
+            <View>
+              <Txt v="small" c="ink2" maxFontSizeMultiplier={1.1}>{t('welcome.about')}</Txt>
+              <Txt v="title" heading maxFontSizeMultiplier={1.15} style={s.question}>{t('welcome.title')}</Txt>
+              <Txt v="ui" c="ink2" maxFontSizeMultiplier={1.15}>{t('welcome.hint')}</Txt>
+            </View>
+          </View>
+        ) : walk.route ? (
+          <View style={[s.bar, s.walk, { height: top, paddingTop: insets.top }]}>
+            <Pressable onPress={() => router.push(`/route/${routeId}`)} accessibilityRole="button" style={s.about}>
+              <Txt v="uiStrong" numberOfLines={1} maxFontSizeMultiplier={1.1} style={s.routeName}>{titleOf(walk.route)}</Txt>
+              <Txt v="small" c="ink2" numberOfLines={1} maxFontSizeMultiplier={1.1} style={s.routeState}>
+                {stopsDone ? t('routes.progress', { done: stopsDone, total: walk.stops.length }) : t('routes.stops', { count: walk.stops.length })}
+              </Txt>
+            </Pressable>
+            {walk.next ? <Button label={t('routes.leave')} kind="link" onPress={leave} style={s.end} /> : null}
+          </View>
+        ) : (
+          <Header onTravel={goTown} />
+        )}
+      </View>
+
+      {welcome || !layout ? null : (
+        <Animated.View entering={FadeIn.delay(500).duration(300)} style={[s.tools, { bottom: (showCard ? card : 0) + 20 }]}>
+          {walk.route ? <View /> : where || picked ? (
+            <RoadSign
+              label={t('map.outside')}
+              onPress={() => {
+                setPicked(null);
+                mapRef.current?.fly(layout.region);
+              }}
+            />
+          ) : (
+            <RoadSign label={t('map.backTo', { city: cityName(cityId) })} onPress={() => goTown(cityId)} />
+          )}
+          <WhereAmI onFound={(at) => mapRef.current?.fly(lookAt(toWorld(at), Math.max(layout.home[cityId].z * 1.8, 0.3), inset))} />
+        </Animated.View>
+      )}
+      <Txt v="tiny" c="ink3" maxFontSizeMultiplier={1} style={[s.credit, { bottom: showCard ? card - 1 : welcome ? insets.bottom : 0 }]}>{MAP_ATTRIBUTION}</Txt>
+
+      {showCard && shown ? (
+        <PlaceCard
+          place={shown}
+          role={role}
+          step={walk.stops.findIndex((p) => p.id === shown.id) + 1}
+          walking={!!walk.route}
+          onLayout={(e) => setCard(Math.round(e.nativeEvent.layout.height))}
+        />
+      ) : null}
+      {!welcome && loaded && inTown && !shown && (allSeen || walk.route) ? (
+        <View style={s.done} onLayout={(e) => setCard(Math.round(e.nativeEvent.layout.height))}>
+          {walk.route ? (
+            <View style={s.finished}>
+              {walk.stops.map((p) => <PinPicture key={p.id} id={p.id} height={50} maxWidth={(frame.width - gutter * 2) / walk.stops.length - 6} />)}
+            </View>
+          ) : null}
+          <Txt v="heading" heading>{walk.route ? t('routes.done') : t('map.allSeen', { city: cityName(cityId) })}</Txt>
+          <Button label={walk.route ? t('routes.leave') : t('map.outside')} onPress={() => (walk.route ? leave() : mapRef.current?.fly(layout!.region))} />
+        </View>
+      ) : null}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.mapBackground,
-  },
-  loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-  },
-
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-  },
-  brandBlock: {
-    backgroundColor: withAlpha(colors.background, 0.7),
-    borderRadius: radius.lg,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  brand: {
-    ...typography.h2,
-    color: colors.primary,
-  },
-  tagline: {
-    ...typography.caption,
-    color: colors.mutedText,
-  },
-  topLeft: {
-    gap: spacing.sm,
-    alignItems: 'flex-start',
-  },
-  chipRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    flexWrap: 'wrap',
-  },
-  storyChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: withAlpha(colors.background, 0.7),
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.4),
-    paddingHorizontal: spacing.md,
-    paddingVertical: 6,
-  },
-  storyChipText: {
-    ...typography.label,
-    color: colors.primary,
-  },
-  progressChip: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  progressChipText: {
-    ...typography.overline,
-    color: colors.text,
-  },
-  routeBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginHorizontal: spacing.lg,
-    marginTop: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: withAlpha(colors.primary, 0.35),
-  },
-  routeBannerIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.primary,
-  },
-  routeBannerTexts: {
-    flex: 1,
-  },
-  routeBannerTitle: {
-    ...typography.subtitle,
-    color: colors.text,
-  },
-  routeBannerMeta: {
-    ...typography.caption,
-    color: colors.mutedText,
-  },
-  routeBannerClose: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.cardAlt,
-  },
-  bottomBar: {
-    paddingHorizontal: spacing.lg,
-    gap: spacing.sm,
-  },
-  attributionWrap: {
-    alignSelf: 'flex-start',
-    backgroundColor: withAlpha(colors.background, 0.6),
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-  },
-  attribution: {
-    fontSize: 10,
-    color: colors.subtleText,
-  },
-  controlsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  pills: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-    flex: 1,
-  },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: colors.card,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  pillText: {
-    ...typography.label,
-    color: colors.text,
-  },
-  fab: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.primary,
-  },
-  locationHint: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    alignSelf: 'flex-start',
-    backgroundColor: colors.card,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  locationHintText: {
-    ...typography.caption,
-    color: colors.mutedText,
-  },
-  pressed: {
-    opacity: 0.9,
-  },
-});
+const useStyles = makeStyles((c) => ({
+  screen: { flex: 1, backgroundColor: c.ground, overflow: 'hidden' },
+  top: { position: 'absolute', top: 0, left: 0, right: 0 },
+  bar: { paddingHorizontal: gutter, backgroundColor: c.ground, borderBottomWidth: 1.5, borderBottomColor: c.ink },
+  greeting: { justifyContent: 'space-between', paddingBottom: 15 },
+  question: { marginTop: 5, marginBottom: 1 },
+  walk: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
+  about: { flex: 1 },
+  routeName: { lineHeight: 24 },
+  routeState: { lineHeight: 20 },
+  end: { alignSelf: 'center' },
+  tools: { position: 'absolute', left: gutter, right: gutter, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 10, pointerEvents: 'box-none' },
+  credit: { position: 'absolute', right: 0, paddingHorizontal: 5, paddingVertical: 1, fontSize: 10.5, lineHeight: 14, backgroundColor: c.ground, pointerEvents: 'none' },
+  finished: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
+  done: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: 12, paddingHorizontal: gutter, paddingVertical: 18, backgroundColor: c.ground, borderTopWidth: 1.5, borderTopColor: c.ink },
+}));

@@ -80,16 +80,33 @@ export async function setOnboardingComplete(value: boolean): Promise<void> {
   }
 }
 
-/** Bir şehrin tamamlanan görev ve mekan ilerlemesini temizler. */
+/** Bir şehrin ışıklarını, görevlerini ve sürmekte olan yürüyüşünü temizler. */
 export async function clearProgress(cityId: string): Promise<void> {
   try {
-    const keys = progressKeys(cityId);
-    await AsyncStorage.multiRemove([keys.completedTasks, keys.completedPlaces]);
+    await AsyncStorage.multiRemove(Object.values(progressKeys(cityId)));
   } catch {
     // Sessizce yoksay.
   }
 }
 
+/** Şehirde yarım kalan yürüyüşün rota kimliği. */
+export async function getStoredWalk(cityId: string): Promise<string | null> {
+  try {
+    return await AsyncStorage.getItem(progressKeys(cityId).walk);
+  } catch {
+    return null;
+  }
+}
+
+export async function setStoredWalk(cityId: string, routeId: string | null): Promise<void> {
+  const key = progressKeys(cityId).walk;
+  try {
+    if (routeId) await AsyncStorage.setItem(key, routeId);
+    else await AsyncStorage.removeItem(key);
+  } catch {
+    // Sessizce yoksay.
+  }
+}
 /** Seçili şehri okur. Henüz seçilmediyse null döner. */
 export async function getStoredCity(): Promise<string | null> {
   try {

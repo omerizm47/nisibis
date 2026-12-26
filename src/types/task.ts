@@ -12,8 +12,8 @@ export interface TourTask {
   title: string;
   description: string;
   relatedPoiId: string | null;
+  /** Görev uygulamanın içinde yapılıyorsa açılacak sayfa. */
+  opens?: 'story';
   points: number;
   category: TaskCategory;
-  /** @expo/vector-icons (MaterialCommunityIcons) ikon adı. */
-  icon: string;
 }

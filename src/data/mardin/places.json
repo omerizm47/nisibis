@@ -4,14 +4,15 @@
     "name": "Mardin Ulu Camii",
     "slug": "mardin-ulu-camii",
     "category": "inanc-kultur",
-    "shortDescription": "Eski şehrin kalbinde yükselen, Artuklu döneminden kalma ve kubbesiyle Mardin siluetine adını yazdıran ulu cami.",
-    "longDescription": "Mardin Ulu Camii, taş şehrin tam ortasında, çarşı sokaklarının bir kaç adım yukarısında durur. Kalın taş duvarları, kaburgalı kubbesi ve yamaçtan yükselen minaresiyle Mardin'in ovadan bakıldığında bile seçilen simgesidir. İçeride serinlik ve sessizlik vardır; Artuklu taş işçiliğinin en olgun örneklerinden biri olan oyma ahşap minber, yüzyıllardır aynı yerde durur. Caminin çevresindeki dar sokaklar Kayseriye Çarşısı'na ve Revaklı Çarşı'ya açılır, bu yüzden şehri gezmeye buradan başlamak alışılmış bir tercihtir.",
-    "history": "Minare kitabesi camiyi 1176 yılında Artuklu hükümdarı Kutbeddin İlgazi II'ye bağlar; avludaki ayrı bir kitabe ise yapıyı 1186'da Hüsameddin Yavlak Arslan'a atfeder. Yapı üzerinde toplam on altı kitabe bulunur. Timur istilalarında zarar gören cami, yıkılan minaresiyle birlikte Memlük ve Akkoyunlu dönemlerinde onarıldı. 1833 ile 1835 arasındaki Mardin kuşatmasında, Diyarbekir valisi Reşid Mehmed Paşa'nın Milli aşiretini bastırdığı çatışmalarda büyük hasar gördü ve büyük olasılıkla özgün planına sadık kalınarak yeniden yapıldı. Artuklu yapısından bugüne yalnızca kuzey duvarı ile oyma ahşap minber ulaşmıştır. Bugünkü minare 1888 ile 1889 yıllarında kare bir kaide üzerine inşa edildi; 1967 ile 1968 ve 2010 ile 2012 yıllarında kapsamlı restorasyonlar yapıldı.",
+    "what": "1176 tarihli Artuklu camisi",
+    "shortDescription": "Kitabesi 1176 tarihli Artuklu camisi. Kaburgalı kubbesi ovadan bile seçilir; oyma ahşap minberi 13. ya da 14. yüzyıldandır.",
+    "longDescription": "Mardin Ulu Camii, taş şehrin tam ortasında, çarşı sokaklarının birkaç adım yukarısında durur. Kalın taş duvarları, kaburgalı kubbesi ve yamaçtan yükselen minaresiyle Mardin’in ovadan bakıldığında bile seçilen simgesidir. İçeride serinlik ve sessizlik vardır; Mihrabın yanındaki oyma ahşap minber, 13. ya da 14. yüzyıldan bir Artuklu işidir. Caminin çevresindeki dar sokaklar Kayseriye Çarşısı’na ve Revaklı Çarşı’ya açılır, bu yüzden şehri gezmeye buradan başlamak alışılmış bir tercihtir.",
+    "history": "Minare kitabesi camiyi 1176 yılında Artuklu hükümdarı Kutbeddin İlgazi II’ye bağlar; avludaki ayrı bir kitabe ise yapıyı 1186’da Hüsameddin Yavlak Arslan’a atfeder. Yapı üzerinde toplam on altı kitabe bulunur. Timur istilalarında zarar gören cami, yıkılan minaresiyle birlikte Memlük ve Akkoyunlu dönemlerinde onarıldı. 1833 ile 1835 arasındaki Mardin kuşatmasında, Diyarbekir valisi Reşid Mehmed Paşa’nın Milli aşiretini bastırdığı çatışmalarda büyük hasar gördü ve büyük olasılıkla özgün planına sadık kalınarak yeniden yapıldı. Artuklu döneminden bugüne yalnızca kuzey duvarı ile oyma ahşap minber ulaşmıştır; minber 2006’da eski parçaları kullanılarak onarıldı. Bugünkü minare 1888 ile 1889 yıllarında kare bir kaide üzerine inşa edildi; 1967 ile 1968 ve 2010 ile 2012 yıllarında kapsamlı restorasyonlar yapıldı.",
     "activities": [
       "Artuklu döneminden kalan oyma ahşap minberi incele",
       "Kaburgalı kubbeyi ve kare kaideli minareyi avludan izle",
       "Avlunun serinliğinde bir mola ver",
-      "Caminin kuzeyindeki Kayseriye Çarşısı'na doğru yürü"
+      "Caminin kuzeyindeki Kayseriye Çarşısı’na doğru yürü"
     ],
     "tips": [
       "Namaz vakitleri dışında ziyaret çok daha sakindir.",
@@ -24,9 +25,9 @@
       "Avlu taşı öğle güneşinde çok parlar, sabah ışığı daha yumuşaktır."
     ],
     "safetyNotes": [
-      "Aktif bir camidir; namaz vakitlerinde ziyaretten kaçının.",
-      "Mütevazı kıyafet tercih edin, girişte ayakkabılarınızı çıkarın.",
-      "İbadet edenleri fotoğraflamayın."
+      "Aktif bir camidir; namaz vakitlerinde ziyaretten kaçın.",
+      "Mütevazı kıyafet tercih et, girişte ayakkabılarını çıkar.",
+      "İbadet edenleri fotoğraflama."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Ulu%20Cami%20DSCF0534.jpg?width=1200",
     "imageCredit": "R Prazeres, Wikimedia Commons",
@@ -43,9 +44,14 @@
     "approxLongitude": 40.7393,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "worship": "mosque", "era": { "year": 1176, "basis": "inscription" }, "best": ["morning"], "modestDress": true, "shoesOff": true },
     "tags": ["cami", "artuklu", "ulu cami", "tarih", "minare", "kubbe", "inanç", "taş işçiliği"],
     "isFeatured": true,
     "sources": [
+      {
+        "title": "Ortaçağ’dan Günümüze Bir Anıt: Mardin Ulu Camii, DergiPark",
+        "url": "https://dergipark.org.tr/en/download/article-file/624760"
+      },
       { "title": "Mardin Ulu Camii, Vikipedi", "url": "https://tr.wikipedia.org/wiki/Mardin_Ulu_Camii" },
       { "title": "Ulu Cami, Türkiye Kültür Portalı", "url": "https://www.kulturportali.gov.tr/turkiye/mardin" },
       { "title": "Mardin, Wikipedia (Artuklu mimarisi)", "url": "https://en.wikipedia.org/wiki/Mardin" }
@@ -57,9 +63,10 @@
     "name": "Zinciriye Medresesi",
     "slug": "zinciriye-medresesi",
     "category": "tarihi",
-    "shortDescription": "Sultan İsa Medresesi olarak da bilinen, ikiz kubbeleri ve ovaya bakan terasıyla Mardin'in en çok fotoğraflanan yapısı.",
-    "longDescription": "Zinciriye Medresesi, eski şehrin üst kotunda, kaleye doğru tırmanan sokakların ucundadır. Aslında yalnızca bir medrese değil, mescidi, türbe odası ve iki avlusu olan bir külliyedir. Kademeli iki teras üzerine oturur ve yaklaşık 45 metreye 25 metrelik bir alanı kaplar. Taç kapısının taş işçiliği, avlunun sessizliği ve üst terastan Mezopotamya ovasına açılan manzara, yapıyı Mardin'in en çok fotoğraflanan noktası yapar. İkiz kubbeleri şehrin siluetinde uzaktan tanınır.",
-    "history": "Yapı, Mardin Artuklularının son dönem hükümdarı Melik Zahir Necmeddin İsa (Sultan İsa) tarafından yaptırıldı. Taç kapı üzerindeki vakıf kitabesi, tamamlanma tarihini 2 Muharrem 787, yani 3 Şubat 1385 olarak verir. Sultan İsa savaşta öldürüldüğü için türbe odasına hiç gömülmedi. Yapıda belgelenmiş onarımlar 1797 (güney revaktaki yazlık mihrap kitabesinde kayıtlı), 1949, 1963 ile 1966 arası, 1967 ve 2006 yıllarında yapıldı. 1963 ile 1966 arasındaki çalışmada üst revaklar yeniden örüldü ve yapı bir dönem öğrenci yurdu olarak kullanıldı; taş işlerini yerli Ermeni ve Süryani taş ustaları yürüttü. Medrese, Mardin Müzesi'ne de uzun süre ev sahipliği yapmış, 1981'de burada bir arkeoloji müzesi düzenlenmişti.",
+    "what": "1385 tarihli medrese",
+    "shortDescription": "Öteki adı Sultan İsa Medresesi. Kitabesi gününü de yazar: 3 Şubat 1385. Üst terası ovaya bakar, ikiz kubbeleri uzaktan tanınır.",
+    "longDescription": "Zinciriye Medresesi, eski şehrin üst kotunda, kaleye doğru tırmanan sokakların ucundadır. Aslında yalnızca bir medrese değil, mescidi, türbe odası ve iki avlusu olan bir külliyedir. Kademeli iki teras üzerine oturur ve yaklaşık 45 metreye 25 metrelik bir alanı kaplar. Taç kapısının taş işçiliği, avlunun sessizliği ve üst terastan Mezopotamya ovasına açılan manzara, yapıyı Mardin’in en çok fotoğraflanan noktası yapar. İkiz kubbeleri şehrin silüetinde uzaktan tanınır.",
+    "history": "Yapı, Mardin Artuklularının son dönem hükümdarı Melik Zahir Necmeddin İsa (Sultan İsa) tarafından yaptırıldı. Taç kapı üzerindeki vakıf kitabesi, tamamlanma tarihini 2 Muharrem 787, yani 3 Şubat 1385 olarak verir. Sultan İsa savaşta öldürüldüğü için türbe odasına hiç gömülmedi. Yapıda belgelenmiş onarımlar 1797 (güney revaktaki yazlık mihrap kitabesinde kayıtlı), 1949, 1963 ile 1966 arası, 1967 ve 2006 yıllarında yapıldı. 1963 ile 1966 arasındaki çalışmada üst revaklar yeniden örüldü ve yapı bir dönem öğrenci yurdu olarak kullanıldı; taş işlerini yerli Ermeni ve Süryani taş ustaları yürüttü. Medrese, Mardin Müzesi’ne de uzun süre ev sahipliği yapmış, 1981’de burada bir arkeoloji müzesi düzenlenmişti.",
     "activities": [
       "Taç kapıdaki oyma taş işçiliğini yakından incele",
       "Üst terasa çık ve Mezopotamya ovasını seyret",
@@ -69,7 +76,7 @@
     "tips": [
       "Yokuş diktir, rahat ayakkabı şart.",
       "Gün batımında üst teras kalabalıklaşır, erken gitmekte fayda var.",
-      "İçindeki mescit hâlâ kullanımdadır, sessiz olun."
+      "İçindeki mescit hâlâ kullanımdadır, sessiz ol."
     ],
     "photoTips": [
       "İkiz kubbeleri üst terastan ova fonuyla birlikte çek.",
@@ -77,8 +84,8 @@
       "Avlu kemerlerini çerçeve olarak kullanıp manzarayı içine al."
     ],
     "safetyNotes": [
-      "Teras kenarlarında korkuluk her yerde yoktur, dikkatli olun.",
-      "İçeride ibadete açık bir mescit vardır, mütevazı kıyafet tercih edin.",
+      "Teras kenarlarında korkuluk her yerde yoktur, dikkatli ol.",
+      "İçeride ibadete açık bir mescit vardır, mütevazı kıyafet tercih et.",
       "Merdivenler eskidir ve basamak yükseklikleri eşit değildir."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sultan%20Isa%20Medrese%20DSCF9680.jpg?width=1200",
@@ -96,6 +103,7 @@
     "approxLongitude": 40.73988,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 45,
+    "visit": { "era": { "year": 1385, "basis": "inscription" }, "best": ["golden"], "modestDress": true },
     "tags": ["medrese", "artuklu", "sultan isa", "manzara", "tarih", "kubbe", "teras", "taş işçiliği"],
     "isFeatured": true,
     "sources": [
@@ -109,9 +117,10 @@
     "name": "Kasımiye Medresesi",
     "slug": "kasimiye-medresesi",
     "category": "tarihi",
-    "shortDescription": "Avlusundaki su kanalı hayatın akışını anlatan, Artuklu döneminde başlanıp Akkoyunlular zamanında tamamlanan medrese.",
-    "longDescription": "Kasımiye Medresesi, eski şehrin batısında ve biraz aşağısında, ovaya doğru açılan geniş bir düzlükte durur. Ulu Cami'nin yaklaşık 1,7 kilometre batısındadır ve yaklaşık 975 metre yükseklikte, güney cephesi doğrudan ovaya bakar. Dikdörtgen planlı, iki katlı ve tek avlulu yapıda on biri altta, on ikisi üstte olmak üzere yirmi üç öğrenci hücresi bulunur. Avlunun ortasındaki su kanalı ve havuz, yerel anlatıda insan ömrünün evreleri olarak okunur: kaynaktan çıkan su, genişleyen havuz ve sonunda kaybolan akış. Dersliklerin kapıları bilerek alçak yapılmıştır, böylece giren herkes eğilmek zorunda kalır.",
-    "history": "Yapıya, Zinciriye Medresesi'nin de banisi olan Artuklu sultanı Melik Zahir Necmeddin İsa döneminde başlandı. Sultan İsa 1407'de Karakoyunlulara karşı savaşırken öldürülünce yapı yarım kaldı. Medrese, Akkoyunlu döneminde, sultan Muizzeddin'in oğlu Kasım adına tamamlandı; kaynaklarda tamamlanma yılı için 1445 ve 1469 tarihleri birlikte geçer. 16. yüzyılda Mardin'in en zengin vakfa sahip medresesiydi ve Birinci Dünya Savaşı sırasında kapandı; 1924'teki eğitim reformuyla Türkiye'deki bütün medreseler gibi resmen kapatıldı. Yapıda batıda bir Şafii mescidi, doğuda daha küçük bir Sünni mescidi, bir türbe ve bir çeşme yer alır.",
+    "what": "15. yüzyıldan medrese",
+    "shortDescription": "Avludaki suyun yolu, yerel anlatıda insan ömrüdür: kaynak, havuz, sonunda kaybolan akış. Yapıya Artuklular başladı, Akkoyunlular bitirdi.",
+    "longDescription": "Kasımiye Medresesi, eski şehrin batısında ve biraz aşağısında, ovaya doğru açılan geniş bir düzlükte durur. Ulu Cami’nin yaklaşık 1,7 kilometre batısındadır ve yaklaşık 975 metre yükseklikte, güney cephesi doğrudan ovaya bakar. Dikdörtgen planlı, iki katlı ve tek avlulu yapıda on biri altta, on ikisi üstte olmak üzere yirmi üç öğrenci hücresi bulunur. Avlunun ortasındaki su kanalı ve havuz, yerel anlatıda insan ömrünün evreleri olarak okunur: kaynaktan çıkan su, genişleyen havuz ve sonunda kaybolan akış. Dersliklerin kapıları bilerek alçak yapılmıştır, böylece giren herkes eğilmek zorunda kalır.",
+    "history": "Yapıya, Zinciriye Medresesi’nin de banisi olan Artuklu sultanı Melik Zahir Necmeddin İsa döneminde başlandı. Sultan İsa 1407’de Karakoyunlulara karşı savaşırken öldürülünce yapı yarım kaldı. Medrese, Akkoyunlu döneminde, sultan Muizzeddin’in oğlu Kasım adına tamamlandı; kaynaklarda tamamlanma yılı için 1445 ve 1469 tarihleri birlikte geçer. 16. yüzyılda Mardin’in en zengin vakfa sahip medresesiydi ve Birinci Dünya Savaşı sırasında kapandı; 1924’teki eğitim reformuyla Türkiye’deki bütün medreseler gibi resmen kapatıldı. Yapıda batıda bir Şafii mescidi, doğuda daha küçük bir Sünni mescidi, bir türbe ve bir çeşme yer alır.",
     "activities": [
       "Avludaki su kanalını kaynağından havuza kadar izle",
       "Alçak derslik kapılarından geçerken eğilme geleneğini dene",
@@ -119,7 +128,7 @@
       "İki mescidi ve türbeyi gez"
     ],
     "tips": [
-      "Eski şehir merkezine yürüme mesafesinde değildir, araçla gidin.",
+      "Eski şehir merkezine yürüme mesafesinde değildir, araçla git.",
       "Öğleden sonra güney cephesi ışığı çok sert olur.",
       "Yapı bugün El Cezire Sanat Müzesi olarak da kullanılmaktadır."
     ],
@@ -129,9 +138,9 @@
       "Ova manzarasını güney cephesinden geniş açıyla çek."
     ],
     "safetyNotes": [
-      "İçeride kullanımda olan iki mescit vardır, mütevazı kıyafet tercih edin.",
+      "İçeride kullanımda olan iki mescit vardır, mütevazı kıyafet tercih et.",
       "Avlu taşları ıslakken kaygan olur.",
-      "Yaz aylarında gölge azdır, su ve şapka alın."
+      "Yaz aylarında gölge azdır, su ve şapka al."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kas%C4%B1miye%20medrese%2C%20Mardin%2C%20Turkey.JPG?width=1200",
     "imageCredit": "Nedim Ardoğa, Wikimedia Commons",
@@ -148,6 +157,7 @@
     "approxLongitude": 40.71981,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 45,
+    "visit": { "era": { "century": 15, "basis": "completed" }, "byCar": true, "best": ["morning"], "modestDress": true },
     "tags": ["medrese", "artuklu", "akkoyunlu", "su kanalı", "avlu", "tarih", "manzara"],
     "isFeatured": false,
     "sources": [
@@ -162,14 +172,15 @@
     "name": "Mardin Müzesi",
     "slug": "mardin-muzesi",
     "category": "tarihi",
-    "shortDescription": "1895'te Süryani Katolik Patrikhanesi olarak yapılmış konakta, kırk beş bini aşkın eserle bölgenin hafızası.",
-    "longDescription": "Mardin Müzesi, Cumhuriyet Meydanı'nın hemen kenarında, 1895'te Süryani Katolik Patrikhanesi olarak inşa edilmiş görkemli bir taş yapıdadır. Aynı yapı adasının doğusunda Meryem Ana Kilisesi yer alır. Koleksiyon kırk beş bin eseri aşar ve Paleolitik çağdan, yani yaklaşık M.Ö. 45.000'den başlayarak bölgenin bütün katmanlarını kapsar. Kalıcı salonlar Arkeolojik Kazılar, İnanç, Ticaret ve Yaşam başlıklarını taşır; ayrıca Bakanlığın Türkiye'de ilk olarak nitelediği bir Sahte Eserler salonu bulunur. Ticaret salonundaki Sürekli Definesi, Kızıltepe'nin Sürekli köyünde bulunmuş 9. ile 14. yüzyıl arası Abbasi, İlhanlı, Eyyubi, Bizans, Zengi ve Artuklu altın ve gümüş sikkelerini bir araya getirir. Güneydeki U planlı avlu ovaya bakar ve içinde bir Arkeopark ile beş yüz kişilik bir amfi tiyatro barındırır.",
-    "history": "Yapı 1895 yılında Patrik Ignatios Behnam Banni tarafından Süryani Katolik Patrikhanesi olarak inşa edildi. Kültür Bakanlığı binayı Süryani Katolik Vakfı'ndan satın aldı, restore etti ve 2000 yılında Mardin Müzesi olarak açtı. Müzenin daha önceki adresi Zinciriye Medresesi'ydi. Müzenin kuzeybatısındaki idari bina, tescilli 19. yüzyıl geleneksel Mardin evidir; Bakanlık ve Mardin Valiliği tarafından restore edilerek 2012'de hizmete girdi ve müzeye bir asma köprüyle bağlandı. Uzmanlık kütüphanesi 2010'da kuruldu ve yirmi bine yakın kaynak barındırır.",
+    "what": "Eski Süryani patrikhanesinde müze",
+    "shortDescription": "1895’te Süryani Katolik Patrikhanesi olarak yapıldı, 2000’de müze oldu. Kırk beş binden fazla eserin yanında bir de Sahte Eserler salonu var.",
+    "longDescription": "Mardin Müzesi, Cumhuriyet Meydanı’nın hemen kenarında, 1895’te Süryani Katolik Patrikhanesi olarak inşa edilmiş görkemli bir taş yapıdadır. Aynı yapı adasının doğusunda Meryem Ana Kilisesi yer alır. Koleksiyon kırk beş bin eseri aşar ve Paleolitik çağdan, yani yaklaşık M.Ö. 45.000’den başlayarak bölgenin bütün katmanlarını kapsar. Kalıcı salonlar Arkeolojik Kazılar, İnanç, Ticaret ve Yaşam başlıklarını taşır; ayrıca Bakanlığın Türkiye’de ilk olarak nitelediği bir Sahte Eserler salonu bulunur. Ticaret salonundaki Sürekli Definesi, Kızıltepe’nin Sürekli köyünde bulunmuş 9. ile 14. yüzyıl arası Abbasi, İlhanlı, Eyyubi, Bizans, Zengi ve Artuklu altın ve gümüş sikkelerini bir araya getirir. Güneydeki U planlı avlu ovaya bakar ve içinde bir Arkeopark ile beş yüz kişilik bir amfi tiyatro barındırır.",
+    "history": "Yapı 1895 yılında Patrik Ignatios Behnam Banni tarafından Süryani Katolik Patrikhanesi olarak inşa edildi. Kültür Bakanlığı binayı Süryani Katolik Vakfı’ndan satın aldı, restore etti ve 2000 yılında Mardin Müzesi olarak açtı. Müzenin daha önceki adresi Zinciriye Medresesi’ydi. Müzenin kuzeybatısındaki idari bina, tescilli 19. yüzyıl geleneksel Mardin evidir; Bakanlık ve Mardin Valiliği tarafından restore edilerek 2012’de hizmete girdi ve müzeye bir asma köprüyle bağlandı. Uzmanlık kütüphanesi 2010’da kuruldu ve yirmi bine yakın kaynak barındırır.",
     "activities": [
-      "Sürekli Definesi'ndeki Artuklu ve Abbasi sikkelerini incele",
+      "Sürekli Definesi’ndeki Artuklu ve Abbasi sikkelerini incele",
       "Sahte Eserler salonunda neyin nasıl ayırt edildiğini öğren",
       "Dara kazılarından çıkan Roma dönemi buluntularını gör",
-      "Güney avlusundaki Arkeopark'ta ovaya karşı bir mola ver"
+      "Güney avlusundaki Arkeopark’ta ovaya karşı bir mola ver"
     ],
     "tips": [
       "Pazartesi günleri kapalıdır.",
@@ -179,11 +190,11 @@
     "photoTips": [
       "Cephedeki oyma taş pencere çerçevelerini sabah ışığında çek.",
       "Avludan ovaya bakan kareyi kemerlerin arasından dene.",
-      "İç mekanda flaş kullanımı için görevlilere danışın."
+      "İç mekânda flaş kullanımı için görevlilere danış."
     ],
     "safetyNotes": [
-      "Ziyaret saatleri 08.30 ile 17.30 arasındadır, gişe 17.10'da kapanır.",
-      "Vitrinlere dokunmayın ve çantanızı önde taşıyın.",
+      "Ziyaret saatleri 08.30 ile 17.30 arasındadır, gişe 17.10’da kapanır.",
+      "Vitrinlere dokunma ve çantanı önde taşı.",
       "Bahçe merdivenleri yağmurda kayganlaşır."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Museum%20Exterior%20in%202025%201055.jpg?width=1200",
@@ -201,6 +212,7 @@
     "approxLongitude": 40.73477,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 75,
+    "visit": { "era": { "year": 1895, "basis": "built" }, "hours": { "open": "08:30", "close": "17:30", "lastEntry": "17:10" }, "closedDays": [1], "best": ["morning"] },
     "tags": ["müze", "arkeoloji", "sikke", "tarih", "patrikhane", "sürekli definesi", "dara"],
     "isFeatured": true,
     "sources": [
@@ -214,18 +226,19 @@
     "name": "Sakıp Sabancı Mardin Kent Müzesi",
     "slug": "sakip-sabanci-mardin-kent-muzesi",
     "category": "tarihi",
-    "shortDescription": "1889'da Süvari Kışlası olarak yapılmış, Mardinli mimar Sarkis Lole imzalı yapıda kent müzesi ve sanat galerisi.",
-    "longDescription": "Sakıp Sabancı Mardin Kent Müzesi, eski şehrin doğu ucunda, adını yanındaki geçitten alan Abbara Geçidi'nin kenarında durur. Yapı 1889'da Süvari Kışlası olarak inşa edildi ve Mardin'in Sinan'ı diye anılan Osmanlı Ermeni mimarı Sarkis Elyas Lole tarafından tasarlandı. İki katın alttaki, güney kapısından girilen bölümü kışlanın ahırıydı. Müze bugün Mardin'in gündelik hayatını, zanaatlarını ve kent belleğini anlatır; aynı çatı altındaki Dilek Sabancı Sanat Galerisi ise dönemsel sergilere ev sahipliği yapar.",
-    "history": "Bina, Sultan İkinci Abdülhamid döneminde Diyarbakır valisi Hacı Hasan Paşa tarafından 1889'da Süvari Kışlası olarak yaptırıldı. Sonraki yıllarda Jandarma Komutanlığı askerlik şubesi ve jandarma karakolu olarak kullanıldı; 1991 ile 2003 arasında ise vergi dairesi oldu. 2000 yılında ÇEKÜL Vakfı yapının kurtarılması için bir kampanya yürüttü ve dönemin İstanbul valisi, Mardin doğumlu Muammer Güler, destek için Sakıp Sabancı'ya başvurdu. Sakıp Sabancı'nın 2004'teki vefatının ardından projeyi Sabancı Vakfı ve aile üstlendi. Müze ve galeri protokolü 28 Mart 2006'da Mardin valisi Mehmet Kılıçlar ile Sabancı Vakfı Mütevelli Heyeti Başkanı Güler Sabancı arasında imzalandı ve restorasyon aynı yıl başladı. Yapı bugün Sabancı Vakfı bünyesinde özel müze olarak işletilmektedir.",
+    "what": "Eski süvari kışlasında kent müzesi",
+    "shortDescription": "1889’da Ermeni mimar Sarkis Lole’nin çizimiyle Süvari Kışlası olarak yapıldı. Alt katı kışlanın ahırıydı; bugün kent müzesi ve sanat galerisi.",
+    "longDescription": "Sakıp Sabancı Mardin Kent Müzesi, eski şehrin doğu ucunda, adını yanındaki geçitten alan Abbara Geçidi’nin kenarında durur. Yapı 1889’da Süvari Kışlası olarak inşa edildi ve Mardin’in Sinan’ı diye anılan Osmanlı Ermeni mimarı Sarkis Elyas Lole tarafından tasarlandı. İki katın alttaki, güney kapısından girilen bölümü kışlanın ahırıydı. Müze bugün Mardin’in gündelik hayatını, zanaatlarını ve kent belleğini anlatır; aynı çatı altındaki Dilek Sabancı Sanat Galerisi ise dönemsel sergilere ev sahipliği yapar.",
+    "history": "Bina, Sultan İkinci Abdülhamid döneminde Diyarbakır valisi Hacı Hasan Paşa tarafından 1889’da Süvari Kışlası olarak yaptırıldı. Sonraki yıllarda Jandarma Komutanlığı askerlik şubesi ve jandarma karakolu olarak kullanıldı; 1991 ile 2003 arasında ise vergi dairesi oldu. 2000 yılında ÇEKÜL Vakfı yapının kurtarılması için bir kampanya yürüttü ve dönemin İstanbul valisi, Mardin doğumlu Muammer Güler, destek için Sakıp Sabancı’ya başvurdu. Sakıp Sabancı’nın 2004’teki vefatının ardından projeyi Sabancı Vakfı ve aile üstlendi. Müze ve galeri protokolü 28 Mart 2006’da Mardin valisi Mehmet Kılıçlar ile Sabancı Vakfı Mütevelli Heyeti Başkanı Güler Sabancı arasında imzalandı ve restorasyon aynı yıl başladı. Yapı bugün Sabancı Vakfı bünyesinde özel müze olarak işletilmektedir.",
     "activities": [
-      "Kışla dönemine ait alt kat ahır mekanını gör",
-      "Sarkis Lole'nin taş cephe işçiliğini incele",
+      "Kışla dönemine ait alt kat ahır mekânını gör",
+      "Sarkis Lole’nin taş cephe işçiliğini incele",
       "Kent belleği sergisinde Mardin zanaatlarını takip et",
-      "Dilek Sabancı Sanat Galerisi'ndeki güncel sergiye bak"
+      "Dilek Sabancı Sanat Galerisi’ndeki güncel sergiye bak"
     ],
     "tips": [
       "Özel müzedir, MüzeKart burada geçmez.",
-      "Ziyaret saatleri mevsime göre değişebilir, gitmeden önce telefonla teyit edin.",
+      "Ziyaret saatleri mevsime göre değişebilir, gitmeden önce telefonla teyit et.",
       "Yanındaki Abbara Geçidi, şehrin en bilinen abbaralarındandır."
     ],
     "photoTips": [
@@ -235,15 +248,15 @@
     ],
     "safetyNotes": [
       "Girişte bilet alınması gerekir.",
-      "Sergi salonlarında flaş kullanımı sınırlı olabilir, görevlilere danışın.",
-      "Alt kat mekanları serindir, yazın bile üstünüze bir şey alın."
+      "Sergi salonlarında flaş kullanımı sınırlı olabilir, görevlilere danış.",
+      "Alt kat mekânları serindir, yazın bile üstüne bir şey al."
     ],
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Sak%C4%B1p%20Sabanc%C4%B1%20Mardin%20Kent%20M%C3%BCzesi%20in%202025%200824.jpg?width=1200",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Sak%C4%B1p%20Sabanc%C4%B1%20Mardin%20Kent%20M%C3%BCzesi%20in%202025%200823.jpg?width=1200",
     "imageCredit": "Dosseman, Wikimedia Commons",
     "imageLicense": "CC BY-SA 4.0",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0824.jpg",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0823.jpg",
     "gallery": [
-      { "credit": "Dosseman, Wikimedia Commons", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0823.jpg" },
+      { "credit": "Dosseman, Wikimedia Commons", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0824.jpg" },
       { "credit": "Dosseman, Wikimedia Commons", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0827.jpg" },
       { "credit": "Dosseman, Wikimedia Commons", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Sak%C4%B1p_Sabanc%C4%B1_Mardin_Kent_M%C3%BCzesi_in_2025_0830_03.jpg" }
     ],
@@ -253,6 +266,7 @@
     "approxLongitude": 40.74601,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 60,
+    "visit": { "era": { "year": 1889, "basis": "built" }, "best": ["midday"] },
     "tags": ["müze", "kışla", "sarkis lole", "kent müzesi", "sanat galerisi", "osmanlı", "abbara"],
     "isFeatured": false,
     "sources": [
@@ -267,29 +281,29 @@
     "name": "Mardin Kalesi",
     "slug": "mardin-kalesi",
     "category": "fotograf",
-    "shortDescription": "Kartal Yuvası denen, şehrin tepesindeki askeri bölge. İçine girilemez, ama aşağıdan bakışı Mardin'in en güçlü manzarasıdır.",
+    "what": "Askeri bölge",
+    "shortDescription": "Halk arasında Kartal Yuvası. En iyi Zinciriye Medresesi’nin terasından görünür.",
     "longDescription": "Mardin Kalesi, eski şehrin üzerinde uzanan uzun kayalık sırtı boydan boya kaplar ve ovadan yaklaşık bin metre yükselir. Halk arasında Kartal Yuvası diye anılır. Bugün askeri bölgedir ve ziyarete kapalıdır: içine girilemez, kale yapıları ve tesisler fotoğraflanamaz. Buna karşılık kaleye doğru tırmanan sokaklardan bakıldığında, taş evlerin kademe kademe aşağı indiği ve ovanın ufka kadar açıldığı manzara şehrin en etkileyici görüntüsüdür. Bu kayıt, kaleyi ziyaret etmen için değil, aşağıdan doğru şekilde görmen ve sınırı bilmen için burada.",
-    "history": "Kale büyük olasılıkla 10. yüzyılda Hamdaniler döneminde inşa edildi; 885'te Hamdan bin Hamdun tarafından alındı, 894'te Abbasi halifesi Mutazıd tarafından geri kazanıldı. Bugünkü surlar büyük ölçüde Akkoyunlu ve Osmanlı dönemlerinde, muhtemelen Artuklu malzemesi yeniden kullanılarak örüldü. Üçüncü Selim döneminde kısmen onarıldı, Osmanlı'nın son döneminde ise bakımsız kaldı. Kale 1366 ve 1383'teki Karakoyunlu saldırılarına direndi, 1432'de Akkoyunlulara teslim oldu ve şehrin 1515'te teslim olmasının ardından 1517'de Osmanlı kuvvetlerince alındı. 19. yüzyıla kadar içi yoğun şekilde meskundu; içeride küçük bir mescidin kalıntıları vardır ve Artuklu hükümdarı Necmeddin İlgazi'ye atfedilen bir kitabe 1269'daki onarımı kaydeder. Ermeni soykırımı sırasında kale hapishane olarak kullanıldı. Mardin Müzesi kalede Artuklu, Akkoyunlu ve Osmanlı katmanlarını kapsayan arkeolojik kazılar yürütmüştür.",
+    "history": "Kale büyük olasılıkla 10. yüzyılda Hamdaniler döneminde inşa edildi; 885’te Hamdan bin Hamdun tarafından alındı, 894’te Abbasi halifesi Mutazıd tarafından geri kazanıldı. Bugünkü surlar büyük ölçüde Akkoyunlu ve Osmanlı dönemlerinde, muhtemelen Artuklu malzemesi yeniden kullanılarak örüldü. Üçüncü Selim döneminde kısmen onarıldı, Osmanlı’nın son döneminde ise bakımsız kaldı. Kale 1366 ve 1383’teki Karakoyunlu saldırılarına direndi, 1432’de Akkoyunlulara teslim oldu ve şehrin 1515’te teslim olmasının ardından 1517’de Osmanlı kuvvetlerince alındı. 19. yüzyıla kadar içi yoğun şekilde meskundu; içeride küçük bir mescidin kalıntıları vardır ve Artuklu hükümdarı Necmeddin İlgazi’ye atfedilen bir kitabe 1269’daki onarımı kaydeder. Ermeni soykırımı sırasında kale hapishane olarak kullanıldı. Mardin Müzesi kalede Artuklu, Akkoyunlu ve Osmanlı katmanlarını kapsayan arkeolojik kazılar yürütmüştür.",
     "activities": [
       "Kaleye çıkan sokaklardan taş şehrin kademeli dokusunu izle",
       "Sırtın uzunluğunu ve şehrin ona nasıl yaslandığını gözlemle",
       "Zinciriye Medresesi terasından kaleyi karşıdan gör"
     ],
     "tips": [
-      "Kale ziyarete kapalıdır, kapıya kadar gitmeyi planlamayın.",
+      "Kale ziyarete kapalıdır, kapıya kadar gitmeyi planlama.",
       "En iyi bakış açısı Zinciriye Medresesi ve üst sokaklardır.",
-      "Yokuş dik ve taş zemin kaygandır, rahat ayakkabı giyin."
+      "Yokuş dik ve taş zemin kaygandır, rahat ayakkabı giy."
     ],
     "photoTips": [
-      "Kale silüetini gün doğumunda, ışık sırta yandan vururken çek.",
-      "Taş evleri ön planda, kayalık sırtı arka planda katmanla.",
-      "Askeri tesisleri, antenleri ve nöbet noktalarını kadraja almayın."
+      "Yukarı sokaklardan aşağıya, kademe kademe inen taş evleri çek.",
+      "Askeri tesisleri, antenleri ve nöbet noktalarını kadraja alma."
     ],
     "safetyNotes": [
-      "Kale aktif bir askeri bölgedir ve ziyarete kapalıdır, girmeye çalışmayın.",
-      "Askeri tesisleri ve personeli fotoğraflamak yasaktır.",
-      "Uyarı levhalarına ve görevlilerin uyarılarına mutlaka uyun.",
-      "Yukarı sokaklarda korkuluksuz kenarlar vardır, kenardan uzak durun."
+      "Askeri bölge, girmek yasak.",
+      "Askeri tesisleri, nöbet noktalarını ve askerleri fotoğraflama; bu da yasaktır.",
+      "Uyarı levhalarına ve görevlilerin uyarılarına mutlaka uy.",
+      "Yukarı sokaklarda korkuluksuz kenarlar vardır, kenardan uzak dur."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20kalesi%20-%20panoramio.jpg?width=1200",
     "imageCredit": "Necim, Wikimedia Commons",
@@ -305,6 +319,7 @@
     "approxLongitude": 40.73839,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 20,
+    "visit": { "era": { "century": 10, "basis": "dated" }, "exteriorOnly": true, "viewFrom": "zinciriye-medresesi", "viewLabel": "Zinciriye terasına git", "best": ["morning"] },
     "tags": ["kale", "manzara", "fotoğraf", "kartal yuvası", "askeri bölge", "silüet", "tarih"],
     "isFeatured": false,
     "sources": [
@@ -320,9 +335,10 @@
     "name": "Kırklar Kilisesi",
     "slug": "kirklar-kilisesi",
     "category": "inanc-kultur",
-    "shortDescription": "Mor Behnam adına kurulmuş, 1293'ten sonra Süryani Patriklik Kilisesi olan ve taş oyma sunak perdeleriyle bilinen 6. yüzyıl kilisesi.",
-    "longDescription": "Kırklar Kilisesi, dar bir sokağın içinde, dışarıdan neredeyse fark edilmeyen bir kapının ardındadır. Geniş avlusunda çan kulesi evi bulunur, kiliseye üç ayrı kapıdan girilir. İç mekanın en dikkat çekici yanı, ince ince oyulmuş taş sunak perdeleri ve dört yüz yıllık ahşap sunak kapılarıdır; divanın taş işçiliği dantel gibidir. Kök boyayla basılmış perdeler ve Deyrulzafaran matbaasından günümüze ulaşan basılı eserler de burada sergilenir. Kilise hâlâ ibadete açıktır ve Mardin'in Süryani cemaatinin merkezlerinden biridir.",
-    "history": "Yapı 6. yüzyılın ortalarına tarihlenir; Türkçe kaynaklarda inşa yılı 569 olarak verilir. 1293'te Süryani Patriklik Kilisesi oldu. Aslen Mor Behnam adına kurulmuştu; 12. yüzyılda Mardin'deki asıl Kırklar kilisesi camiye çevrilince adı Kırklar olarak değişti. Yerel gelenek, Kırk Şehitler'in emanetlerinin 1170'te bu kiliseye getirildiğini anlatır. Patrikhaneye ait konut ekleri 19. yüzyılda ve 20. yüzyılın başında genişletildi.",
+    "what": "6. yüzyıldan Süryani kilisesi",
+    "shortDescription": "6. yüzyıldan kalma Süryani kilisesi, hâlâ ibadete açık. Sunak perdeleri taştan oyulmuş, ahşap sunak kapıları dört yüz yıllık.",
+    "longDescription": "Kırklar Kilisesi, dar bir sokağın içinde, dışarıdan neredeyse fark edilmeyen bir kapının ardındadır. Geniş avlusunda çan kulesi evi bulunur, kiliseye üç ayrı kapıdan girilir. İç mekânın en dikkat çekici yanı, ince ince oyulmuş taş sunak perdeleri ve dört yüz yıllık ahşap sunak kapılarıdır; divanın taş işçiliği dantel gibidir. Kök boyayla basılmış perdeler ve Deyrulzafaran matbaasından günümüze ulaşan basılı eserler de burada sergilenir. Kilise hâlâ ibadete açıktır ve Mardin’in Süryani cemaatinin merkezlerinden biridir.",
+    "history": "Yapı 6. yüzyılın ortalarına tarihlenir; Türkçe kaynaklarda inşa yılı 569 olarak verilir. 1293’te Süryani Patriklik Kilisesi oldu. Aslen Mor Behnam adına kurulmuştu; 12. yüzyılda Mardin’deki asıl Kırklar kilisesi camiye çevrilince adı Kırklar olarak değişti. Yerel gelenek, Kırk Şehitler’in emanetlerinin 1170’te bu kiliseye getirildiğini anlatır. Patrikhaneye ait konut ekleri 19. yüzyılda ve 20. yüzyılın başında genişletildi.",
     "activities": [
       "Taş oyma sunak perdelerini yakından incele",
       "Dört yüz yıllık ahşap sunak kapılarını gör",
@@ -330,19 +346,19 @@
       "Deyrulzafaran matbaasından kalan basılı eserlere bak"
     ],
     "tips": [
-      "Kapı her zaman açık olmayabilir, görevliye ya da cemaate danışın.",
+      "Kapı her zaman açık olmayabilir, görevliye ya da cemaate danış.",
       "Ayin sırasında ziyaret uygun değildir.",
-      "Sokak dardır, tabelayı kaçırmamak için yavaş yürüyün."
+      "Sokak dardır, tabelayı kaçırmamak için yavaş yürü."
     ],
     "photoTips": [
       "Sunak perdesinin oyma dokusunu yandan gelen ışıkla çek.",
       "Avludan çan kulesini gökyüzüyle çerçevele.",
-      "İç mekan karanlıktır, flaş yerine yüksek ISO tercih edin."
+      "İç mekân karanlıktır, flaş yerine yüksek ISO tercih et."
     ],
     "safetyNotes": [
-      "İbadete açık bir kilisedir, sessiz ve saygılı olun.",
-      "Mütevazı kıyafet tercih edin.",
-      "Fotoğraf çekmeden önce izin isteyin, ayinde kesinlikle çekmeyin."
+      "İbadete açık bir kilisedir, sessiz ve saygılı ol.",
+      "Mütevazı kıyafet tercih et.",
+      "Fotoğraf çekmeden önce izin iste, ayinde kesinlikle çekme."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Forty%20martyrs%20church.jpg?width=1200",
     "imageCredit": "Immano82, Wikimedia Commons",
@@ -359,6 +375,7 @@
     "approxLongitude": 40.73282,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "worship": "church", "era": { "century": 6, "basis": "dated" }, "modestDress": true },
     "tags": ["kilise", "süryani", "mor behnam", "kırklar", "inanç", "taş işçiliği", "patrikhane"],
     "isFeatured": false,
     "sources": [
@@ -373,8 +390,9 @@
     "name": "Şehidiye Medresesi ve Camii",
     "slug": "sehidiye-medresesi-ve-camii",
     "category": "inanc-kultur",
-    "shortDescription": "Sarkis Lole'nin 1916'da yeniden yaptığı, bitkisel bezemeli ve güneş kabartmalı minaresiyle şehrin en çok fotoğraflanan minaresi.",
-    "longDescription": "Şehidiye Medresesi ve Camii, ana cadde olan 1. Cadde'nin kenarında, çarşı kalabalığının hemen yanındadır. Revaklı avlusu ve eyvanlarıyla bir medrese şeması kurar, güney tarafında iki sahınlı camisi bulunur. Yapının en tanınan parçası minaresidir: yıkılmış olan eski minare, 1916 ve 1917 yıllarında Mardinli Osmanlı Ermeni mimar Sarkis Lole tarafından eklektik bir üslupla yeniden yapıldı. Burmalı gövde, bitkisel bezeme kuşakları ve güneş kabartmaları onu Mardin'in en çok fotoğraflanan minaresi hâline getirdi.",
+    "what": "13. yüzyıldan medrese ve cami",
+    "shortDescription": "13. yüzyıl medresesi. Burmalı minaresini 1916 ile 1917’de Mardinli Ermeni mimar Sarkis Lole yeniden yaptı; üstünde güneş kabartmaları var.",
+    "longDescription": "Şehidiye Medresesi ve Camii, ana cadde olan 1. Cadde’nin kenarında, çarşı kalabalığının hemen yanındadır. Revaklı avlusu ve eyvanlarıyla bir medrese şeması kurar, güney tarafında iki sahınlı camisi bulunur. Yapının en tanınan parçası minaresidir: yıkılmış olan eski minare, 1916 ve 1917 yıllarında Mardinli Osmanlı Ermeni mimar Sarkis Lole tarafından eklektik bir üslupla yeniden yapıldı. Burmalı gövde, bitkisel bezeme kuşakları ve güneş kabartmaları onu Mardin’in en çok fotoğraflanan minaresi hâline getirdi.",
     "history": "Yapı, Artuklu hükümdarı Melik Mansur Nasreddin Artuk Arslan tarafından, 13. yüzyılın başlarında inşa ettirildi; Artuk Arslan 1200 ile 1239 arasında hüküm sürdü. Medrese Osmanlı döneminde genişletildi. Tekrarlanan değişiklik, onarım ve eklemeler sonucunda medresenin özgün hâlinden bugüne az şey kalmıştır. Yıkık minare, 1916 ve 1917 yıllarında mimar Sarkis Lole tarafından yeniden inşa edildi.",
     "activities": [
       "Burmalı minarenin bezeme kuşaklarını aşağıdan incele",
@@ -382,7 +400,7 @@
       "İki sahınlı cami bölümüne göz at"
     ],
     "tips": [
-      "Minarenin en iyi göründüğü yer 1. Cadde'nin karşı kaldırımıdır.",
+      "Minarenin en iyi göründüğü yer 1. Cadde’nin karşı kaldırımıdır.",
       "Namaz vakitleri dışında ziyaret daha rahattır.",
       "Çarşı kalabalığının içindedir, öğle saatlerinde yoğun olur."
     ],
@@ -392,9 +410,9 @@
       "Öğleden sonra ışık minarenin doğu yüzünü daha iyi ortaya çıkarır."
     ],
     "safetyNotes": [
-      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçının.",
-      "Mütevazı kıyafet tercih edin.",
-      "Cadde kenarında durup fotoğraf çekerken trafiğe dikkat edin."
+      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçın.",
+      "Mütevazı kıyafet tercih et.",
+      "Cadde kenarında durup fotoğraf çekerken trafiğe dikkat et."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Sehidiye%20Medresesi%202382.jpg?width=1200",
     "imageCredit": "Dosseman, Wikimedia Commons",
@@ -411,6 +429,7 @@
     "approxLongitude": 40.74334,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 20,
+    "visit": { "worship": "mosque", "era": { "century": 13, "basis": "built" }, "modestDress": true },
     "tags": ["medrese", "cami", "minare", "sarkis lole", "artuklu", "bezeme", "fotoğraf"],
     "isFeatured": false,
     "sources": [
@@ -424,9 +443,10 @@
     "name": "Latifiye Camii",
     "slug": "latifiye-camii",
     "category": "inanc-kultur",
-    "shortDescription": "1314'te yapılmış, bulunduğu mahalleye adını veren ve zengin bezemeli kapılarıyla bilinen Artuklu dönemi camisi.",
+    "what": "1371 tarihli cami",
+    "shortDescription": "1371’de yapıldı, mahalle adını ondan aldı. Çarşının bir sokak içinde kaldığı için avlusu sakindir.",
     "longDescription": "Latifiye Camii, Abdüllatif Camii adıyla da bilinir ve bulunduğu Latifiye Mahallesi adını bu yapıdan alır. Avlulu bir külliye düzenine sahiptir; dış ve iç kapıları klasik üslupta, yoğun bezemelidir. Çarşı gürültüsünden bir sokak içeride kaldığı için avlusu şehir merkezindeki en sakin mola noktalarından biridir.",
-    "history": "Cami 1314 yılında, Artuklu sultanları Melik Salih ve Melik Muzaffer döneminde görev yapan Abdüllatif bin Abdullah tarafından inşa ettirildi. Minare 19. yüzyılda, Mısır valisi Muhammed Ziya Tayyar Paşa tarafından eklendi.",
+    "history": "Taç kapısındaki kitabeye göre camiyi 1371 yılında (H. 772), Artuklu sultanları Melik Salih ve Melik Muzaffer’e hizmet etmiş olan Abdüllatif bin Abdullah yaptırdı. Bugünkü minareyi 1840’ların ortasında Musul valisi Gürcü Mehmed Paşa ekletti.",
     "activities": [
       "İç ve dış kapılardaki bezeme işçiliğini incele",
       "Avluda kısa bir mola ver",
@@ -434,15 +454,15 @@
     ],
     "tips": [
       "Namaz vakitleri dışında ziyaret daha sakindir.",
-      "Ana caddeden bir sokak içeridedir, tabelayı takip edin."
+      "Ana caddeden bir sokak içeridedir, tabelayı takip et."
     ],
     "photoTips": [
       "Taç kapının bezemelerini yan ışıkta çek.",
       "Avludan minareyi kemer boşluğunun içine yerleştir."
     ],
     "safetyNotes": [
-      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçının.",
-      "Mütevazı kıyafet tercih edin, girişte ayakkabılarınızı çıkarın."
+      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçın.",
+      "Mütevazı kıyafet tercih et, girişte ayakkabılarını çıkar."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20Latifiye%20Mosque%20Outside%20in%202025%201029.jpg?width=1200",
     "imageCredit": "Dosseman, Wikimedia Commons",
@@ -459,9 +479,18 @@
     "approxLongitude": 40.73445,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 20,
+    "visit": { "worship": "mosque", "era": { "year": 1371, "basis": "inscription" }, "modestDress": true, "shoesOff": true },
     "tags": ["cami", "artuklu", "abdüllatif", "bezeme", "avlu", "inanç"],
     "isFeatured": false,
     "sources": [
+      {
+        "title": "Abdüllatif Camii, TDV İslâm Ansiklopedisi",
+        "url": "https://islamansiklopedisi.org.tr/abdullatif-camii"
+      },
+      {
+        "title": "Abdüllatif (Latifiye) Camii, Türkiye Kültür Portalı",
+        "url": "https://www.kulturportali.gov.tr/turkiye/mardin/kulturenvanteri/abdullatif-latifiye-camii"
+      },
       { "title": "Mardin, Wikipedia (camiler)", "url": "https://en.wikipedia.org/wiki/Mardin" },
       { "title": "Sinclair, T. A. (1989), Eastern Turkey: an architectural and archaeological survey, Cilt III" }
     ],
@@ -472,29 +501,30 @@
     "name": "Revaklı Çarşı",
     "slug": "revakli-carsi",
     "category": "carsi",
-    "shortDescription": "Tellallar Çarşısı olarak da bilinen, bakırcı çekiçlerinin sesiyle dolu kemer altı çarşı.",
-    "longDescription": "Revaklı Çarşı, 1. Cadde boyunca uzanan ve Ulu Cami'nin yaklaşık yüz elli metre doğusunda yoğunlaşan kemer altı çarşıdır; Tellallar Çarşısı adıyla da anılır. Bakırcılar burada hâlâ elle çalışır ve sokağın sesini çekiç darbeleri belirler. Telkari işleyen gümüş atölyeleri, baharatçılar, sabuncular ve ip eğiren semerciler aynı hat üzerinde sıralanır. Ulu Cami'nin hemen kuzeyindeki Kayseriye Çarşısı ise çarşı dokusunun en eski parçasıdır ve kalın iki sıra sütun üzerine oturan çapraz tonozlarıyla ayırt edilir.",
-    "history": "Revaklı Çarşı, Türkçe kaynaklarda dua kubbesi geleneğinin Artuklu dönemine uzanan erken örneklerinden biri olarak anılır. Ulu Cami'nin kuzeyindeki Kayseriye Çarşısı'nın 1487 ile 1502 yılları arasında inşa edildiği tahmin edilir; Osmanlı kayıtları 1526'da 74, 1540'ta 80 ve 1564'te 111 dükkan (99'u faal) kaydeder. Mardin'in kapalı çarşısı 1891'de yandı. Yörede kayıtlı geleneksel zanaatlar arasında bakırcılık, telkari, taş işlemeciliği, ahşap oymacılığı ve semercilik bulunur.",
+    "what": "Kemerli eski çarşı",
+    "shortDescription": "Öteki adı Tellallar Çarşısı. Kemerlerin altında bakırcılar hâlâ elle çalışır; gümüşçüler, baharatçılar ve sabuncular aynı sırada.",
+    "longDescription": "Revaklı Çarşı, 1. Cadde boyunca uzanan ve Ulu Cami’nin yaklaşık yüz elli metre doğusunda yoğunlaşan kemer altı çarşıdır; Tellallar Çarşısı adıyla da anılır. Bakırcılar burada hâlâ elle çalışır ve sokağın sesini çekiç darbeleri belirler. Telkari işleyen gümüş atölyeleri, baharatçılar, sabuncular ve ip eğiren semerciler aynı hat üzerinde sıralanır. Ulu Cami’nin hemen kuzeyindeki Kayseriye Çarşısı ise çarşı dokusunun en eski parçasıdır ve kalın iki sıra sütun üzerine oturan çapraz tonozlarıyla ayırt edilir.",
+    "history": "Revaklı Çarşı, Türkçe kaynaklarda dua kubbesi geleneğinin Artuklu dönemine uzanan erken örneklerinden biri olarak anılır. Ulu Cami’nin kuzeyindeki Kayseriye Çarşısı’nın 1487 ile 1502 yılları arasında inşa edildiği tahmin edilir; Osmanlı kayıtları 1526’da 74, 1540’ta 80 ve 1564’te 111 dükkân (99’u faal) kaydeder. Mardin’in kapalı çarşısı 1891’de yandı. Yörede kayıtlı geleneksel zanaatlar arasında bakırcılık, telkari, taş işlemeciliği, ahşap oymacılığı ve semercilik bulunur.",
     "activities": [
       "Bakırcıların elle dövme işini izle",
       "Telkari gümüş atölyelerinde işçiliği yakından gör",
       "Baharatçılardan yöresel karışımlara bak",
-      "Kayseriye Çarşısı'nın çapraz tonozlarının altından geç"
+      "Kayseriye Çarşısı’nın çapraz tonozlarının altından geç"
     ],
     "tips": [
-      "Sabah erken saatlerde ustalar tezgah başındadır, çarşı da daha sakindir.",
-      "Pazar günleri birçok dükkan kapalıdır.",
+      "Sabah erken saatlerde ustalar tezgâh başındadır, çarşı da daha sakindir.",
+      "Pazar günleri birçok dükkân kapalıdır.",
       "Pazarlık burada olağandır, ama kırıcı olmayan bir dille yapılır."
     ],
     "photoTips": [
       "Kemer altındaki ışık huzmelerini karşıdan çek.",
-      "Bakır tezgahını, çekicin hareketini yakalamak için düşük enstantanede dene.",
-      "Ustaları fotoğraflamadan önce mutlaka izin isteyin."
+      "Bakır tezgâhını, çekicin hareketini yakalamak için düşük enstantanede dene.",
+      "Ustaları fotoğraflamadan önce mutlaka izin iste."
     ],
     "safetyNotes": [
-      "Kalabalık saatlerde çantanızı önde taşıyın.",
-      "Atölyelerde sıcak metal ve kıvılcım olabilir, tezgaha yaklaşmayın.",
-      "Dar sokaklarda yük taşıyan el arabalarına yol verin."
+      "Kalabalık saatlerde çantanı önde taşı.",
+      "Atölyelerde sıcak metal ve kıvılcım olabilir, tezgâha yaklaşma.",
+      "Dar sokaklarda yük taşıyan el arabalarına yol ver."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20-%20Bazaar%202327.jpg?width=1200",
     "imageCredit": "Dosseman, Wikimedia Commons",
@@ -511,6 +541,7 @@
     "approxLongitude": 40.74107,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 60,
+    "visit": { "quietDays": [0], "best": ["morning"] },
     "tags": ["çarşı", "bakırcı", "telkari", "zanaat", "alışveriş", "kayseriye", "esnaf", "baharat"],
     "isFeatured": true,
     "sources": [
@@ -525,14 +556,15 @@
     "name": "Abbaralar",
     "slug": "abbaralar",
     "category": "yerel-deneyim",
-    "shortDescription": "Evlerin altından geçen tonozlu geçitler. Mardin'i Mardin yapan, üstü ev altı sokak olan mimari çözüm.",
-    "longDescription": "Abbara, Mardin'de evlerin altından geçen tonozlu geçide verilen yerel addır. Yamaca kurulmuş bir şehirde sokak kıt, gölge değerlidir; abbara ikisini birden çözer. Üstünde bir ev, altında bir yol vardır. İçlerine girdiğinde ses değişir, sıcaklık düşer ve ileride görünen ışık dikdörtgeni sana yönünü verir. Bu kayıt tek bir yapıyı değil, eski şehrin tamamına yayılmış bir dokuyu anlatır; haritadaki nokta, geçitlerin açıldığı çarşı hattını temsil eder. En bilinen ve tabelalı örneklerden biri Sakıp Sabancı Mardin Kent Müzesi'nin yanındaki Abbara Geçidi'dir.",
-    "history": "Abbaralar için tarihlendirilmiş bir yapım kaydı ya da bani bilgisi bulunmamaktadır; geçitler eski şehrin organik dokusunun parçasıdır. Mardin evleri yamaca uyacak şekilde kademelendirilmiştir ve şehre basamaklı görünümünü veren de budur; evler iç avlular çevresinde kurulur, üst katlar avludan geriye çekilir. Eski şehir neredeyse bütünüyle yerel açık bej kireç taşından örülmüştür. UNESCO'nun geçici listedeki değerlendirmesi de tam olarak bu kademeli kent dokusuna ve yerel taş mimarisine dayanır ve şehri türünün en iyi korunmuş örneği olarak tanımlar.",
+    "what": "Evlerin altından geçen sokaklar",
+    "shortDescription": "Evlerin altından geçen tonozlu sokaklar. İçine girince ses değişir, hava serinler.",
+    "longDescription": "Abbara, Mardin’de evlerin altından geçen tonozlu geçide verilen yerel addır. Yamaca kurulmuş bir şehirde sokak kıt, gölge değerlidir; abbara ikisini birden çözer. Üstünde bir ev, altında bir yol vardır. İçlerine girdiğinde ses değişir, sıcaklık düşer ve ileride görünen ışık dikdörtgeni sana yönünü verir. Bu kayıt tek bir yapıyı değil, eski şehrin tamamına yayılmış bir dokuyu anlatır; haritadaki nokta bunların en bilinenlerinden birinde, Sakıp Sabancı Mardin Kent Müzesi’nin yanındaki tabelalı Abbara Geçidi’ndedir.",
+    "history": "Abbaralar için tarihlendirilmiş bir yapım kaydı ya da bani bilgisi bulunmamaktadır; geçitler eski şehrin organik dokusunun parçasıdır. Mardin evleri yamaca uyacak şekilde kademelendirilmiştir ve şehre basamaklı görünümünü veren de budur; evler iç avlular çevresinde kurulur, üst katlar avludan geriye çekilir. Eski şehir neredeyse bütünüyle yerel açık bej kireç taşından örülmüştür. UNESCO’nun geçici listedeki değerlendirmesi de tam olarak bu kademeli kent dokusuna ve yerel taş mimarisine dayanır ve şehri türünün en iyi korunmuş örneği olarak tanımlar.",
     "activities": [
       "Bir abbaranın içinden geçip ışığa çıkışı yaşa",
       "Üstünde ev, altında sokak olan kesiti fark et",
       "Sıcak bir günde abbara gölgesindeki sıcaklık farkını hisset",
-      "Kent Müzesi yanındaki Abbara Geçidi'ni bul"
+      "Kent Müzesi yanındaki Abbara Geçidi’ni bul"
     ],
     "tips": [
       "Aydınlatma zayıftır, telefon ışığını hazır tut.",
@@ -540,14 +572,14 @@
       "Kaybolmak burada kötü değil, ama dönüş için bir yön işareti belirle."
     ],
     "photoTips": [
-      "Geçidin sonundaki ışık dikdörtgenini siluet olarak kullan.",
+      "Geçidin sonundaki ışık dikdörtgenini silüet olarak kullan.",
       "Tonozun eğrisini simetrik ortalayıp derinlik ver.",
       "İçerisi karanlıktır, telefonda gece modu ya da sabit destek işe yarar."
     ],
     "safetyNotes": [
-      "Geçitler loş, dik ve zaman zaman ıslaktır, adımınıza dikkat edin.",
-      "Bir kısmı özel evlerin altından geçer, sesinizi alçak tutun.",
-      "Geçitler sakinlerin ve yük hayvanlarının da yoludur, yol verin."
+      "Geçitler loş, dik ve zaman zaman ıslaktır, adımına dikkat et.",
+      "Bir kısmı özel evlerin altından geçer, sesini alçak tut.",
+      "Geçitler sakinlerin ve yük hayvanlarının da yoludur, yol ver."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mardin%20P1050415%2020080426130657.JPG?width=1200",
     "imageCredit": "Nevit Dilmen, Wikimedia Commons",
@@ -558,15 +590,20 @@
       { "credit": "Nevit Dilmen, Wikimedia Commons", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_P1050340_20080426124546.JPG" },
       { "credit": "Dosseman, Wikimedia Commons", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mardin_Edge_of_and_part_of_Abbara_in_2025_8957.jpg" }
     ],
-    "latitude": null,
-    "longitude": null,
-    "approxLatitude": 37.31334,
-    "approxLongitude": 40.74107,
-    "coordinatesVerified": false,
+    "latitude": 37.31438,
+    "longitude": 40.74596,
+    "approxLatitude": 37.31438,
+    "approxLongitude": 40.74596,
+    "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "best": ["midday"] },
     "tags": ["abbara", "geçit", "sokak", "mimari", "yerel", "gölge", "taş", "eski şehir"],
     "isFeatured": false,
     "sources": [
+      {
+        "title": "Abbara Geçidi, OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1298970240"
+      },
       { "title": "Mardin Cultural Landscape, UNESCO Dünya Mirası Geçici Listesi", "url": "https://whc.unesco.org/en/tentativelists/1406/" },
       { "title": "Mardin, Wikipedia (konut dokusu)", "url": "https://en.wikipedia.org/wiki/Mardin" }
     ],
@@ -577,14 +614,15 @@
     "name": "Cumhuriyet Meydanı ve Ova Terasları",
     "slug": "cumhuriyet-meydani-ve-ova-teraslari",
     "category": "fotograf",
-    "shortDescription": "Eski şehrin buluşma noktası ve Mezopotamya ovasının ufka kadar açıldığı güney terasları.",
+    "what": "Ova manzaralı teraslar",
+    "shortDescription": "Eski şehrin merkezi. Güney teraslarından ova, önünde hiçbir şey olmadan ufka kadar görünür.",
     "longDescription": "Cumhuriyet Meydanı, eski şehrin pratik merkezidir: Mardin Müzesi, müzenin gişesi ve 1. Cadde çarşı hattı buradan açılır. Meydanın ve çevresindeki yapıların güney yüzü doğrudan Mezopotamya ovasına bakar. Mardin yaklaşık 1050 metre yükseklikte, uzun bir tepenin güney yamacına kurulmuştur ve yamaç ovaya doğru iner; teraslardan bakıldığında ova hiçbir engel olmadan ufka kadar uzanır. Sabahın ilk ve akşamın son saatlerinde ova üzerindeki ışık en yumuşak hâlini alır. Müzenin güney avlusundaki Arkeopark ve beş yüz kişilik amfi tiyatro da aynı manzaraya bakar.",
-    "history": "Meydanın düzenlenme ya da adlandırılma tarihine ilişkin doğrulanmış bir kayda ulaşılamamıştır. Meydanın kimliğini belirleyen yapı, 1895'te Süryani Katolik Patrikhanesi olarak inşa edilip 2000 yılında Mardin Müzesi olarak açılan konaktır. Kültür Bakanlığı müzeyi kentin meydanındaki yapı olarak tanımlar ve güney avlusunun ovaya baktığını belirtir.",
+    "history": "Meydanın düzenlenme ya da adlandırılma tarihine ilişkin doğrulanmış bir kayda ulaşılamamıştır. Meydanın kimliğini belirleyen yapı, 1895’te Süryani Katolik Patrikhanesi olarak inşa edilip 2000 yılında Mardin Müzesi olarak açılan konaktır. Kültür Bakanlığı müzeyi kentin meydanındaki yapı olarak tanımlar ve güney avlusunun ovaya baktığını belirtir.",
     "activities": [
       "Güney teraslarından Mezopotamya ovasını seyret",
       "Gün batımını ova üzerinde izle",
       "Meydandan 1. Cadde çarşı hattına yürü",
-      "Müzenin güney avlusundaki Arkeopark'a bak"
+      "Müzenin güney avlusundaki Arkeopark’a bak"
     ],
     "tips": [
       "En iyi ışık sabah erken ve akşamüstüdür.",
@@ -597,9 +635,9 @@
       "Ön plana bir taş korkuluk ya da kemer koyarak derinlik ver."
     ],
     "safetyNotes": [
-      "Teras kenarlarında her yerde korkuluk yoktur, kenardan uzak durun.",
-      "Yaz aylarında bol su için, Mardin'de ölçülen en yüksek sıcaklık 42,5 dereceye ulaşmıştır.",
-      "Meydan trafiğe açıktır, karşıdan karşıya geçerken dikkatli olun."
+      "Teras kenarlarında her yerde korkuluk yoktur, kenardan uzak dur.",
+      "Yaz aylarında bol su için, Mardin’de ölçülen en yüksek sıcaklık 42,5 dereceye ulaşmıştır.",
+      "Meydan trafiğe açıktır, karşıdan karşıya geçerken dikkatli ol."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P1040528%20Mardin%20pano.JPG?width=1200",
     "imageCredit": "Nevit Dilmen, Wikimedia Commons",
@@ -615,6 +653,7 @@
     "approxLongitude": 40.7347,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "best": ["morning", "golden"] },
     "tags": ["meydan", "manzara", "ova", "mezopotamya", "gün batımı", "fotoğraf", "teras"],
     "isFeatured": false,
     "sources": [
@@ -628,12 +667,13 @@
     "name": "Deyrulzafaran Manastırı",
     "slug": "deyrulzafaran-manastiri",
     "category": "inanc-kultur",
-    "shortDescription": "493'te kurulan, yaklaşık sekiz yüzyıl Süryani Ortodoks Patrikliğine merkezlik etmiş manastır. Şehir merkezine yaklaşık 5 km.",
-    "longDescription": "Deyrulzafaran Manastırı, Süryanice adıyla Deyro d Mor Hananyo, şehir merkezinin yaklaşık beş kilometre güneydoğusunda, ovaya bakan bir yamaçtadır. Kalın taş duvarları, avlusu ve kiliseleriyle bugün de yaşayan bir manastırdır. En eski bölümü, ana avlunun altındaki yeraltı tonozlu odadır: harçsız, birbirine geçmeli taş bloklardan örülü tavanı ve gün doğumuna hizalanmış doğu açıklığıyla, geleneksel olarak yaklaşık M.Ö. 2000'e ve Asur güneş tanrısı Şamaş'a bağlanır. Kütüphanesinde en eskisi 9. yüzyıldan olmak üzere üç yüzden fazla Süryanice ve Arapça el yazması korunur. Manastırda bir kafe, hediyelik eşya dükkanı ve yörede üretilen şarabın satışı vardır.",
-    "history": "Yapı, daha önce Roma kalesi ve Bizans istihkamı olan bir alanda, 493 yılında Mor Şlemun tarafından manastıra çevrildi. 607'de Sasaniler tarafından yıkıldı ve terk edildi. Mardin ve Kafartut metropoliti Mor Hananyo, harap alanı 793'te satın alıp onardı, bir el yazması kütüphanesi kurdu ve topluluğu yaklaşık seksen keşişe çıkardı; manastır o günden beri onun adını taşır. Patrik Büyük Mihail 1166'da burada tahta çıktı ve manastır yaklaşık 1160'tan 1932'ye kadar Antakya Süryani Ortodoks Patrikliğinin merkezi oldu. Timur 1396'daki ikinci Mardin saldırısında manastırın surlarını, hücrelerini ve kapısını tahrip etti. Patrik İkinci İgnatius manastırı 1696 ile 1699 arasında yeniden inşa etti ve sinodlar için Patriklik Tahtı Kilisesi'ni ekledi. 1874'te İngiltere'den alınan matbaa 1881'de manastıra kuruldu, 1882'de basımevi binası yapıldı ve ilk kitap 1888'de basılarak bir nüshası Kraliçe Victoria'ya gönderildi. Patriklik merkezi 1924'te, Patrik Üçüncü İgnatius İlyas'ın sürgün edilmesiyle sona erdi.",
+    "what": "493’te kurulan Süryani manastırı",
+    "shortDescription": "493’te kurulan, yaklaşık sekiz yüzyıl Süryani Ortodoks Patrikliğine merkezlik etmiş, hâlâ yaşayan bir manastır.",
+    "longDescription": "Deyrulzafaran Manastırı, Süryanice adıyla Deyro d Mor Hananyo, şehir merkezinin yaklaşık beş kilometre güneydoğusunda, ovaya bakan bir yamaçtadır. Kalın taş duvarları, avlusu ve kiliseleriyle bugün de yaşayan bir manastırdır. En eski bölümü, ana avlunun altındaki yeraltı tonozlu odadır: harçsız, birbirine geçmeli taş bloklardan örülü tavanı ve gün doğumuna hizalanmış doğu açıklığıyla, geleneksel olarak yaklaşık M.Ö. 2000’e ve Asur güneş tanrısı Şamaş’a bağlanır. Kütüphanesinde en eskisi 9. yüzyıldan olmak üzere üç yüzden fazla Süryanice ve Arapça el yazması korunur. Manastırda bir kafe, hediyelik eşya dükkânı ve yörede üretilen şarabın satışı vardır.",
+    "history": "Yapı, daha önce Roma kalesi ve Bizans istihkamı olan bir alanda, 493 yılında Mor Şlemun tarafından manastıra çevrildi. 607’de Sasaniler tarafından yıkıldı ve terk edildi. Mardin ve Kafartut metropoliti Mor Hananyo, harap alanı 793’te satın alıp onardı, bir el yazması kütüphanesi kurdu ve topluluğu yaklaşık seksen keşişe çıkardı; manastır o günden beri onun adını taşır. Patrik Büyük Mihail 1166’da burada tahta çıktı ve manastır yaklaşık 1160’tan 1932’ye kadar Antakya Süryani Ortodoks Patrikliğinin merkezi oldu. Timur 1396’daki ikinci Mardin saldırısında manastırın surlarını, hücrelerini ve kapısını tahrip etti. Patrik İkinci İgnatius manastırı 1696 ile 1699 arasında yeniden inşa etti ve sinodlar için Patriklik Tahtı Kilisesi’ni ekledi. 1874’te İngiltere’den alınan matbaa 1881’de manastıra kuruldu, 1882’de basımevi binası yapıldı ve ilk kitap 1888’de basılarak bir nüshası Kraliçe Victoria’ya gönderildi. Patriklik merkezi 1924’te, Patrik Üçüncü İgnatius İlyas’ın sürgün edilmesiyle sona erdi.",
     "activities": [
       "Yeraltı tonozlu güneş tapınağı odasını gör",
-      "Patriklik Tahtı Kilisesi'ni ve 1699 tarihli oyma ahşap kapıları incele",
+      "Patriklik Tahtı Kilisesi’ni ve 1699 tarihli oyma ahşap kapıları incele",
       "Manastır kütüphanesinin ve matbaa tarihinin anlatıldığı bölümü dinle",
       "Avludan ovaya bakan manzarayı seyret"
     ],
@@ -646,13 +686,13 @@
     "photoTips": [
       "Manastırı yaklaşırken yoldan, yamaç fonuyla birlikte çek.",
       "Avlu kemerlerini çerçeve olarak kullan.",
-      "Yeraltı odasında ışık çok azdır, sabit bir yüzeye dayanarak çekin."
+      "Yeraltı odasında ışık çok azdır, sabit bir yüzeye dayanarak çek."
     ],
     "safetyNotes": [
-      "Faal bir manastırdır, sessiz ve saygılı olun.",
+      "Faal bir manastırdır, sessiz ve saygılı ol.",
       "Uygun kıyafet zorunludur, omuz ve diz kapalı olmalıdır.",
-      "İbadet sırasında ve kütüphane bölümünde fotoğraf için izin isteyin.",
-      "Yeraltı odasının tavanı alçaktır, başınıza dikkat edin."
+      "İbadet sırasında ve kütüphane bölümünde fotoğraf için izin iste.",
+      "Yeraltı odasının tavanı alçaktır, başına dikkat et."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Deyrulzaferan%20P1040048%2020080501123142.JPG?width=1200",
     "imageCredit": "Nevit Dilmen, Wikimedia Commons",
@@ -669,6 +709,7 @@
     "approxLongitude": 40.79283,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 90,
+    "visit": { "era": { "year": 493, "basis": "founded" }, "byCar": true, "modestDress": true },
     "tags": ["manastır", "süryani", "mor hananyo", "patriklik", "el yazması", "inanç", "unesco", "matbaa"],
     "isFeatured": true,
     "sources": [
@@ -683,9 +724,10 @@
     "name": "Dara Antik Kenti",
     "slug": "dara-antik-kenti",
     "category": "tarihi",
-    "shortDescription": "505'te Doğu Roma sınır kalesi olarak kurulan, kayaya oyulmuş dev sarnıçları ve nekropolüyle şaşırtan antik kent.",
-    "longDescription": "Dara Antik Kenti, şehir merkezinin yaklaşık yirmi dört kilometre güneydoğusunda, Oğuz Mahallesi'ndedir. Üç tepe üzerine kurulmuştur ve en yükseğinde iç kale yer alır. Ziyaretin en çarpıcı bölümü kayaya oyulmuş sarnıçlardır: yüksek tonozlu, serin ve neredeyse boş bu hacimler, bir sınır kentinin kuşatmaya nasıl hazırlandığını tek bakışta anlatır. Nekropol alanındaki kaya mezarları, su yapıları ve sur kalıntıları da gezilebilir. Kent, Nusaybin'in yaklaşık on sekiz kilometre batısındadır ve kurulduğu dönemde Pers sınırına yalnızca beş kilometre uzaklıktaydı.",
-    "history": "Kent, 502 ile 506 arasındaki Anastasios Savaşı'nda Roma ordularının zorlanması üzerine, imparator Birinci Anastasios tarafından 505 yılında bir sınır üssü olarak yeniden kuruldu ve Anastasiopolis adını aldı; Mezopotamya dukalığının merkezi oldu. Aceleyle örülen ve yetersiz kalan surlar Birinci Justinianus tarafından yeniden yapıldı ve kentin adı Iustiniana Nova oldu: iç sur bir kat yükseltilerek yaklaşık yirmi metreye, kuleler üç kata ve yaklaşık otuz beş metreye çıkarıldı, çevresine su dolu bir hendek kazıldı. Justinianus'un mühendisleri Kordes ırmağını bir kanalla kente yönlendirdi ve taşkını önlemek için bilinen en erken kemer barajlardan birini inşa etti. Kent 573 ile 574'te Birinci Hüsrev tarafından alındı, 591'de antlaşmayla geri verildi, 604 ile 605'te dokuz aylık kuşatmanın ardından İkinci Hüsrev'in eline geçti, Herakleios tarafından geri alındı ve 639'da Arap ordularınca fethedildikten sonra önemini yitirerek terk edildi. Dara, Ermeni soykırımı sırasında da katliam alanı olmuştur; 1915 ilkbahar ve yazında sarnıçların Diyarbakır, Mardin ve Erzurum'dan getirilen Ermenilerin cesetleriyle doldurulduğu bildirilmiştir. Alandaki kazılar Mardin Müzesi tarafından yürütülür.",
+    "what": "505’te kurulan Roma sınır kenti",
+    "shortDescription": "Roma’nın 505’te, Pers sınırına beş kilometre uzaklıkta kurduğu sınır kenti. Kayaya oyulmuş dev sarnıçlarının içine inilir.",
+    "longDescription": "Dara Antik Kenti, şehir merkezinin yaklaşık yirmi dört kilometre güneydoğusunda, Oğuz Mahallesi’ndedir. Üç tepe üzerine kurulmuştur ve en yükseğinde iç kale yer alır. Ziyaretin en çarpıcı bölümü kayaya oyulmuş sarnıçlardır: yüksek tonozlu, serin ve neredeyse boş bu hacimler, bir sınır kentinin kuşatmaya nasıl hazırlandığını tek bakışta anlatır. Nekropol alanındaki kaya mezarları, su yapıları ve sur kalıntıları da gezilebilir. Kent, Nusaybin’in yaklaşık on sekiz kilometre batısındadır ve kurulduğu dönemde Pers sınırına yalnızca beş kilometre uzaklıktaydı.",
+    "history": "Kent, 502 ile 506 arasındaki Anastasios Savaşı’nda Roma ordularının zorlanması üzerine, imparator Birinci Anastasios tarafından 505 yılında bir sınır üssü olarak yeniden kuruldu ve Anastasiopolis adını aldı; Mezopotamya dukalığının merkezi oldu. Aceleyle örülen ve yetersiz kalan surlar Birinci Justinianus tarafından yeniden yapıldı ve kentin adı Iustiniana Nova oldu: iç sur bir kat yükseltilerek yaklaşık yirmi metreye, kuleler üç kata ve yaklaşık otuz beş metreye çıkarıldı, çevresine su dolu bir hendek kazıldı. Justinianus’un mühendisleri Kordes ırmağını bir kanalla kente yönlendirdi ve taşkını önlemek için bilinen en erken kemer barajlardan birini inşa etti. Kent 573 ile 574’te Birinci Hüsrev tarafından alındı, 591’de antlaşmayla geri verildi, 604 ile 605’te dokuz aylık kuşatmanın ardından İkinci Hüsrev’in eline geçti, Herakleios tarafından geri alındı ve 639’da Arap ordularınca fethedildikten sonra önemini yitirerek terk edildi. Dara, Ermeni soykırımı sırasında da katliam alanı olmuştur; 1915 ilkbahar ve yazında sarnıçların Diyarbakır, Mardin ve Erzurum’dan getirilen Ermenilerin cesetleriyle doldurulduğu bildirilmiştir. Alandaki kazılar Mardin Müzesi tarafından yürütülür.",
     "activities": [
       "Kayaya oyulmuş dev sarnıçların içine in",
       "Nekropoldeki kaya mezarlarını gez",
@@ -694,7 +736,7 @@
     ],
     "tips": [
       "Şehir merkezinden araçla yaklaşık kırk dakikadır.",
-      "Alan geniştir, en az bir buçuk saat ayırın.",
+      "Alan geniştir, en az bir buçuk saat ayır.",
       "Sabah erken saatler hem serin hem ışık açısından iyidir."
     ],
     "photoTips": [
@@ -704,8 +746,8 @@
     ],
     "safetyNotes": [
       "Sarnıç ve nekropolde basamaklar dik ve zemin engebelidir.",
-      "Alanda gölge azdır, yazın şapka ve bol su alın.",
-      "Kazı alanlarının dışına çıkmayın ve taşların üzerine tırmanmayın."
+      "Alanda gölge azdır, yazın şapka ve bol su al.",
+      "Kazı alanlarının dışına çıkma ve taşların üzerine tırmanma."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dara%20pano%20P1030891-cr.jpg?width=1200",
     "imageCredit": "Nevit Dilmen, Wikimedia Commons",
@@ -720,6 +762,7 @@
     "approxLongitude": 40.94576,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 90,
+    "visit": { "era": { "year": 505, "basis": "founded" }, "byCar": true, "best": ["morning"] },
     "tags": ["antik kent", "roma", "bizans", "sarnıç", "nekropol", "justinianus", "kazı", "tarih"],
     "isFeatured": true,
     "sources": [
@@ -734,16 +777,17 @@
     "name": "Kızıltepe Ulu Camii",
     "slug": "kiziltepe-ulu-camii",
     "category": "tarihi",
-    "shortDescription": "Dunaysır Ulu Camii olarak da bilinen, 1204'te tamamlanmış ve mihrap işçiliğiyle Artuklu taş sanatının doruğu sayılan cami.",
-    "longDescription": "Kızıltepe Ulu Camii, şehir merkezinin yaklaşık yirmi kilometre güneybatısındaki Kızıltepe ilçesindedir; Dunaysır ve Koçhisar Ulu Camii adlarıyla da anılır. Planı Mardin Ulu Camii'ni tekrarlar: kıble duvarına paralel üç sahın, mihrabın önünde iki sahın boyunca kesilerek 9,75 metre çapında bir kubbeyle taçlandırılır ve kubbe tromplara oturur. Yapının asıl ünü mihrabındadır; mihrap ve duvarlardaki oyma kitabe işçiliği Artuklu taş sanatının en olgun örnekleri arasında sayılır. Yerleşimin dışında kalıp uzun süre harap durumda beklediği için, bugün gördüğün bütünlük büyük ölçüde restorasyonların sonucudur.",
-    "history": "Yapıya Mardin Artuklu hükümdarı Hüsameddin Yavlak Arslan (hükümdarlığı 1184 ile 1200) döneminde başlandı. Yavlak Arslan inşaat sürerken öldü ve cami, Ebü'l Feth Artuk Arslan (hükümdarlığı 1200 ile 1239) tarafından hicri 601, yani miladi 1204 ile 1205 yıllarında tamamlandı. Yerleşimin dışında kalan yapı zamanla harap oldu ve Vakıflar Genel Müdürlüğü tarafından 1967 ile 1976 yılları arasında onarıldı. Aynı kurumun 2015'te başlattığı kapsamlı restorasyon 2019'da tamamlandı ve cami yeniden ibadete açıldı.",
+    "what": "1204 tarihli Artuklu camisi",
+    "shortDescription": "Öteki adı Dunaysır Ulu Camii. 1204’te tamamlandı; asıl ünü mihrabının taş işçiliğindendir.",
+    "longDescription": "Kızıltepe Ulu Camii, şehir merkezinin yaklaşık yirmi kilometre güneybatısındaki Kızıltepe ilçesindedir; Dunaysır ve Koçhisar Ulu Camii adlarıyla da anılır. Planı Mardin Ulu Camii’ni tekrarlar: kıble duvarına paralel üç sahın, mihrabın önünde iki sahın boyunca kesilerek 9,75 metre çapında bir kubbeyle örtülür ve kubbe tromplara oturur. Yapının asıl ünü mihrabındadır; mihrap ve duvarlardaki oyma kitabe işçiliği Artuklu taş sanatının en olgun örnekleri arasında sayılır. Yerleşimin dışında kalıp uzun süre harap durumda beklediği için, bugün gördüğün bütünlük büyük ölçüde restorasyonların sonucudur.",
+    "history": "Yapıya Mardin Artuklu hükümdarı Hüsameddin Yavlak Arslan (hükümdarlığı 1184 ile 1200) döneminde başlandı. Yavlak Arslan inşaat sürerken öldü ve cami, Ebü’l Feth Artuk Arslan (hükümdarlığı 1200 ile 1239) tarafından hicri 601, yani miladi 1204 ile 1205 yıllarında tamamlandı. Yerleşimin dışında kalan yapı zamanla harap oldu ve Vakıflar Genel Müdürlüğü tarafından 1967 ile 1976 yılları arasında onarıldı. Aynı kurumun 2015’te başlattığı kapsamlı restorasyon 2019’da tamamlandı ve cami yeniden ibadete açıldı.",
     "activities": [
       "Mihraptaki oyma kitabe işçiliğini yakından incele",
       "Mihrap önü kubbesini ve tromp geçişlerini gör",
       "Planı Mardin Ulu Camii ile karşılaştır"
     ],
     "tips": [
-      "Ayrı bir ilçededir, günübirlik plan yapın.",
+      "Ayrı bir ilçededir, günübirlik plan yap.",
       "Namaz vakitleri dışında ziyaret daha rahattır.",
       "Mardin merkezden araçla yaklaşık yarım saattir."
     ],
@@ -753,8 +797,8 @@
       "Dış cephede taş kabartmaları yan ışıkta çek."
     ],
     "safetyNotes": [
-      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçının.",
-      "Mütevazı kıyafet tercih edin, girişte ayakkabılarınızı çıkarın.",
+      "Aktif bir camidir, namaz vakitlerinde ziyaretten kaçın.",
+      "Mütevazı kıyafet tercih et, girişte ayakkabılarını çıkar.",
       "Kadın ziyaretçiler için başörtüsü beklenir."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko%C3%A7hisar%20Ulu%20Camii.jpg?width=1200",
@@ -767,6 +811,7 @@
     "approxLongitude": 40.58104,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "worship": "mosque", "headscarf": true, "era": { "year": 1204, "basis": "completed" }, "byCar": true, "modestDress": true, "shoesOff": true },
     "tags": ["cami", "artuklu", "dunaysır", "koçhisar", "mihrap", "kubbe", "kızıltepe", "tarih"],
     "isFeatured": false,
     "sources": [

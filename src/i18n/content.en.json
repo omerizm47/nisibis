@@ -1,0 +1,284 @@
+{
+  "cities": {
+    "mardin": "Mardin",
+    "nusaybin": "Nusaybin"
+  },
+  "places": {
+    "mardin-ulu-camii": {
+      "name": "Great Mosque of Mardin",
+      "what": "Mosque from 1176",
+      "short": "Its inscription is dated 1176, when the Artuqid dynasty ruled Mardin. The ribbed dome can be made out even from the plain; the carved wooden pulpit is from the 13th or 14th century."
+    },
+    "zinciriye-medresesi": {
+      "name": "Zinciriye Madrasa",
+      "what": "Old Islamic college, 1385",
+      "short": "A madrasa, an Islamic college, also called Sultan İsa. Its inscription even gives the day: 3 February 1385. The upper terrace looks out over the plain, and the twin domes are recognised from far away."
+    },
+    "kasimiye-medresesi": {
+      "name": "Kasımiye Madrasa",
+      "what": "Old Islamic college, 15th century",
+      "short": "A madrasa, an Islamic college. In local telling, the path of the water in its courtyard is a human life: a spring, a pool, and at last a stream that disappears."
+    },
+    "mardin-muzesi": {
+      "name": "Mardin Museum",
+      "what": "Museum in a former Syriac patriarchate",
+      "short": "Built in 1895 as the Syriac Catholic Patriarchate, a museum since 2000. Besides more than forty-five thousand objects it has a room of fakes."
+    },
+    "sakip-sabanci-kent-muzesi": {
+      "name": "Sakıp Sabancı Mardin City Museum",
+      "what": "City life, in old cavalry barracks",
+      "short": "Built in 1889 as a cavalry barracks to a design by the Armenian architect Sarkis Lole. The lower floor was the stable; today it is the city museum and an art gallery."
+    },
+    "mardin-kalesi": {
+      "name": "Mardin Castle",
+      "what": "Military zone",
+      "short": "Known locally as the Eagle’s Nest. The best view of it is from the terrace of the Zinciriye Madrasa.",
+      "warnings": [
+        "Military zone, no entry.",
+        "Do not photograph military buildings, guard posts or soldiers. That is forbidden too."
+      ],
+      "viewLabel": "Go to the Zinciriye terrace"
+    },
+    "kirklar-kilisesi": {
+      "name": "Church of the Forty Martyrs",
+      "what": "6th-century Syriac church",
+      "short": "A Syriac church from the 6th century, still in use. Its altar screens are carved from stone, and its wooden altar doors are four hundred years old."
+    },
+    "sehidiye-medresesi": {
+      "name": "Şehidiye Madrasa and Mosque",
+      "what": "13th-century college and mosque",
+      "short": "A 13th-century madrasa. Its twisted minaret was rebuilt in 1916 and 1917 by Sarkis Lole, an Armenian architect from Mardin, and has suns carved on it."
+    },
+    "latifiye-camii": {
+      "name": "Latifiye Mosque",
+      "what": "Mosque from 1371",
+      "short": "Built in 1371; the neighbourhood is named after it. It stands one street back from the bazaar, so its courtyard is quiet."
+    },
+    "revakli-carsi": {
+      "name": "Arcaded Bazaar",
+      "what": "Old arcades, coppersmiths at work",
+      "short": "Also called the Tellallar Bazaar. Under its arches coppersmiths still work by hand, next to silversmiths, spice sellers and soap makers."
+    },
+    "abbaralar": {
+      "name": "Covered passages (abbara)",
+      "what": "Streets that run under the houses",
+      "short": "Vaulted streets that run beneath the houses. Step inside and the sound changes and the air turns cool."
+    },
+    "cumhuriyet-meydani": {
+      "name": "Republic Square and its terraces",
+      "what": "Terraces over the plain",
+      "short": "The centre of the old town. From its southern terraces you see the plain all the way to the horizon, with nothing in front of it."
+    },
+    "deyrulzafaran-manastiri": {
+      "name": "Deyrulzafaran Monastery",
+      "what": "Working Syriac monastery from 493",
+      "short": "Founded in 493 and still a working monastery. It was the seat of the Syriac Orthodox Patriarchate for about eight centuries."
+    },
+    "dara-antik-kenti": {
+      "name": "Ancient City of Dara",
+      "what": "Ruins of a Roman frontier city",
+      "short": "A frontier city founded by Rome in 505, five kilometres from the Persian border. You can go down into its huge cisterns, cut into the rock."
+    },
+    "kiziltepe-ulu-camii": {
+      "name": "Great Mosque of Kızıltepe",
+      "what": "Mosque from 1204",
+      "short": "Also known as the Great Mosque of Dunaysir. Finished in 1204; it is best known for the stone carving of its mihrab."
+    },
+    "mor-yakup-kilisesi": {
+      "name": "Church of Mor Yakup",
+      "what": "Church with an inscription from 359",
+      "short": "The baptistery of a cathedral that has not survived; its Greek inscription is dated 359. The Zeynel Abidin Mosque stands a hundred metres away."
+    },
+    "zeynel-abidin-camii": {
+      "name": "Zeynel Abidin Mosque and Tomb",
+      "what": "Mosque and tomb from 1159",
+      "short": "In its courtyard are the tombs attributed to Zeynel Abidin and his sister Zeyneb. The Church of Mor Yakup is a hundred metres away."
+    },
+    "barsi-parki": {
+      "name": "Peace Park",
+      "what": "Leafy park in the centre",
+      "short": "A leafy park in the town centre where families spend their time."
+    },
+    "cagcag-deresi": {
+      "name": "Banks of the Çağ Çağ",
+      "what": "A walk along the stream",
+      "short": "The stream that runs through the town; in antiquity it was the Mygdonius. People walk along its banks, and sunset is the best time."
+    },
+    "kultur-inanc-parki": {
+      "name": "Culture and Faith Park",
+      "what": "Park with shaded paths",
+      "short": "A park with shaded paths, right beside the Zeynel Abidin Mosque and the Church of Mor Yakup."
+    },
+    "kacakcilar-carsisi": {
+      "name": "Smugglers’ Bazaar",
+      "what": "Spices and local produce",
+      "short": "That is what the townspeople call it. Spices, local produce and everyday shopping; liveliest in the morning."
+    },
+    "guzel-ticaret": {
+      "name": "Güzel Züccaciye",
+      "what": "Long-standing glassware shop",
+      "short": "One of Nusaybin’s oldest shops, for glassware, tableware and carefully chosen gifts."
+    },
+    "beyazsu": {
+      "name": "Beyazsu Valley",
+      "what": "Green valley with clear water",
+      "short": "A green valley with clear water on the road from Nusaybin to Midyat. People come here to picnic."
+    }
+  },
+  "routes": {
+    "mardin-eski-sehir-tam-kesif": {
+      "title": "The Old Town, End to End",
+      "description": "Starts at Republic Square and goes past the museum, the Church of the Forty Martyrs and the Latifiye Mosque to the Great Mosque. Crosses the bazaar, passes the Şehidiye and ends at sunset on the Zinciriye terrace."
+    },
+    "mardin-hizli-tur-2-saat": {
+      "title": "A Short Walk in Mardin",
+      "description": "If time is short: the three best-known places in town, a few streets apart."
+    },
+    "mardin-kultur-inanc-rotasi": {
+      "title": "Culture and Faith",
+      "description": "Two mosques, a church, a madrasa and a monastery. You need a car for Kasımiye and Deyrulzafaran."
+    },
+    "mardin-carsi-zanaat-rotasi": {
+      "title": "Bazaar and Crafts",
+      "description": "Where copper, silver and stone are still worked by hand. Goes through the shade of the covered passages and ends at the city museum."
+    },
+    "mardin-sehir-disi-rotasi": {
+      "title": "Out of Town",
+      "description": "The underground chamber of Deyrulzafaran, the rock-cut cisterns of Dara, the Artuqid mihrab of Kızıltepe. A full day, by car."
+    },
+    "mardin-fotograf-rotasi": {
+      "title": "For Photographers",
+      "description": "Starts with the domes of Zinciriye. At noon the light at the end of the covered passage, in the evening sunset from Republic Square, and the carved minaret of the Şehidiye in between."
+    },
+    "merkez-ultimate-rotasi": {
+      "title": "Nusaybin, End to End",
+      "description": "Starts at Mor Yakup and Zeynel Abidin, rests in two parks and goes through the bazaar. Ends with a glass of tea at Güzel Züccaciye."
+    },
+    "hizli-tur-2-saat": {
+      "title": "A Short Walk in Nusaybin",
+      "description": "If time is short: the oldest church in town, the mosque beside it and the bazaar."
+    },
+    "kultur-inanc-rotasi": {
+      "title": "Culture and Faith",
+      "description": "A church and a mosque a hundred metres apart, then a rest in the park beside them."
+    },
+    "carsi-lezzet-rotasi": {
+      "title": "Bazaar and Town Centre",
+      "description": "First a chat with the shopkeepers in the Smugglers’ Bazaar, then the banks of the Çağ Çağ and a rest in Peace Park."
+    },
+    "fotograf-rotasi": {
+      "title": "Nature and Photography",
+      "description": "Water, greenery and views; the light is best at sunrise and sunset. Beyazsu is on the road to Midyat, so you need a car."
+    },
+    "yarim-gun-kesif": {
+      "title": "Nusaybin and Beyazsu",
+      "description": "A mosque, a church and the bazaar, then a rest by the water at Beyazsu on the road to Midyat. You need a car for Beyazsu."
+    }
+  },
+  "tasks": {
+    "gorev-ulu-cami-minber": {
+      "title": "See the pulpit of the Great Mosque",
+      "description": "Look at the carved wooden pulpit, which survives from Artuqid times, and at the ribbed dome."
+    },
+    "gorev-zinciriye-teras": {
+      "title": "Look out over the plain from the Zinciriye terrace",
+      "description": "Go up to the upper terrace, where the Mesopotamian plain opens all the way to the horizon."
+    },
+    "gorev-kasimiye-su-kanali": {
+      "title": "Follow the water at Kasımiye",
+      "description": "Follow the channel in the courtyard from its spring to the pool, and learn the local telling in which it stands for a human life."
+    },
+    "gorev-muze-surekli-definesi": {
+      "title": "Find the Sürekli Hoard at Mardin Museum",
+      "description": "In the trade hall, compare the Abbasid, Artuqid and Byzantine coins of the hoard."
+    },
+    "gorev-kirklar-sunak": {
+      "title": "Look closely at the altar screens of the Church of the Forty",
+      "description": "See the finely carved stone altar screens and the four-hundred-year-old wooden altar doors."
+    },
+    "gorev-sehidiye-minare": {
+      "title": "Photograph the twisted minaret of the Şehidiye",
+      "description": "Take it from the opposite pavement of 1. Cadde. Sarkis Lole rebuilt this minaret with its plant ornament in 1916."
+    },
+    "gorev-bakirci-tezgahi": {
+      "title": "Watch a coppersmith in the Arcaded Bazaar",
+      "description": "Watch someone beat copper by hand, and ask before you take a photo."
+    },
+    "gorev-telkari": {
+      "title": "See silver filigree up close",
+      "description": "Stop at one of the filigree (telkari) workshops and ask the master how the wire is woven."
+    },
+    "gorev-abbara-gec": {
+      "title": "Walk through a covered passage",
+      "description": "Step into an abbara, a vaulted street beneath the houses, and walk towards the light at the end."
+    },
+    "gorev-kale-siluet": {
+      "title": "See the castle from below",
+      "description": "The castle is a military zone and closed to visitors. From the streets that climb towards it, look at the outline of the ridge and the stepped stone town."
+    },
+    "gorev-deyrulzafaran-gunes-odasi": {
+      "title": "See the underground room of Deyrulzafaran",
+      "description": "Beneath the main courtyard is a vaulted room, with a stone ceiling laid without mortar and an opening aligned with the sunrise."
+    },
+    "gorev-dara-sarnic": {
+      "title": "Go down into the cisterns of Dara",
+      "description": "Go inside the huge rock-cut cisterns and see how a frontier city prepared for a siege."
+    },
+    "gorev-mirra-mardin": {
+      "title": "Drink mırra",
+      "description": "The region’s traditional bitter coffee. Ask a shopkeeper where to drink it."
+    },
+    "gorev-mardin-mutfagi": {
+      "title": "Try a Mardin dish",
+      "description": "Stuffed ribs (kaburga dolması), irok or ikbebet, for example."
+    },
+    "gorev-mardin-tarih": {
+      "title": "Read the story of Mardin",
+      "description": "From its name in Assyrian records to the Artuqid capital. It is in this app."
+    },
+    "gorev-mor-yakup-oku": {
+      "title": "Visit the Church of Mor Yakup",
+      "description": "Find the Greek inscription on the middle frieze. It says the building was made as a baptistery in 359."
+    },
+    "gorev-zeynel-abidin-ziyaret": {
+      "title": "Visit the Zeynel Abidin Mosque and Tomb",
+      "description": "The tombs in the courtyard are attributed to Zeynel Abidin and his sister Zeyneb. Walk quietly."
+    },
+    "gorev-kultur-inanc-parki": {
+      "title": "Take a break in the Culture and Faith Park",
+      "description": "After the mosque and the church, walk a little along its shaded paths."
+    },
+    "gorev-kacakcilar-carsisi": {
+      "title": "Explore the Smugglers’ Bazaar",
+      "description": "Look at the spices and local produce, and chat with the shopkeepers."
+    },
+    "gorev-guzel-zuccaciye-ziyaret": {
+      "title": "Visit Güzel Züccaciye",
+      "description": "It is one of the bazaar’s long-standing shops. Look at the glassware over a glass of tea, and ask the shopkeeper about Nusaybin’s history."
+    },
+    "gorev-mirra-kahve": {
+      "title": "Drink mırra",
+      "description": "The region’s traditional bitter coffee. Ask a shopkeeper where to drink it."
+    },
+    "gorev-badem-sekeri": {
+      "title": "Eat sugared almonds",
+      "description": "The local sweet (badem şekeri). Ask a shopkeeper where the good ones are."
+    },
+    "gorev-fotograf-noktasi": {
+      "title": "Take a photo on the banks of the Çağ Çağ",
+      "description": "The light is best at sunrise and sunset."
+    },
+    "gorev-merkez-yuruyus": {
+      "title": "Walk in Peace Park",
+      "description": "Take a short turn under the trees, then sit on a bench."
+    },
+    "gorev-beyazsu-mola": {
+      "title": "Go to Beyazsu",
+      "description": "It is out of town, on the road from Nusaybin to Midyat. Walk a little beside the water."
+    },
+    "gorev-nisibis-tarih": {
+      "title": "Read the story of Nisibis",
+      "description": "That was Nusaybin’s name in antiquity. Its story is in this app."
+    }
+  }
+}

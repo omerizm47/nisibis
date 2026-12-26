@@ -31,8 +31,8 @@ export const mardinImages: Record<string, ImageSourcePropType[]> = {
     require('../../../assets/images/places/mardin/mardin-muzesi-4.jpg'),
   ],
   'sakip-sabanci-kent-muzesi': [
-    require('../../../assets/images/places/mardin/sabanci-kent-muzesi.jpg'),
     require('../../../assets/images/places/mardin/sabanci-kent-muzesi-2.jpg'),
+    require('../../../assets/images/places/mardin/sabanci-kent-muzesi.jpg'),
     require('../../../assets/images/places/mardin/sabanci-kent-muzesi-3.jpg'),
     require('../../../assets/images/places/mardin/sabanci-kent-muzesi-4.jpg'),
   ],

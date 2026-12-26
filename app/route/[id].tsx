@@ -1,341 +1,123 @@
-import type React from 'react';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { EmptyState, PlaceCard, PrimaryButton, RemoteImage, SafetyNotice } from '@/components';
-import { getPlaceImageSource } from '@/data/placeImages';
-import { getRouteById, getRoutePlaces, useCity, useProgress } from '@/hooks';
-import { colors, gradients, radius, spacing, typography } from '@/theme';
-import { withAlpha } from '@/utils/color';
-import { hapticLight } from '@/utils/haptics';
-import type { MciName } from '@/utils/icons';
+import { Button, Fold, Notes, PlaceRow, RouteOnPrint, Section, TopBar, Txt } from '@/components';
+import {
+  getRouteById, getRoutePlaces, useBack, useCity, useCityMoment, useContent, useFrame, useOwnCity, usePhase, useProgress, useStatusBar, useWalk,
+} from '@/hooks';
+import { gutter, makeStyles } from '@/theme';
+import type { TourRoute } from '@/types';
+import { formatDistance } from '@/utils/distance';
+import { openingOf } from '@/utils/host';
 import { shareContent } from '@/utils/links';
-import { isRtl } from '@/utils/rtl';
+import { legs, routeHours, troubledStops } from '@/utils/route';
+import { commas, phrase } from '@/utils/text';
 
-function MetaChip({ icon, text }: { icon: MciName; text: string }) {
-  return (
-    <View style={styles.metaChip}>
-      <MaterialCommunityIcons name={icon} size={14} color={colors.primary} />
-      <Text style={styles.metaChipText}>{text}</Text>
-    </View>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <View style={styles.sectionDiamond} />
-        <Text style={styles.sectionTitle}>{title}</Text>
-        <View style={styles.sectionRule} />
-      </View>
-      {children}
-    </View>
-  );
-}
-
-export default function RouteDetailScreen() {
-  const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
-  const router = useRouter();
-  const rtl = isRtl(i18n.language);
+export default function RouteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const changingCity = useOwnCity('routes', id);
+  if (changingCity) return null;
   const route = id ? getRouteById(id) : undefined;
-  const { isPlaceCompleted } = useProgress();
-  const { city } = useCity();
+  return route ? <RoutePage route={route} /> : <Missing />;
+}
 
-  // Dogrudan baglantiyla acildiginda yigin tek ekranliktir ve router.back() olu kalir.
-  const geriDon = () => (router.canGoBack() ? router.back() : router.dismissTo('/'));
+function Missing() {
+  const { t } = useTranslation();
+  const back = useBack();
+  const s = useStyles();
+  useStatusBar('ground');
+  return (
+    <View style={s.missing}>
+      <Txt v="title" heading>{t('routes.notFound')}</Txt>
+      <Button label={t('common.back')} onPress={back} />
+    </View>
+  );
+}
 
-  if (!route) {
-    return (
-      <View style={[styles.container, styles.center, { paddingTop: insets.top }]}>
-        <EmptyState
-          icon="map-marker-path"
-          title={t('routes.notFound')}
-          actionLabel={t('common.back')}
-          onAction={geriDon}
-        />
-      </View>
-    );
-  }
+function RoutePage({ route }: { route: TourRoute }) {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const frame = useFrame();
+  const s = useStyles();
+  const phase = usePhase();
+  const { cityId } = useCity();
+  const { turkish, cityName, nameOf, titleOf, aboutOf } = useContent();
+  const { moment } = useCityMoment();
+  const { seen } = useProgress();
+  const walk = useWalk();
+  useStatusBar('ground');
 
-  const places = getRoutePlaces(route);
-  const cover = places[0];
-  const total = route.poiIds.length;
-  const completedStops = route.poiIds.filter((pid) => isPlaceCompleted(pid)).length;
+  const stops = useMemo(() => getRoutePlaces(route), [route]);
+  const distances = legs(route);
+  const total = distances.reduce((a, b) => a + b, 0);
+  const byCar = stops.some((p) => p.visit.byCar);
+  const trouble = troubledStops(stops, moment);
+  const hours = t('routes.hours', { ...routeHours(route) });
+  const walking = walk.route?.id === route.id;
 
-  const handleShare = () => {
-    hapticLight();
-    void shareContent(
-      t('routes.shareMessage', {
-        title: route.title,
-        city: city.name,
-        duration: route.estimatedDuration,
-      }).trim(),
-    );
+  const start = () => {
+    walk.startWalk(route.id);
+    router.dismissTo({ pathname: '/', params: { ts: String(Date.now()) } });
   };
 
   return (
-    <View style={styles.container}>
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: 96 + insets.bottom }}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={[styles.hero, cover ? styles.heroWithCover : null]}>
-          {cover ? (
-            <>
-              <RemoteImage source={getPlaceImageSource(cover)} style={StyleSheet.absoluteFill} />
-              <LinearGradient colors={gradients.imageScrim} style={StyleSheet.absoluteFill} />
-            </>
-          ) : (
-            <LinearGradient colors={gradients.hero} style={StyleSheet.absoluteFill} />
-          )}
-          <Pressable
-            onPress={geriDon}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-            style={[styles.backBtn, { top: insets.top + spacing.sm }, rtl ? { left: undefined, right: spacing.lg } : null]}
-            hitSlop={10}
-          >
-            <MaterialCommunityIcons name={rtl ? 'chevron-right' : 'chevron-left'} size={26} color={colors.text} />
-          </Pressable>
-          <Pressable
-            onPress={handleShare}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.share')}
-            style={[styles.shareBtn, { top: insets.top + spacing.sm }, rtl ? { right: undefined, left: spacing.lg } : null]}
-            hitSlop={10}
-          >
-            <MaterialCommunityIcons name="share-variant" size={22} color={colors.text} />
-          </Pressable>
-          <View style={[styles.heroContent, { paddingTop: insets.top + spacing.x3l }]}>
-            <Text style={[styles.title, cover ? styles.titleOnCover : null]}>{route.title}</Text>
-            <View style={styles.metaRow}>
-              <MetaChip icon="clock-outline" text={route.estimatedDuration} />
-              <MetaChip icon="chart-line-variant" text={t(`routes.difficulty_${route.difficulty}`)} />
-              <MetaChip icon="weather-sunny" text={route.recommendedTime} />
-            </View>
-          </View>
+    <View style={s.screen}>
+      <TopBar onShare={() => void shareContent(t('routes.shareMessage', { title: titleOf(route), city: cityName(cityId), duration: hours }))} />
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.page}>
+        <RouteOnPrint cityId={cityId} stops={stops} phase={phase} seen={seen} width={frame.width} height={Math.round(Math.min(250, frame.height * 0.3))} />
+        <View style={s.intro}>
+          <Txt v="title" heading>{titleOf(route)}</Txt>
+          <Txt v="uiStrong">
+            {commas([hours, t('routes.stops', { count: stops.length }), t(byCar ? 'routes.drive' : 'routes.onFoot', { distance: formatDistance(total, i18n.language) })], i18n.language)}
+          </Txt>
+          <Txt v="read">{aboutOf(route)}</Txt>
+          <Txt v="ui" c="ink2">{`${t('routes.best', { when: t(`routes.when_${route.recommendedTime}`) })} ${t(`routes.difficulty_${route.difficulty}`)}`}</Txt>
+          {trouble.map(({ place, kind }) => (
+            <Txt key={place.id} v="uiStrong" c="alert">{t(kind === 'closedToday' ? 'routes.closedStop' : 'routes.quietStop', { place: nameOf(place) })}</Txt>
+          ))}
         </View>
 
-        <View style={styles.body}>
-          <Text style={styles.description}>{route.description}</Text>
-
-          <View style={styles.progressBlock}>
-            <View style={styles.progressTrack}>
-              <View
-                style={[
-                  styles.progressFill,
-                  { width: `${total ? Math.round((completedStops / total) * 100) : 0}%` },
-                ]}
-              />
-            </View>
-            <Text style={styles.progressLabel}>
-              {t('routes.completedStops', { completed: completedStops, total })}
-            </Text>
+        <Section title={t('routes.order')}>
+          <View style={s.ruled}>
+            {stops.map((place, i) => {
+              const opening = openingOf(place, moment);
+              const warn = opening?.kind === 'exterior' || opening?.kind === 'closedToday' || opening?.kind === 'quietToday';
+              const meta = warn
+                ? t(`opening.${opening.kind}`)
+                : !i
+                  ? phrase([t('map.visit', { count: place.estimatedVisitMinutes })], i18n.language)
+                  : distances[i] < 30
+                    ? t('routes.legNear')
+                    : t('routes.leg', { distance: formatDistance(distances[i], i18n.language) });
+              return <PlaceRow key={place.id} place={place} step={i + 1} meta={meta} warn={warn} onPress={() => router.push(`/place/${place.id}`)} />;
+            })}
           </View>
+        </Section>
 
-          {route.highlights.length > 0 ? (
-            <Section title={t('routes.highlights')}>
-              <View style={styles.bullets}>
-                {route.highlights.map((h, i) => (
-                  <View key={`${i}-${h.slice(0, 10)}`} style={styles.bulletRow}>
-                    <MaterialCommunityIcons name="star-four-points-outline" size={16} color={colors.primary} />
-                    <Text style={styles.bulletText}>{h}</Text>
-                  </View>
-                ))}
-              </View>
-            </Section>
-          ) : null}
-
-          {route.safetyNotes.length > 0 ? (
-            <SafetyNotice notes={route.safetyNotes} title={t('routes.visitNotes')} />
-          ) : null}
-
-          <Section title={t('routes.stops', { count: total })}>
-            <View style={styles.stops}>
-              {places.map((p, i) => (
-                <Animated.View key={p.id} entering={FadeInDown.duration(280).delay(Math.min(i, 8) * 50)}>
-                  <PlaceCard
-                    place={p}
-                    completed={isPlaceCompleted(p.id)}
-                    onPress={() => router.push(`/place/${p.id}`)}
-                  />
-                </Animated.View>
-              ))}
-            </View>
-          </Section>
-        </View>
+        {turkish && route.safetyNotes.length ? <Section title={t('routes.notes')}><Notes items={route.safetyNotes} /></Section> : null}
+        {turkish && route.highlights.length ? <Fold title={t('routes.highlights')}><Notes items={route.highlights} /></Fold> : null}
+        {turkish || !(route.safetyNotes.length || route.highlights.length) ? null : (
+          <Fold title={t('common.inTurkish')}>
+            <Notes items={[...route.safetyNotes, ...route.highlights]} />
+          </Fold>
+        )}
       </ScrollView>
-
-      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.sm }]}>
-        <PrimaryButton
-          label={t('routes.start')}
-          icon="play"
-          onPress={() =>
-            // dismissTo, acik olan harita sekmesine geri doner. push ve navigate
-            // ikisi de ikinci bir (tabs) yigini ve ikinci bir MapView aciyordu.
-            router.dismissTo({
-              pathname: '/',
-              params: { route: route.id, ts: String(Date.now()) },
-            })
-          }
-        />
+      <View style={[s.actions, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <Button label={t(walking ? 'routes.resume' : 'routes.start')} onPress={start} />
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  center: {
-    justifyContent: 'center',
-  },
-  hero: {
-    minHeight: 180,
-  },
-  heroWithCover: {
-    minHeight: 280,
-    justifyContent: 'flex-end',
-  },
-  backBtn: {
-    position: 'absolute',
-    left: spacing.lg,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: withAlpha(colors.background, 0.55),
-    zIndex: 2,
-  },
-  shareBtn: {
-    position: 'absolute',
-    right: spacing.lg,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: withAlpha(colors.background, 0.55),
-    zIndex: 2,
-  },
-  heroContent: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.lg,
-    gap: spacing.md,
-  },
-  title: {
-    ...typography.hero,
-    color: colors.text,
-  },
-  titleOnCover: {
-    color: colors.onPrimary,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  metaChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: colors.card,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  metaChipText: {
-    ...typography.label,
-    color: colors.text,
-  },
-  body: {
-    padding: spacing.lg,
-    gap: spacing.lg,
-  },
-  description: {
-    ...typography.body,
-    color: colors.mutedText,
-  },
-  progressBlock: {
-    gap: spacing.xs,
-  },
-  progressTrack: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.cardAlt,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: 4,
-    backgroundColor: colors.primary,
-  },
-  progressLabel: {
-    ...typography.caption,
-    color: colors.subtleText,
-  },
-  section: {
-    gap: spacing.sm,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  sectionDiamond: {
-    width: 10,
-    height: 10,
-    backgroundColor: colors.primary,
-    transform: [{ rotate: '45deg' }],
-    borderRadius: 1.5,
-  },
-  sectionTitle: {
-    ...typography.title,
-    color: colors.text,
-  },
-  sectionRule: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border,
-  },
-  bullets: {
-    gap: spacing.sm,
-  },
-  bulletRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.sm,
-  },
-  bulletText: {
-    ...typography.body,
-    color: colors.mutedText,
-    flex: 1,
-  },
-  stops: {
-    gap: spacing.md,
-  },
-  footer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-    backgroundColor: withAlpha(colors.background, 0.96),
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-});
+const useStyles = makeStyles((c) => ({
+  screen: { flex: 1, backgroundColor: c.ground },
+  page: { paddingBottom: 26 },
+  missing: { flex: 1, justifyContent: 'center', alignItems: 'flex-start', gap: 20, paddingHorizontal: gutter, backgroundColor: c.ground },
+  intro: { paddingHorizontal: gutter, paddingTop: 18, paddingBottom: 30, gap: 8 },
+  ruled: { borderTopWidth: 1.5, borderTopColor: c.ink },
+  actions: { paddingHorizontal: gutter, paddingTop: 12, backgroundColor: c.ground, borderTopWidth: 1.5, borderTopColor: c.ink },
+}));

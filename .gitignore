@@ -25,6 +25,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Magaza anahtari: depoya asla girmez
+google-play-service-account.json
+
 # local env
 .env
 .env*.local

@@ -34,19 +34,17 @@ export const CITIES: Record<CityId, City> = {
       { title: 'Vikipedi, Nusaybin', url: 'https://tr.wikipedia.org/wiki/Nusaybin' },
       { title: 'Wikimedia Commons, Nusaybin', url: 'https://commons.wikimedia.org/wiki/Category:Nusaybin' },
     ],
-    signatureLink: ['mor-yakup-kilisesi', 'zeynel-abidin-camii'],
-    emblem: 'nusaybin',
   },
   mardin: {
     id: 'mardin',
     name: 'Mardin',
     ancientName: 'MARIDIN',
-    // Batıda Kasımiye, doğuda Kent Müzesi, kuzeyde kale sırtı kadraja girsin diye geniş.
+    // Eski şehrin yürünen kısmı: batıda Kırklar, doğuda Kent Müzesi.
     region: {
       latitude: 37.3133,
-      longitude: 40.739,
-      latitudeDelta: 0.022,
-      longitudeDelta: 0.045,
+      longitude: 40.7393,
+      latitudeDelta: 0.0105,
+      longitudeDelta: 0.0155,
     },
     places: mardinPlaces as unknown as Place[],
     routes: mardinRoutes as unknown as TourRoute[],
@@ -60,13 +58,16 @@ export const CITIES: Record<CityId, City> = {
       { title: 'Vikipedi, Mardin', url: 'https://tr.wikipedia.org/wiki/Mardin' },
       { title: 'Wikimedia Commons, Mardin', url: 'https://commons.wikimedia.org/wiki/Category:Mardin' },
     ],
-    signatureLink: ['mardin-ulu-camii', 'kirklar-kilisesi'],
-    emblem: 'mardin',
   },
 };
 
 export function isCityId(value: string | null | undefined): value is CityId {
   return !!value && (CITY_IDS as readonly string[]).includes(value);
+}
+
+/** Durağın ya da rotanın ait olduğu şehir. Kimlikler bütün şehirlerde benzersizdir. */
+export function cityOf(kind: 'places' | 'routes', id: string): CityId | undefined {
+  return CITY_IDS.find((city) => CITIES[city][kind].some((entry) => entry.id === id));
 }
 
 /** Aktif şehir dışındaki ilk şehir. Çapraz öneri kartı bunu kullanır. */

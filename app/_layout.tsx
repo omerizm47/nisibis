@@ -1,125 +1,119 @@
-import 'react-native-gesture-handler';
-
-import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alegreya_400Regular } from '@expo-google-fonts/alegreya/400Regular';
+import { Alegreya_700Bold } from '@expo-google-fonts/alegreya/700Bold';
+import { Alegreya_800ExtraBold } from '@expo-google-fonts/alegreya/800ExtraBold';
+import { AlegreyaSans_500Medium } from '@expo-google-fonts/alegreya-sans/500Medium';
+import { AlegreyaSans_700Bold } from '@expo-google-fonts/alegreya-sans/700Bold';
+import { Amiri_400Regular } from '@expo-google-fonts/amiri/400Regular';
+import { Amiri_700Bold } from '@expo-google-fonts/amiri/700Bold';
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect, useState, type ReactNode } from 'react';
+import { I18nextProvider, useTranslation } from 'react-i18next';
+import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import * as SplashScreen from 'expo-splash-screen';
-import { useFonts } from 'expo-font';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
-import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
-import { I18nextProvider } from 'react-i18next';
 
+import { ErrorBoundary } from '@/components';
+import {
+  CityProvider, LocationProvider, OnboardingProvider, ProgressProvider, useFrame, WalkProvider,
+} from '@/hooks';
 import i18n, { loadStoredLanguage } from '@/i18n';
-import { CityProvider, ProgressProvider } from '@/hooks';
-import { CelebrationProvider, ErrorBoundary } from '@/components';
-import { OnboardingProvider } from '@/hooks/useOnboarding';
-import { colors } from '@/theme';
+import { ThemeProvider, useTheme } from '@/theme';
+import { isRtl } from '@/utils/rtl';
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Fraunces_600SemiBold,
-    Fraunces_700Bold,
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-    ...MaterialCommunityIcons.font,
+    Alegreya_400Regular,
+    Alegreya_700Bold,
+    Alegreya_800ExtraBold,
+    AlegreyaSans_500Medium,
+    AlegreyaSans_700Bold,
+    Amiri_400Regular,
+    Amiri_700Bold,
   });
-  const [i18nReady, setI18nReady] = useState(false);
-  const { width: windowWidth } = useWindowDimensions();
-  const frameWidth = Platform.OS === 'web' ? Math.min(windowWidth, 440) : undefined;
+  const [languageReady, setLanguageReady] = useState(false);
 
   useEffect(() => {
-    void loadStoredLanguage().finally(() => setI18nReady(true));
+    void loadStoredLanguage().finally(() => setLanguageReady(true));
   }, []);
 
+  const ready = fontsLoaded && languageReady;
   useEffect(() => {
-    if (fontsLoaded && i18nReady) {
-      void SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, i18nReady]);
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
 
-  useEffect(() => {
-    if (Platform.OS !== 'web' || typeof document === 'undefined') {
-      return;
-    }
-    document.documentElement.style.backgroundColor = colors.background;
-    document.body.style.backgroundColor = colors.background;
-    const applyLang = () => {
-      const lang = (i18n.language || 'tr').split('-')[0];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    };
-    applyLang();
-    i18n.on('languageChanged', applyLang);
-    return () => {
-      i18n.off('languageChanged', applyLang);
-    };
-  }, []);
-
-  if (!fontsLoaded || !i18nReady) {
-    return null;
-  }
+  if (!ready) return null;
 
   return (
-    <GestureHandlerRootView style={styles.root}>
-      <SafeAreaProvider>
-        <ErrorBoundary>
+    <GestureHandlerRootView style={styles.fill}>
+    <SafeAreaProvider>
+      <ErrorBoundary>
         <I18nextProvider i18n={i18n}>
-          <OnboardingProvider>
-            <CityProvider>
-            <ProgressProvider>
-              <CelebrationProvider>
-                <StatusBar style="dark" />
-              <View style={[styles.frame, frameWidth != null ? { width: frameWidth } : null]}>
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    contentStyle: { backgroundColor: colors.background },
-                    animation: 'slide_from_right',
-                  }}
-                >
-                  <Stack.Screen name="(tabs)" />
-                  <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
-                  <Stack.Screen name="place/[id]" />
-                  <Stack.Screen name="route/[id]" />
-                  <Stack.Screen name="story" />
-                  <Stack.Screen name="privacy" options={{ presentation: 'modal' }} />
-                </Stack>
-              </View>
-              </CelebrationProvider>
-            </ProgressProvider>
-            </CityProvider>
-          </OnboardingProvider>
+          <ThemeProvider>
+            <OnboardingProvider>
+              <CityProvider>
+                <LocationProvider>
+                  <ProgressProvider>
+                    <WalkProvider>
+                      <Frame>
+                        <Screens />
+                      </Frame>
+                    </WalkProvider>
+                  </ProgressProvider>
+                </LocationProvider>
+              </CityProvider>
+            </OnboardingProvider>
+          </ThemeProvider>
         </I18nextProvider>
-        </ErrorBoundary>
-      </SafeAreaProvider>
+      </ErrorBoundary>
+    </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }
 
+function Screens() {
+  const { c } = useTheme();
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.ground }, animation: 'slide_from_right' }}>
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="place/[id]" />
+      <Stack.Screen name="route/[id]" />
+      <Stack.Screen name="story" />
+      <Stack.Screen name="settings" />
+      <Stack.Screen name="privacy" options={{ presentation: 'modal' }} />
+    </Stack>
+  );
+}
+
+/** Web önizlemesi için telefon çerçevesi ve belge dili; telefonda yalnızca zemin. */
+function Frame({ children }: { children: ReactNode }) {
+  const { c } = useTheme();
+  const { width } = useFrame();
+  const { language } = useTranslation().i18n;
+  const direction = isRtl(language) ? 'rtl' : 'ltr';
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    document.body.style.backgroundColor = c.sunken;
+    document.documentElement.lang = language;
+    document.documentElement.dir = direction;
+  }, [c.sunken, direction, language]);
+
+  if (Platform.OS !== 'web') {
+    return <View style={[styles.fill, { backgroundColor: c.ground, direction }]}>{children}</View>;
+  }
+  return (
+    <View style={[styles.fill, styles.webRoot, { backgroundColor: c.sunken }]}>
+      <View {...{ dir: direction }} style={[styles.fill, styles.webFrame, { width, backgroundColor: c.ground }]}>{children}</View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: Platform.OS === 'web' ? 'center' : 'stretch',
-  },
-  frame: {
-    flex: 1,
-    backgroundColor: colors.background,
-    borderColor: colors.border,
-    borderLeftWidth: Platform.OS === 'web' ? StyleSheet.hairlineWidth : 0,
-    borderRightWidth: Platform.OS === 'web' ? StyleSheet.hairlineWidth : 0,
-  },
+  fill: { flex: 1 },
+  webRoot: { alignItems: 'center' },
+  webFrame: { overflow: 'hidden' },
 });

@@ -1,19 +1,40 @@
 // Nisibis data-integrity validator. Run before every build.
 //   node scripts/validate-data.mjs
 // Exits non-zero if any route/task references a missing place, a place is missing
-// fields the UI reads, or a place has no bundled image. Runs for every city.
+// fields the UI reads, or a place has no bundled image, no picture on the map, no
+// piece on the city print or no translated name. Runs for every city.
 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
+import { readPins } from './prints/read-pins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, '..', 'src', 'data');
+
+const assets = join(__dirname, '..', 'assets', 'images');
+/** Haritada resmi olan yerler. */
+const pins = readPins();
+/** Sehir resminde cizili yerler. */
+const printed = [...readFileSync(join(__dirname, '..', 'src', 'art', 'prints.ts'), 'utf8').matchAll(/id: '([\w-]+)', x: /g)].map((m) => m[1]);
+
+/** Yer, rota ve gorevlerin Turkce disindaki adlari ve ozetleri. */
+const translated = Object.fromEntries(['en', 'ar'].map((l) => [l, JSON.parse(readFileSync(join(__dirname, '..', 'src', 'i18n', `content.${l}.json`), 'utf8'))]));
+/** Haritaya izi basili rotalar: duraktan duraga yol, metre. */
+const pathSrc = readFileSync(join(__dirname, '..', 'src', 'art', 'paths.ts'), 'utf8');
+const paths = Object.fromEntries([...pathSrc.matchAll(/'([\w-]+)': \{ legs: \[([^\]]*)\]/g)].map((m) => [m[1], m[2].split(',').map(Number)]));
+/** Yaya ve araba hizi, metre/dakika. */
+const [WALK, DRIVE] = [70, 700];
+
+/** Rotanin zorluk ve saat metinleri. */
+const routeWords = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'i18n', 'tr.json'), 'utf8')).routes;
 
 const CITIES = ['nusaybin', 'mardin'];
 const errors = [];
 const warnings = [];
 const summary = [];
+/** "tur:kimlik" -> sehir. Baglantilar sehri kimlikten bulur, bu yuzden kimlik tekrarlanamaz. */
+const owners = new Map();
 
 for (const city of CITIES) {
   const cityDir = join(dataDir, city);
@@ -28,12 +49,32 @@ for (const city of CITIES) {
   const warn = (msg) => warnings.push(`[${city}] ${msg}`);
   let images = 0;
 
+  for (const [kind, list] of Object.entries({ place: places, route: routes })) {
+    for (const { id } of list) {
+      const key = `${kind}:${id}`;
+      if (owners.has(key)) fail(`${kind} id "${id}" is already used in ${owners.get(key)}, ids must be unique across cities`);
+      owners.set(key, city);
+    }
+  }
+
   // Referential integrity
   for (const r of routes) {
     for (const id of r.poiIds ?? []) {
       if (!ids.has(id)) fail(`route "${r.id}" -> missing place "${id}"`);
     }
     if (!r.poiIds || r.poiIds.length === 0) fail(`route "${r.id}" has no stops`);
+    for (const key of [`difficulty_${r.difficulty}`, `when_${r.recommendedTime}`]) {
+      if (!routeWords[key]) fail(`route "${r.id}" -> "routes.${key}" has no text in src/i18n`);
+    }
+    const legs = paths[r.id];
+    if (legs?.length !== (r.poiIds?.length ?? 0) - 1) fail(`route "${r.id}" has no matching path on the map, run scripts/generate-paths.mjs`);
+    else {
+      // Soylenen sure, duraklarin suresiyle yolun toplamindan kisa olamaz: kullanici saatine guveniyor.
+      const stops = r.poiIds.map((id) => places.find((p) => p.id === id));
+      const minutes = stops.reduce((s, p) => s + p.estimatedVisitMinutes, 0) + legs.reduce((s, m, i) => s + m / (stops[i].visit.byCar || stops[i + 1].visit.byCar ? DRIVE : WALK), 0);
+      const [, from, to = from] = r.estimatedDuration.match(/(\d+)(?:\s*-\s*(\d+))?/) ?? [];
+      if (minutes > Number(to) * 60 + 15) fail(`route "${r.id}" says "${r.estimatedDuration}" but its stops and streets need ${(minutes / 60).toFixed(1)} hours`);
+    }
   }
   for (const t of tasks) {
     if (t.relatedPoiId && !ids.has(t.relatedPoiId)) {
@@ -41,10 +82,20 @@ for (const city of CITIES) {
     }
   }
 
+  for (const [lang, own] of Object.entries(translated)) {
+    for (const p of places) {
+      const text = own.places[p.id];
+      if (!text?.name || !text.what || !text.short) fail(`place "${p.id}" needs name, what and short in src/i18n/content.${lang}.json`);
+      if (p.visit?.exteriorOnly && !(text?.warnings?.length && text.viewLabel)) fail(`place "${p.id}" cannot be entered, so it needs warnings and viewLabel in content.${lang}.json`);
+    }
+    for (const r of routes) if (!own.routes[r.id]?.title || !own.routes[r.id].description) fail(`route "${r.id}" has no title or description in content.${lang}.json`);
+    for (const t of tasks) if (!own.tasks[t.id]?.title || !own.tasks[t.id].description) fail(`task "${t.id}" has no title or description in content.${lang}.json`);
+  }
+
   // Place shape the UI relies on
   const arrays = ['activities', 'tips', 'photoTips', 'safetyNotes', 'sources', 'tags'];
   for (const p of places) {
-    if (!p.id || !p.name) fail(`place missing id/name: ${JSON.stringify(p).slice(0, 60)}`);
+    if (!p.id || !p.name || !p.what) fail(`place missing id/name/what: ${JSON.stringify(p).slice(0, 60)}`);
     for (const key of arrays) {
       if (!Array.isArray(p[key])) fail(`place "${p.id}" -> "${key}" must be an array`);
     }
@@ -52,6 +103,30 @@ for (const city of CITIES) {
       (p.latitude != null && p.longitude != null) ||
       (p.approxLatitude != null && p.approxLongitude != null);
     if (!hasCoord) fail(`place "${p.id}" has no usable coordinate (verified or approx)`);
+
+    // Ziyaret bilgisi ve baskidaki yeri olmayan durak ekranda eksik gorunur.
+    const v = p.visit;
+    if (!v || typeof v !== 'object') fail(`place "${p.id}" -> "visit" is missing`);
+    else {
+      if (v.viewFrom && !ids.has(v.viewFrom)) fail(`place "${p.id}" -> viewFrom "${v.viewFrom}" does not exist`);
+      if (v.exteriorOnly && !(v.viewFrom && v.viewLabel)) fail(`place "${p.id}" -> exteriorOnly needs viewFrom and viewLabel, directions must not lead to its gate`);
+      if (v.byCar && !new RegExp(`'${p.id}': \\d+,`).test(pathSrc)) fail(`place "${p.id}" has no driving distance, run scripts/generate-paths.mjs`);
+      for (const d of [...(v.closedDays ?? []), ...(v.quietDays ?? [])]) {
+        if (!Number.isInteger(d) || d < 0 || d > 6) fail(`place "${p.id}" -> weekday must be 0..6, got ${d}`);
+      }
+      for (const h of Object.values(v.hours ?? {})) {
+        if (!/^\d{2}:\d{2}$/.test(h)) fail(`place "${p.id}" -> hours must look like 08:30, got ${h}`);
+      }
+    }
+    if (!printed.includes(p.id)) fail(`place "${p.id}" is not on the print: draw it in scripts/prints/${city}.ts, then run scripts/generate-prints.mjs`);
+    for (const set of ['day', 'gold', 'light']) {
+      if (!existsSync(join(assets, 'prints', `${set}-${p.id}@3x.webp`))) fail(`place "${p.id}" has no "${set}" piece, run scripts/generate-prints.mjs`);
+    }
+
+    if (!pins[p.id]) fail(`place "${p.id}" has no picture on the map: draw it in scripts/prints/pins.ts, name it in scripts/generate-pins.mjs, then run that script`);
+    else for (const part of ['', '-tr', '-en', '-ar']) for (const mode of ['day', 'night']) {
+      if (!existsSync(join(assets, 'pins', `${p.id}${part}-${mode}@3x.webp`))) fail(`place "${p.id}" has no "${part}-${mode}" map picture, run scripts/generate-pins.mjs`);
+    }
 
     // Her mekanin en az bir paketlenmis gorseli olmali ve dosyalar diskte bulunmali.
     const block = imagesSrc.match(
@@ -109,6 +184,9 @@ for (const city of CITIES) {
       `${images} images`,
   );
 }
+
+// Verisi silinen yerin resmi de silinmeli.
+for (const id of printed) if (!owners.has(`place:${id}`)) errors.push(`print shows "${id}", which is not in the data`);
 
 if (errors.length) {
   console.error(`\u2716 Data validation FAILED (${errors.length}):`);

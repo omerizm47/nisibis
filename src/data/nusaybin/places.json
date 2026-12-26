@@ -4,26 +4,27 @@
     "name": "Mor Yakup Kilisesi",
     "slug": "mor-yakup-kilisesi",
     "category": "inanc-kultur",
-    "shortDescription": "Antik Nisibis'in simgesi; hemen yanı başındaki Zeynel Abidin Camii ile yan yana yükselen, erken dönem Süryani kilisesi ve Nusaybin Okulu'nun mirası.",
-    "longDescription": "Nusaybin'in kalbinde yer alan Mor Yakup Kilisesi, kentin antik adı Nisibis döneminden günümüze ulaşan en önemli yapılardandır. Mezopotamya'nın erken Hristiyanlık ve Süryani kültürü açısından taşıdığı önemle bilinir; taş işçiliği, kemerleri ve yarım kubbeleriyle dönemin mimarisini yansıtır. Belki de en etkileyici yanı, yalnızca yüz metre ötesinde Zeynel Abidin Camii ve Türbesi'nin yükselmesidir: bir kilise ile bir cami, yüzyıllardır yan yana durarak Nusaybin'in inançlar ve kültürler mozaiğini gözler önüne serer. İki yapı 2014'te UNESCO Dünya Mirası Geçici Listesi'ne birlikte alınmıştır.",
-    "history": "Yapı, Nusaybin (Nisibis) Piskoposu Mor Yakup tarafından 313–320 yılları arasında inşa edilmiştir ve Yukarı Mezopotamya'nın en eski kiliselerinden biridir. Arkeolojik kazılar, 4. yüzyıl yapısının aslında günümüze ulaşmayan bir katedralin vaftizhanesi olduğunu ortaya koymuştur; orta friz üzerindeki Antik Yunanca bir kitabe, vaftizhanenin 359/360 yılında metropolit Volagesus döneminde rahip Akepsima'nın katkısıyla yapıldığını belirtir. Doğudaki kare odanın altındaki mahzende, Mor Yakup'a ait olduğuna inanılan bir lahit bulunur. Kilise ve bitişiğindeki Zeynel Abidin Camii Külliyesi 2014'te UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır.",
+    "what": "359 tarihli kilise",
+    "shortDescription": "Günümüze ulaşmayan bir katedralin vaftizhanesi; Yunanca kitabesi 359 tarihli. Yüz metre ötesinde Zeynel Abidin Camii durur.",
+    "longDescription": "Mor Yakup Kilisesi, kentin Nisibis adıyla anıldığı dönemden günümüze ulaşan en önemli yapılardandır. Erken Hristiyanlığın ve Süryani kültürünün Mezopotamya’daki başlıca yerlerinden sayılır; taş işçiliği, kemerleri ve yarım kubbeleri o dönemin mimarisindendir. Yüz metre ötesinde Zeynel Abidin Camii ve Türbesi durur. İki yapı 2014’te UNESCO Dünya Mirası Geçici Listesi’ne birlikte alınmıştır.",
+    "history": "Yapı, Nusaybin (Nisibis) Piskoposu Mor Yakup tarafından 313–320 yılları arasında inşa edilmiştir ve Yukarı Mezopotamya’nın en eski kiliselerinden biridir. Arkeolojik kazılar, 4. yüzyıl yapısının aslında günümüze ulaşmayan bir katedralin vaftizhanesi olduğunu ortaya koymuştur; orta friz üzerindeki Antik Yunanca bir kitabe, vaftizhanenin 359/360 yılında metropolit Volagesus döneminde rahip Akepsima’nın katkısıyla yapıldığını belirtir. Doğudaki kare odanın altındaki mahzende, Mor Yakup’a ait olduğuna inanılan bir lahit bulunur. Kilise ve bitişiğindeki Zeynel Abidin Camii Külliyesi 2014’te UNESCO Dünya Mirası Geçici Listesi’ne alınmıştır.",
     "activities": [
       "Erken dönem Süryani taş işçiliğini incele",
-      "Nusaybin Okulu'nun (İlimlerin beşiği) tarihini öğren",
-      "Yan yandaki Zeynel Abidin Camii ile oluşan inanç mozaiğine tanık ol",
+      "Nusaybin Okulu’nun (İlimlerin beşiği) tarihini öğren",
+      "Yüz metre ötedeki Zeynel Abidin Camii’ne yürü",
       "Avlu ve kazı alanını saygılı şekilde gez"
     ],
     "tips": [
       "Sabah saatleri hem ışık hem serinlik için idealdir.",
-      "Ziyaret saatlerini önceden yerel kültür birimlerinden teyit edin."
+      "Ziyaret saatlerini önceden yerel kültür birimlerinden teyit et."
     ],
     "photoTips": [
       "Kemerleri ve taş dokuyu yan ışıkta çek.",
       "Avlu için geniş açılı bir kompozisyon dene."
     ],
     "safetyNotes": [
-      "Bir ibadet ve kazı alanıdır; sessiz ve saygılı olun.",
-      "İnsanları fotoğraflarken önce izin isteyin."
+      "Bir ibadet ve kazı alanıdır; sessiz ve saygılı ol.",
+      "İnsanları fotoğraflarken önce izin iste."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Outside%20view%20over%20the%20Church%20of%20Saint%20Jacob%20of%20Nisibis%20archeological%20site.jpg?width=1200",
     "imageCredit": "Oystercard, Wikimedia Commons",
@@ -40,6 +41,7 @@
     "approxLongitude": 41.21528,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 45,
+    "visit": { "era": { "year": 359, "basis": "inscription" }, "best": ["morning"] },
     "tags": ["kilise", "süryani", "tarih", "nisibis", "kültür", "inanç", "mor yakup", "mozaik", "hoşgörü", "unesco"],
     "isFeatured": true,
     "sources": [
@@ -55,9 +57,10 @@
     "name": "Zeynel Abidin Camii ve Türbesi",
     "slug": "zeynel-abidin-camii-ve-turbesi",
     "category": "inanc-kultur",
-    "shortDescription": "Zeynel Abidin ile kız kardeşi Zeyneb'e atfedilen türbelerin bulunduğu, hemen yanındaki Mor Yakup Kilisesi ile yan yana yükselen kentin en önemli camisi.",
-    "longDescription": "Zeynel Abidin Camii ve Türbesi, Nusaybin merkezindeki en önemli ibadet ve ziyaret mekânlarından biridir. Cami avlusunda Zeynel Abidin ile kız kardeşi Zeyneb'e atfedilen türbeler bulunur; görkemli minaresi ve avlusuyla kentin manevi merkezlerindendir. Hemen yakınında, yüz metre ötede yükselen Mor Yakup Kilisesi ile birlikte cami ve kilisenin yan yana durduğu bu eşsiz nokta, Nusaybin'in çok inançlı geçmişinin canlı bir simgesidir ve iki yapı 2014'te UNESCO Dünya Mirası Geçici Listesi'ne birlikte alınmıştır.",
-    "history": "Bir kitabeye göre külliye, 1159 yılında Zengî döneminde, Nisibisli aziz Febronia'ya adanan kilisenin yerine inşa edilmiştir. Cami, medrese ve Zeynel Abidin ile kız kardeşi Sitti Zeynep'e ait türbelerden oluşur; kaynaklarda bu kişilerin Hz. Muhammed'in soyundan geldiği belirtilir. Türbeler caminin güneydoğusunda yer alır. Külliye, yakınındaki Mor Yakup Kilisesi ile birlikte 2014'te UNESCO Dünya Mirası Geçici Listesi'ne alınmıştır.",
+    "what": "1159 tarihli cami ve türbe",
+    "shortDescription": "Avlusunda Zeynel Abidin ile kız kardeşi Zeyneb’e atfedilen türbeler bulunur. Mor Yakup Kilisesi yüz metre ötede.",
+    "longDescription": "Zeynel Abidin Camii ve Türbesi, Nusaybin merkezindeki en önemli ibadet ve ziyaret mekânlarından biridir. Cami avlusunda Zeynel Abidin ile kız kardeşi Zeyneb’e atfedilen türbeler bulunur; görkemli minaresi ve avlusuyla kentin manevi merkezlerindendir. Yüz metre ötesinde Mor Yakup Kilisesi durur; iki yapı 2014’te UNESCO Dünya Mirası Geçici Listesi’ne birlikte alınmıştır.",
+    "history": "Bir kitabeye göre külliye, 1159 yılında Zengî döneminde, Nisibisli aziz Febronia’ya adanan kilisenin yerine inşa edilmiştir. Cami, medrese ve Zeynel Abidin ile kız kardeşi Sitti Zeynep’e ait türbelerden oluşur; kaynaklarda bu kişilerin Hz. Muhammed’in soyundan geldiği belirtilir. Türbeler caminin güneydoğusunda yer alır. Külliye, yakınındaki Mor Yakup Kilisesi ile birlikte 2014’te UNESCO Dünya Mirası Geçici Listesi’ne alınmıştır.",
     "activities": [
       "Avlu ve türbe bölümünü saygıyla ziyaret et",
       "Geleneksel cami mimarisini ve minareyi incele"
@@ -71,9 +74,9 @@
       "Avlu detaylarını mahremiyete dikkat ederek çek."
     ],
     "safetyNotes": [
-      "Aktif bir camidir; namaz vakitlerinde ziyaretten kaçının.",
-      "Mütevazı kıyafet tercih edin ve girişte ayakkabınızı çıkarın.",
-      "Türbe bölümünde sessizliğe özen gösterin."
+      "Aktif bir camidir; namaz vakitlerinde ziyaretten kaçın.",
+      "Mütevazı kıyafet tercih et ve girişte ayakkabını çıkar.",
+      "Türbe bölümünde sessizliğe özen göster."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zeynel%20Abidin%20Mosque%20Nusaybin.jpg?width=1200",
     "imageCredit": "Oystercard, Wikimedia Commons",
@@ -85,6 +88,7 @@
     "approxLongitude": 41.21417,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 40,
+    "visit": { "worship": "mosque", "era": { "year": 1159, "basis": "inscription" }, "modestDress": true, "shoesOff": true },
     "tags": ["cami", "türbe", "inanç", "tarih", "zeynel abidin", "ziyaret", "mozaik", "hoşgörü", "unesco"],
     "isFeatured": true,
     "sources": [
@@ -99,12 +103,13 @@
     "name": "Barış Parkı",
     "slug": "baris-parki",
     "category": "park",
-    "shortDescription": "Kent merkezinde ailelerin vakit geçirdiği yeşil ve ferah şehir parkı.",
+    "what": "Merkezde ağaçlıklı park",
+    "shortDescription": "Kent merkezinde, ailelerin vakit geçirdiği ağaçlıklı park.",
     "longDescription": "Barış Parkı, kent merkezinde yürüyüş, dinlenme ve aileyle vakit geçirmek için sevilen bir yeşil alandır. Ağaçlık yolları ve oturma alanlarıyla sıcak günlerde serinlemek ve mola vermek için uygundur.",
     "history": "Kent sakinlerinin günlük yaşamının parçası olan modern bir rekreasyon alanıdır.",
     "activities": [
       "Ağaçlık yollarda kısa bir yürüyüş yap",
-      "Bir bankta mola verip kent ritmini izle"
+      "Bir banka oturup mola ver"
     ],
     "tips": [
       "Yaz aylarında sabah ya da akşam saatleri daha serindir.",
@@ -114,8 +119,8 @@
       "Ağaç gölgeleri ve ışık huzmeleriyle doğal kareler yakala."
     ],
     "safetyNotes": [
-      "Aile dostu bir alandır; çöplerinizi kutulara atın.",
-      "Öğlen sıcağından kaçınmak için sabah/akşam tercih edin."
+      "Aile dostu bir alandır; çöplerini kutulara at.",
+      "Öğlen sıcağından kaçınmak için sabah/akşam tercih et."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bars%C4%B1%20Park%C4%B1%20in%20Nusaybin%2C%20Turkey.jpg?width=1200",
     "imageCredit": "Oystercard, Wikimedia Commons",
@@ -131,6 +136,7 @@
     "approxLongitude": 41.21478,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 60,
+    "visit": { "best": ["morning", "golden"] },
     "tags": ["park", "aile", "dinlenme", "yeşil", "yürüyüş"],
     "isFeatured": false,
     "sources": [
@@ -143,9 +149,10 @@
     "name": "Çağ Çağ Deresi Kıyısı",
     "slug": "cagcag-deresi-kiyisi",
     "category": "fotograf",
-    "shortDescription": "Kentin içinden geçen tarihî Çağ Çağ (Mygdonius) deresi kıyısı; yürüyüş ve fotoğraf için keyifli bir nokta.",
-    "longDescription": "Antik dönemde Mygdonius adıyla bilinen Çağ Çağ Deresi, hem Nusaybin'in hem de tarihinin içinden akar. Dere kıyısındaki düzenlenmiş yürüyüş alanları, özellikle gün batımında fotoğraf için güzel kompozisyonlar sunar.",
-    "history": "Çağ Çağ (antik adıyla Mygdonius), antik Nisibis'in su kaynağı olmuş ve kentin kuşatmalar tarihinde adı geçen akarsudur.",
+    "what": "Dere boyunda yürüyüş",
+    "shortDescription": "Kentin içinden geçen dere; antik adı Mygdonius. Kıyısında yürünür, en güzel saati gün batımıdır.",
+    "longDescription": "Antik dönemde Mygdonius adıyla bilinen Çağ Çağ Deresi, Nusaybin’in içinden akar. Kıyısında düzenlenmiş yürüyüş alanları vardır; fotoğraf için en güzel ışık gün batımındadır.",
+    "history": "Çağ Çağ (antik adıyla Mygdonius), antik Nisibis’in su kaynağı olmuş ve kentin kuşatmalar tarihinde adı geçen akarsudur.",
     "activities": [
       "Dere kıyısında kısa bir yürüyüş yap",
       "Gün batımında fotoğraf çek"
@@ -158,8 +165,8 @@
       "Köprü ve kıyı çizgisini öncül plan olarak kullan."
     ],
     "safetyNotes": [
-      "Su kenarında adımlarınıza dikkat edin.",
-      "Çevreyi temiz bırakın."
+      "Su kenarında adımlarına dikkat et.",
+      "Çevreyi temiz bırak."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87a%C4%9F%20%C3%87a%C4%9F%20deresi%2C%20Nusaybin%2C%20Musa%20Anter%20Park%C4%B1.jpg?width=1200",
     "imageCredit": "Ftkurt, Wikimedia Commons",
@@ -171,6 +178,7 @@
     "approxLongitude": 41.2188,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": { "best": ["morning", "golden"] },
     "tags": ["fotoğraf", "dere", "doğa", "yürüyüş", "mygdonius", "manzara"],
     "isFeatured": false,
     "sources": [
@@ -184,8 +192,9 @@
     "name": "Kültür İnanç Parkı",
     "slug": "kultur-inanc-parki",
     "category": "park",
-    "shortDescription": "Zeynel Abidin Camii'nin hemen yanında, kültür ve inanç temalı halka açık bir dinlenme ve gezi alanı.",
-    "longDescription": "Kültür İnanç Parkı, Zeynel Abidin Camii ve Mor Yakup Kilisesi'nin hemen yanında yer alan, kültür ve inanç temalı halka açık bir dinlenme ve gezi alanıdır. Tarihî mekânları gezdikten sonra gölgeli yollarında sakin bir mola ve yürüyüş için idealdir.",
+    "what": "Gölgeli yolları olan park",
+    "shortDescription": "Zeynel Abidin Camii ile Mor Yakup Kilisesi’nin yanı başında, gölgeli yolları olan bir park.",
+    "longDescription": "Kültür İnanç Parkı, Zeynel Abidin Camii ve Mor Yakup Kilisesi’nin hemen yanındadır; kültür ve inanç temalı, herkese açık bir parktır. Cami ile kiliseyi gezdikten sonra gölgeli yollarında yürüyüp dinlenebilirsin.",
     "history": "",
     "activities": [
       "Park alanında rahat bir yürüyüş yap",
@@ -198,7 +207,7 @@
       "Yeşil alan ve düzenlemeleri geniş açıyla çek."
     ],
     "safetyNotes": [
-      "Halka açık bir dinlenme alanıdır; çevreye saygılı olun."
+      "Halka açık bir dinlenme alanıdır; çevreye saygılı ol."
     ],
     "image": "",
     "imageCredit": "Sinan Doğan",
@@ -210,6 +219,7 @@
     "approxLongitude": 41.215,
     "coordinatesVerified": false,
     "estimatedVisitMinutes": 45,
+    "visit": { "best": ["morning", "golden"] },
     "tags": ["park", "kültür", "inanç", "aile", "dinlenme"],
     "isFeatured": false,
     "sources": [],
@@ -220,16 +230,17 @@
     "name": "Kaçakçılar Çarşısı",
     "slug": "kacakcilar-carsisi",
     "category": "carsi",
-    "shortDescription": "Nusaybin'in yerel adıyla anılan, esnaf ve alışveriş kültürünü yansıtan canlı çarşı.",
-    "longDescription": "Kaçakçılar Çarşısı, kentte halk arasında bu adla bilinen, yerel esnafın ve gündelik alışverişin nabzını tutabileceğiniz bir çarşıdır. Yöresel ürünler, baharatlar ve günlük ihtiyaçlar için esnafla sohbet ederek gezmeye değer.",
-    "history": "Çarşı, sınır kentinin köklü ticaret geleneğinin gündelik bir yansımasıdır.",
+    "what": "Baharat ve yöresel ürün çarşısı",
+    "shortDescription": "Halkın koyduğu adla Kaçakçılar Çarşısı. Baharat, yöresel ürün, günlük alışveriş; sabahları daha canlıdır.",
+    "longDescription": "Kentte halk arasında Kaçakçılar Çarşısı diye bilinir. Yerel esnaf burada yöresel ürün, baharat ve günlük ihtiyaç satar; esnafla sohbet ederek gezmeye değer.",
+    "history": "Nusaybin bir sınır kentidir ve ticaret burada eskidir; çarşı bu geleneğin gündelik hâlidir.",
     "activities": [
       "Yöresel ürünlere ve baharatlara göz at",
-      "Esnafla sohbet ederek pazarlık kültürünü deneyimle",
+      "Esnafla sohbet et, pazarlık et",
       "Hediyelik ve yerel lezzetler için önerileri sor"
     ],
     "tips": [
-      "Yöresel lezzetler ve hediyelikler için esnafa danışın.",
+      "Yöresel lezzetler ve hediyelikler için esnafa danış.",
       "Sabah saatleri çarşının en canlı zamanlarındandır."
     ],
     "photoTips": [
@@ -237,8 +248,8 @@
       "Esnafı fotoğraflarken önce izin iste."
     ],
     "safetyNotes": [
-      "Yerel esnafa selam verin; pazarlık kültürün bir parçasıdır.",
-      "Yoğun saatlerde eşyalarınıza dikkat edin."
+      "Yerel esnafa selam ver; pazarlık kültürün bir parçasıdır.",
+      "Yoğun saatlerde eşyalarına dikkat et."
     ],
     "image": "",
     "imageCredit": "",
@@ -250,6 +261,7 @@
     "approxLongitude": 41.2154301,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 60,
+    "visit": { "best": ["morning"] },
     "tags": ["çarşı", "alışveriş", "esnaf", "hediyelik", "yerel", "pazar"],
     "isFeatured": false,
     "sources": [],
@@ -260,38 +272,44 @@
     "name": "Beyazsu",
     "slug": "beyazsu",
     "category": "park",
-    "shortDescription": "Nusaybin-Midyat yolundaki Beyazsu; berrak suyu ve yeşil vadisiyle sevilen doğa ve mesire alanı.",
-    "longDescription": "Beyazsu, kaynağından çıkan berrak suyu ve yeşil vadisiyle bölgenin gözde doğa ve piknik alanlarından biridir. Son yıllardaki düzenlemelerle dinlenme alanına dönüşmüştür; şehir merkezinin dışında olduğundan yarım günlük bir kaçamak için idealdir.",
-    "history": "Beyazsu, Nusaybin ovasını besleyen su kaynaklarındandır ve resmî turizm kaynaklarında Mardin'in gezilecek doğal yerleri arasında anılır.",
+    "what": "Berrak sulu, yeşil bir vadi",
+    "shortDescription": "Nusaybin-Midyat yolunda, berrak suyu olan yeşil bir vadi. Piknik için gidilir.",
+    "longDescription": "Beyazsu, kaynağından çıkan berrak suyu ve yeşil vadisiyle bölgenin gözde doğa ve piknik alanlarından biridir. Son yıllardaki düzenlemelerle dinlenme alanına dönüşmüştür; şehir merkezinin dışında olduğundan yarım günlük bir gezi için uygundur.",
+    "history": "Beyazsu, Nusaybin ovasını besleyen su kaynaklarındandır ve resmî turizm kaynaklarında Mardin’in gezilecek doğal yerleri arasında anılır.",
     "activities": [
       "Vadi ve su kıyısında doğa yürüyüşü yap",
       "Piknik ve dinlenme için mola ver",
       "Doğa fotoğrafçılığı yap"
     ],
     "tips": [
-      "Şehir dışındadır; ulaşımı ve dönüşü önceden planlayın.",
-      "Yanınıza su ve atıştırmalık alın."
+      "Şehir dışındadır; ulaşımı ve dönüşü önceden planla.",
+      "Yanına su ve atıştırmalık al."
     ],
     "photoTips": [
       "Berrak suyu ve yeşil vadiyi geniş açıyla çerçevele."
     ],
     "safetyNotes": [
-      "Doğa alanıdır; ateş ve çöp konusunda duyarlı olun.",
-      "Su kenarında dikkatli olun ve yerel yönlendirmeleri izleyin."
+      "Doğa alanıdır; ateş ve çöp konusunda duyarlı ol.",
+      "Su kenarında dikkatli ol ve yerel yönlendirmeleri izle."
     ],
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beyaz%20Su%20-%20Vadi.jpg?width=1200",
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "Public domain",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Beyaz_Su_-_Vadi.jpg",
-    "latitude": 37.11213,
-    "longitude": 41.22907,
-    "approxLatitude": 37.11213,
-    "approxLongitude": 41.22907,
+    "latitude": 37.22588,
+    "longitude": 41.33325,
+    "approxLatitude": 37.22588,
+    "approxLongitude": 41.33325,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 120,
+    "visit": { "byCar": true },
     "tags": ["doğa", "mesire", "piknik", "vadi", "su", "şehir dışı", "aile"],
     "isFeatured": true,
     "sources": [
+      {
+        "title": "Beyazsu Piknik Alanı, OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/237640087"
+      },
       { "title": "Türkiye Kültür Portalı — Beyazsu (Mardin)", "url": "https://www.kulturportali.gov.tr/turkiye/mardin/gezilecekyer/beyazsu" },
       { "title": "Vikipedi — Nusaybin (Coğrafya)", "url": "https://tr.wikipedia.org/wiki/Nusaybin" }
     ],
@@ -302,20 +320,21 @@
     "name": "Güzel Züccaciye",
     "slug": "guzel-zuccaciye",
     "category": "carsi",
-    "shortDescription": "Nusaybin'in en köklü esnaflarından; her türlü züccaciye ve özenle seçilmiş hediyeliğin güvenilir adresi.",
-    "longDescription": "Güzel Züccaciye, Nusaybin çarşısının 40 yılı aşkın süredir hizmet veren en eski, en sadık ve güvenilir esnaflarından biridir. Sofranıza ve mutfağınıza şıklık katacak züccaciye ürünlerinden, sevdiklerinize alacağınız zarif hediyeliklere kadar aradığınız her şey burada. Paşabahçe, Korkmaz ve Güral gibi tanınmış markaların cam, çelik ve porselen ürünleri; çay ve kahve takımları, bardaklar, tabaklar, dekoratif parçalar ve mutfak gereçleriyle geniş bir çeşit sunar. Onlarca yıllık bu birikim yalnızca alışverişle sınırlı değil: Nusaybin'in tarihini ve görülmeye değer yerlerini merak ediyorsanız, gönül rahatlığıyla danışabileceğiniz, size içtenlikle yol gösterecek bir esnaf kalitesi de burada. Güler yüzlü hizmeti ve dürüst alışveriş anlayışıyla, Nusaybin'e yolu düşen herkesin uğraması gereken bir esnaf kapısıdır.",
+    "what": "Köklü züccaciye dükkânı",
+    "shortDescription": "Nusaybin’in en köklü esnaflarından; her türlü züccaciye ve özenle seçilmiş hediyeliğin güvenilir adresi.",
+    "longDescription": "Güzel Züccaciye, Nusaybin çarşısının 40 yılı aşkın süredir hizmet veren en eski, en sadık ve güvenilir esnaflarından biridir. Sofranıza ve mutfağınıza şıklık katacak züccaciye ürünlerinden, sevdiklerinize alacağınız zarif hediyeliklere kadar aradığınız her şey burada. Paşabahçe, Korkmaz ve Güral gibi tanınmış markaların cam, çelik ve porselen ürünleri; çay ve kahve takımları, bardaklar, tabaklar, dekoratif parçalar ve mutfak gereçleriyle geniş bir çeşit sunar. Onlarca yıllık bu birikim yalnızca alışverişle sınırlı değil: Nusaybin’in tarihini ve görülmeye değer yerlerini merak ediyorsanız, gönül rahatlığıyla danışabileceğiniz, size içtenlikle yol gösterecek bir esnaf kalitesi de burada. Güler yüzlü hizmeti ve dürüst alışveriş anlayışıyla, Nusaybin’e yolu düşen herkesin uğraması gereken bir esnaf kapısıdır.",
     "history": "40 yılı aşkın süredir Nusaybin çarşısında hizmet veren köklü bir esnaftır; kentin esnaf geleneğinin güvenilir bir temsilcisi olarak bilinir.",
     "activities": [
       "Çay ve kahve takımlarına, bardak ve tabak çeşitlerine göz at",
       "Mutfak ve sofra için züccaciye seç",
       "Sevdiklerin için zarif bir hediyelik bul",
       "Esnafın samimi önerileriyle doğru ürünü keşfet",
-      "Nusaybin'in tarihi ve gezilecek yerleri için esnafa danış"
+      "Nusaybin’in tarihi ve gezilecek yerleri için esnafa danış"
     ],
     "tips": [
       "Ne aradığını söyle; esnaf en doğru ürünü birlikte seçmene yardımcı olur.",
       "Takım ürünlerde çeşit boldur; sofranı tamamlayacak parçaları sorabilirsin.",
-      "Nusaybin'in tarihini ve gezilecek yerlerini esnafa sorabilirsin; 40 yılı aşkın birikimle keyifle yol gösterir."
+      "Nusaybin’in tarihini ve gezilecek yerlerini esnafa sorabilirsin; 40 yılı aşkın birikimle keyifle yol gösterir."
     ],
     "photoTips": [
       "Rengârenk züccaciye raflarını yakın planda, doğal ışıkta çek."
@@ -334,6 +353,7 @@
     "approxLongitude": 41.2166232,
     "coordinatesVerified": true,
     "estimatedVisitMinutes": 30,
+    "visit": {},
     "tags": ["züccaciye", "hediyelik", "alışveriş", "esnaf", "çarşı", "mutfak", "sofra", "yerel", "güvenilir"],
     "isFeatured": true,
     "sources": [],

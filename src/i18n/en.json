@@ -1,177 +1,175 @@
 {
-  "app": {
-    "name": "Nisibis",
-    "tagline": "Mardin & Nusaybin Explorer's Guide"
-  },
   "common": {
-    "loading": "Loading…",
-    "errorTitle": "Something went wrong",
-    "errorBody": "Content could not be loaded. Please try again.",
-    "retry": "Try again",
-    "seeAll": "See all",
-    "close": "Close",
     "back": "Back",
     "clear": "Clear",
     "share": "Share",
-    "minutes": "{{count}} min",
+    "cancel": "Cancel",
     "approxLocation": "Approximate location",
-    "needsReview": "To be verified",
     "sources": "Sources",
-    "openSource": "Open source",
-    "noCoordinates": "Location not verified yet"
-  },
-  "city": {
-    "title": "City",
-    "hint": "Each city has its own stops, routes and tour progress. Switching cities never loses your progress.",
-    "switchTo": "Switch to {{city}}",
-    "choose": "Which city would you like to start with?"
-  },
-  "crossCity": {
-    "doneTitle": "You completed the {{city}} tour",
-    "doneBody": "{{other}} is next. {{count}} stops and a fresh set of missions are waiting.",
-    "inviteTitle": "{{other}} is here too",
-    "inviteBody": "{{count}} stops and {{routes}} ready-made routes. Just switch cities; your {{city}} progress stays exactly where it is.",
-    "cta": "Switch to {{city}}"
-  },
-  "onboarding": {
-    "welcomeTitle": "Welcome to Upper Mesopotamia.",
-    "welcomeBody": "Mardin, a stone city terraced down a hillside, and Nusaybin, the ancient Nisibis of millennia past. Both are in this app. Pick the city you want to start with, and switch whenever you like.",
-    "discoverTitle": "Chart your own route",
-    "discoverBody": "See key stops on the map, complete missions and track your tour progress as a percentage.",
-    "locationTitle": "Discover what's nearby",
-    "locationBody": "Use your live location to see nearby stops. Your location is only used on the map while the app is open and never leaves your device.",
-    "allowLocation": "Allow location",
-    "continueWithout": "Continue without location",
-    "next": "Continue",
-    "start": "Start exploring",
-    "skip": "Skip"
+    "show": "Show",
+    "hide": "Hide",
+    "inTurkish": "More, in Turkish"
   },
   "tabs": {
     "map": "Map",
-    "explore": "Explore",
-    "routes": "Routes",
-    "checklist": "Missions",
-    "settings": "Settings"
+    "places": "Places",
+    "routes": "Walks",
+    "missions": "Missions"
   },
-  "map": {
-    "title": "Map",
-    "nearby": "Near me",
-    "dailyRoute": "Route of the day",
-    "recenter": "Recenter",
-    "youAreHere": "You are here",
-    "locationDeniedTitle": "Location off",
-    "locationDeniedBody": "You can use the map without location. Allow access to see what's nearby.",
-    "enableLocation": "Enable location",
-    "loadingMap": "Preparing the map…"
+  "welcome": {
+    "title": "Where shall we start?",
+    "hint": "Tap a city to open its places.",
+    "about": "Nisibis, a free guide to Mardin and Nusaybin"
   },
-  "categories": {
-    "tarihi": "Historic",
-    "inanc-kultur": "Faith/Culture",
-    "carsi": "Bazaar",
-    "fotograf": "Photo",
-    "yemek-icecek": "Food/Drink",
-    "park": "Park",
-    "yerel-deneyim": "Local Experience"
+  "city": {
+    "switchTo": "Switch to {{city}}",
+    "allowLocation": "Turn on location"
+  },
+  "reason": {
+    "golden": "Go now: {{count}} minutes to sunset, its best hour.",
+    "morning": "Go this morning, when it is at its best.",
+    "midday": "Go now, out of the heat: it is cool inside.",
+    "near": "You are very close, have a look: {{distance}}.",
+    "tomorrowMorning": "Go tomorrow morning, when it is at its best.",
+    "tomorrowEvening": "Go tomorrow at sunset, when it is at its best."
+  },
+  "opening": {
+    "exterior": "No entry. See it from outside.",
+    "closedToday": "Closed today",
+    "closedNow": "Closed now",
+    "opensAt": "Opens {{time}}",
+    "openUntil": "Last entry {{time}}",
+    "quietToday": "Most shops closed today"
   },
   "place": {
-    "about": "About",
-    "history": "History",
-    "activities": "What to do here?",
-    "tips": "Local tips",
-    "photoTips": "Photo tips",
-    "visitNotes": "Visit notes",
-    "estimatedVisit": "Estimated visit",
-    "showOnMap": "Show on map",
-    "navigate": "Take me there",
-    "directions": "Get directions",
-    "markComplete": "Mark as completed",
-    "markedComplete": "Completed",
-    "details": "View details",
-    "featured": "Featured",
-    "nearby": "Nearby",
-    "imageCredit": "Photo: {{credit}} · {{license}}",
-    "imageCreditOnly": "Photo: {{credit}}",
-    "shareMessage": "{{name}} · Discover {{city}} with Nisibis\n{{url}}",
-    "notFound": "Place not found"
+    "century": "{{count}}th century",
+    "century_ordinal_one": "{{count}}st century",
+    "century_ordinal_two": "{{count}}nd century",
+    "century_ordinal_few": "{{count}}rd century",
+    "century_ordinal_other": "{{count}}th century",
+    "era": {
+      "inscription": "from its inscription",
+      "founded": "founded",
+      "completed": "completed",
+      "dated": "estimated"
+    },
+    "onMap": "Show on the map",
+    "before": "Before you go",
+    "dress": "Cover shoulders and knees",
+    "shoes": "Shoes off at the door",
+    "hours": "{{open}} – {{close}}, last entry {{last}}",
+    "quietOn": "most shops on {{day}}",
+    "do": "What to look for",
+    "story": "History",
+    "photo": "For photographers",
+    "goldenToday": "The softest light today is between {{from}} and {{to}}.",
+    "nearby": "Close by",
+    "photoOf": "Photo {{index}} of {{total}}.",
+    "credit": "Photo: {{credit}}, {{license}}",
+    "creditOnly": "Photo: {{credit}}",
+    "shareMessage": "{{name}}, {{city}}\n{{url}}",
+    "notFound": "This place could not be found",
+    "takes": "about {{count}} min",
+    "headscarf": "Women cover their hair",
+    "mosque": "Visit outside prayer times",
+    "church": "No visits during services"
   },
-  "explore": {
-    "title": "Explore",
-    "subtitle": "Discover the stops of {{city}}",
-    "searchPlaceholder": "Search: coffee, church, mosque, bazaar, photo…",
-    "all": "All",
-    "sortFeatured": "Featured",
-    "sortNearest": "Nearest",
-    "emptyTitle": "No results",
-    "emptyBody": "Try changing your search or filter.",
-    "results": "{{count}} places",
-    "results_one": "{{count}} place",
-    "results_other": "{{count}} places"
+  "days": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "map": {
+    "outside": "Out of town",
+    "backTo": "Back to {{city}}",
+    "here": "You are here",
+    "go": "Directions",
+    "details": "Details",
+    "away": "{{distance}} away",
+    "seenPlace": "{{place}}, visited",
+    "allSeen": "You have seen all of {{city}}.",
+    "whereAmI": "Where am I?",
+    "where_seeking": "Finding you…",
+    "where_off": "Location is off",
+    "where_lost": "Could not find you",
+    "where_away": "{{city}} is {{distance}} away",
+    "stop": "Stop {{count}}",
+    "visit": "{{count}} min visit",
+    "firstIdea": "A good place to start",
+    "nextIdea": "This could be next",
+    "syria": "SYRIA",
+    "drive": "{{distance}} by car from {{city}}"
   },
   "routes": {
-    "title": "Routes",
-    "subtitle": "Explore the city with ready-made routes",
-    "emptyTitle": "No routes",
-    "emptyBody": "New routes are coming soon.",
-    "start": "Start route",
+    "title": "How much time do you have?",
     "stops": "{{count}} stops",
     "stops_one": "{{count}} stop",
     "stops_other": "{{count}} stops",
-    "duration": "Duration",
-    "difficulty": "Difficulty",
-    "recommendedTime": "Recommended time",
+    "hours": "{{range}} hours",
+    "hours_one": "{{range}} hour",
+    "hours_other": "{{range}} hours",
+    "when_sabah": "in the morning",
+    "when_erken": "early in the morning",
+    "when_zanaat": "in the morning, while the craftsmen are at work",
+    "when_gunboyu": "if you start early and finish towards sunset",
+    "when_sabah_aksam": "in the morning or the evening",
+    "closedStop": "{{place}} is closed today.",
+    "quietStop": "Most shops at {{place}} are closed today.",
     "highlights": "Highlights",
-    "visitNotes": "Visit notes",
-    "completedStops": "{{completed}}/{{total}} stops completed",
-    "difficulty_kolay": "Easy",
-    "difficulty_orta": "Moderate",
-    "difficulty_zor": "Hard",
-    "shareMessage": "{{title}} · {{city}} route ({{duration}})\nExplore with Nisibis",
-    "notFound": "Route not found"
-  },
-  "checklist": {
-    "title": "Missions",
-    "subtitle": "Complete missions to advance your {{city}} tour",
-    "tourProgress": "{{city}} Tour",
-    "percent": "{{percent}}% complete",
-    "points": "{{points}} points",
-    "goToPlace": "Open {{place}}",
-    "completedCount": "{{completed}}/{{total}} missions",
-    "reset": "Reset progress",
-    "resetConfirmTitle": "Reset progress?",
-    "resetConfirmBody": "All missions completed in {{city}} will be removed. This cannot be undone.",
-    "resetConfirm": "Reset",
-    "cancel": "Cancel",
-    "emptyTitle": "No missions",
-    "done": "Completed"
-  },
-  "progress": {
-    "tourProgress": "{{city}} Tour",
-    "percentComplete": "{{percent}}% complete",
-    "keepExploring": "Keep exploring",
-    "completedOfTotal": "{{completed}}/{{total}}",
-    "tourComplete": "You completed the {{city}} tour!"
+    "notes": "Before you set out",
+    "order": "Stops",
+    "leg": "{{distance}} from the previous stop",
+    "legNear": "Right next to the previous stop",
+    "start": "Start",
+    "resume": "Continue",
+    "leave": "Stop",
+    "progress": "{{done}} of {{total}} stops done",
+    "done": "Finished. You have seen every stop.",
+    "shareMessage": "{{title}}, {{city}} ({{duration}})",
+    "notFound": "This walk could not be found",
+    "onFoot": "about {{distance}} on foot",
+    "drive": "about {{distance}} by car",
+    "best": "Best {{when}}.",
+    "difficulty_kolay": "Easy going.",
+    "difficulty_orta": "Moderate going.",
+    "difficulty_zor": "Tiring.",
+    "hourWord": "hours",
+    "hourWord_one": "hour",
+    "hourWord_other": "hours"
   },
   "settings": {
     "title": "Settings",
-    "subtitle": "Preferences and app info",
     "language": "Language",
     "languageTr": "Türkçe",
     "languageEn": "English",
     "languageAr": "العربية",
-    "locationStatus": "Location permission",
+    "look": "Appearance",
+    "lookCity": "City light",
+    "lookDay": "Day",
+    "lookNight": "Night",
+    "lookHint": "Darkens when the sun sets over Mardin, brightens when it rises.",
+    "location": "Location",
+    "locationGranted": "On. Used only while the app is open.",
+    "locationDenied": "Off. Distances are not shown.",
     "privacy": "Privacy",
-    "sources": "Sources & credits",
+    "sources": "Sources and credits",
+    "sourcesIntro": "The content is compiled from these sources. The author and licence of every photo are given in its corner.",
     "about": "About",
-    "aboutBody": "Nisibis is a free city guide to help you explore Mardin and Nusaybin. All tourist data is stored locally on your device.",
-    "version": "Version",
-    "locationGranted": "Granted",
-    "locationDenied": "Denied",
-    "locationUndetermined": "Not determined",
-    "sourcesIntro": "Content is compiled from the sources below. Images belong to Wikimedia Commons contributors; each image's author and licence are listed on its place page."
+    "aboutBody": "Nisibis is free. The map, places, walks and missions open without the internet too.",
+    "version": "Version {{version}}",
+    "drawing": "The drawings and the map",
+    "drawingBody": "The city drawings and the map were made digitally for this app. They borrow the method of Mardin’s Syriac cloth printers, who stamped the black outline from a block first and then painted the colours in by hand. The streets and houses on the map stand where they really are, from OpenStreetMap.",
+    "drawingSource": "The Syriac art of block printing and painting on cloth in Mardin (in Turkish)",
+    "visited": "Visited places",
+    "reset": "Clear my visits in {{city}}"
   },
   "privacy": {
     "title": "Privacy",
-    "intro": "We respect your privacy. Nisibis' privacy principles are simple:",
+    "intro": "We respect your privacy. Nisibis’ privacy principles are simple:",
     "free": "The app is completely free.",
     "noAccount": "No account or sign-in required.",
     "locationOnlyInApp": "Your location is only used on the map while the app is open.",
@@ -179,76 +177,308 @@
     "noPersonalData": "No personal data is collected."
   },
   "story": {
-    "shortcut": "Story",
-    "antiquityOverline": "HOW OLD IS IT?",
-    "timelineTitle": "Key moments in history",
-    "cta": "Start exploring",
+    "names": "The names of this city",
+    "dig": "From today back to the first known trace of the city.",
+    "openPlace": "Open {{place}}",
+    "open": "Read the story of {{city}}",
+    "attributed": "Attributed to Abu Nuwas, quoted by Ibn Battuta",
+    "language": {
+      "akkadian": "Akkadian",
+      "greek": "Greek",
+      "roman": "In Roman times",
+      "syriac": "Syriac",
+      "arabic": "Arabic",
+      "armenian": "Armenian",
+      "kurdish": "Kurdish",
+      "turkish": "Turkish"
+    },
+    "verse": "Would that my share of this world were Nisibis.",
     "mardin": {
       "title": "The Story of Mardin",
-      "cardTitle": "A city of stone and plain",
-      "cardBody": "Stone houses terraced down a hillside, three centuries as an Artuqid capital, and Mesopotamia opening to the horizon.",
+      "cardTitle": "Between the castle and the plain",
+      "cardBody": "Every house sees the plain over the roof of the one below. Here and there the street runs underneath a house.",
       "intro": "Mardin is built on the southern slope of a long rocky ridge overlooking the Mesopotamian plain, almost entirely from local pale limestone. Houses step down with the incline, each one placed to see the plain over the roof of the one below; now and then the street carries on beneath a house, through a vaulted passage. Above sits the castle on the crest of the rock, below the plain runs to the horizon, and the city is squeezed into the narrow band between them.",
       "blocks": [
-        { "icon": "layers-outline", "title": "A crossroads of civilizations", "body": "From its name in Assyrian records to the kingdom of Osroene, from a Roman frontier fortress to an Artuqid capital, from the Aq Qoyunlu to the Ottomans, every era added a layer to this stone. Excavations at the castle above the city uncover Artuqid, Aq Qoyunlu and Ottoman layers stacked on one another.", "placeId": "mardin-kalesi" },
-        { "icon": "stairs", "title": "Stone terraced to the slope", "body": "Houses step down to follow the incline, are built around inner courtyards, and set their upper floors back from the courtyard. Vaulted abbara passages carry the street beneath the houses. UNESCO's tentative list assessment rests on exactly this terraced fabric and local stone architecture, calling the city the best preserved example of its kind.", "placeId": "abbaralar" },
-        { "icon": "crown-outline", "title": "Three centuries as an Artuqid capital", "body": "From 1103 the city was capital to one of the two main branches of the Artuqid dynasty. The minaret inscription of the Great Mosque records 1176, the portal of the Zinciriye records 3 February 1385 to the day. Most of the architecture you see today is the work of those three centuries.", "placeId": "zinciriye-medresesi" },
-        { "icon": "church", "title": "Eight centuries of patriarchate", "body": "Deyrulzafaran, five kilometres east of the city, was founded in 493 and served for roughly eight centuries as the seat of the Syriac Orthodox Patriarchate of Antioch. Inside the city, the Kirklar Church became the patriarchal church in 1293. The patriarchal seat ended in 1924 with the exile of the patriarch.", "placeId": "deyrulzafaran-manastiri" },
-        { "icon": "hammer", "title": "The sound of the bazaar", "body": "Coppersmiths' hammers still ring under the arcades. Traditional crafts recorded in the region include coppersmithing, filigree silver, stone carving, woodcarving and saddlery. Ottoman records count 74 shops in the Kayseriye Bazaar north of the Great Mosque in 1526, and 111 by 1564.", "placeId": "revakli-carsi" },
-        { "icon": "domain", "title": "The architect of the last century", "body": "The Mardin-born architect Sarkis Lole rebuilt the ruined minaret of the Sehidiye in 1916 and 1917. The building raised in 1889 as a cavalry barracks, today the Sakip Sabanci Mardin City Museum, also carries his signature.", "placeId": "sehidiye-medresesi" }
+        {
+          "title": "From Assyria to the Ottomans",
+          "body": "From its name in Assyrian records to the kingdom of Osroene, from a Roman frontier fortress to an Artuqid capital, from the Aq Qoyunlu to the Ottomans, the city changed hands many times. Excavations at the castle above it uncover Artuqid, Aq Qoyunlu and Ottoman layers stacked on one another.",
+          "placeId": "mardin-kalesi"
+        },
+        {
+          "title": "Stone terraced to the slope",
+          "body": "Houses step down to follow the incline, are built around inner courtyards, and set their upper floors back from the courtyard. Vaulted abbara passages carry the street beneath the houses. UNESCO’s tentative list assessment rests on exactly this terraced fabric and local stone architecture, calling the city the best preserved example of its kind.",
+          "placeId": "abbaralar"
+        },
+        {
+          "title": "Three centuries as an Artuqid capital",
+          "body": "From 1103 the city was capital to one of the two main branches of the Artuqid dynasty. The minaret inscription of the Great Mosque records 1176, the portal of the Zinciriye records 3 February 1385 to the day. Most of the architecture you see today is the work of those three centuries.",
+          "placeId": "zinciriye-medresesi"
+        },
+        {
+          "title": "Eight centuries of patriarchate",
+          "body": "Deyrulzafaran, five kilometres east of the city, was founded in 493 and served for roughly eight centuries as the seat of the Syriac Orthodox Patriarchate of Antioch. Inside the city, the Kirklar Church became the patriarchal church in 1293. The patriarchal seat ended in 1924 with the exile of the patriarch.",
+          "placeId": "deyrulzafaran-manastiri"
+        },
+        {
+          "title": "The sound of the bazaar",
+          "body": "Coppersmiths’ hammers still ring under the arcades. Traditional crafts recorded in the region include coppersmithing, filigree silver, stone carving, woodcarving and saddlery. Ottoman records count 74 shops in the Kayseriye Bazaar north of the Great Mosque in 1526, and 111 by 1564.",
+          "placeId": "revakli-carsi"
+        },
+        {
+          "title": "The architect of the last century",
+          "body": "Sarkis Lole, an Armenian architect from Mardin, rebuilt the ruined minaret of the Sehidiye in 1916 and 1917. He also designed the cavalry barracks of 1889, today the Sakip Sabanci Mardin City Museum.",
+          "placeId": "sehidiye-medresesi"
+        }
       ],
       "antiquityStat": "1st millennium BCE",
       "antiquityTitle": "The first trace in Assyrian records",
       "antiquityBody": "A Neo-Assyrian legal document mentions a road to Mardiane, commonly identified with modern Mardin. As Aramean settlement grew, the Akkadian name fell out of use and gave way to the name Mardin.",
       "timeline": [
-        { "year": "Early 1st millennium BCE", "title": "First trace in Assyrian records", "body": "A Neo-Assyrian legal document records a road to Mardiane, commonly identified with modern Mardin." },
-        { "year": "150 BCE to 250 CE", "title": "The kingdom of Osroene", "body": "The city belongs to the kingdom of Osroene, ruled by the Abgarid dynasty." },
-        { "year": "4th century CE", "title": "Marida on the Roman frontier", "body": "The name Mardin first appears in the 4th-century historian Ammianus Marcellinus. In the Roman period the city is known as Marida, from a Syriac root meaning fortress." },
-        { "year": "493", "title": "Deyrulzafaran is founded", "body": "A site that had been a Roman fort and a Byzantine stronghold is turned into a monastery by Mor Shlemun. The Sasanians will destroy and abandon it in 607.", "placeId": "deyrulzafaran-manastiri" },
-        { "year": "505", "title": "Rome builds a city on the plain", "body": "Emperor Anastasius I founds Dara as a frontier base against the Persians. Justinian's engineers later divert the Cordes river into the city by canal and build one of the earliest known arch dams to hold back its floods.", "placeId": "dara-antik-kenti" },
-        { "year": "Mid 6th century", "title": "The Church of Mor Behnam", "body": "The church known today as Kirklar is built; Turkish sources give the year 569. In 1293 it will become the Syriac patriarchal church.", "placeId": "kirklar-kilisesi" },
-        { "year": "640", "title": "The coming of Islam", "body": "The Byzantine city is taken by the commander Iyad ibn Ghanm; heavy Arab settlement of the region begins and the city falls under the governorate of al-Jazira." },
-        { "year": "793", "title": "The monastery is reborn", "body": "Metropolitan Mor Hananyo buys and restores the ruined site, founds a manuscript library and grows the community to about eighty monks. The monastery has carried his name ever since.", "placeId": "deyrulzafaran-manastiri" },
-        { "year": "10th century", "title": "The castle on the crest", "body": "The castle is most likely built under the Hamdanids; Hamdan ibn Hamdun takes it in 885 and the Abbasid caliph al-Mu'tadid recovers it in 894.", "placeId": "mardin-kalesi" },
-        { "year": "1103", "title": "An Artuqid capital", "body": "The city becomes capital to one of the two main branches of the Oghuz Turkish Artuqid dynasty, and over roughly three centuries reaches its architectural peak." },
-        { "year": "1176", "title": "The inscription of the Great Mosque", "body": "The minaret inscription attributes the mosque to the Artuqid ruler Qutb al-Din Ilghazi II. Of the Artuqid building only the north wall and the carved wooden minbar survive.", "placeId": "mardin-ulu-camii" },
-        { "year": "1204", "title": "A mihrab on the plain", "body": "The mosque begun at Dunaysir is completed under Abu'l Fath Artuq Arslan. Its mihrab carving is considered the summit of Artuqid stonework.", "placeId": "kiziltepe-ulu-camii" },
-        { "year": "1314", "title": "The Latifiye Mosque", "body": "Built by Abdullatif ibn Abdullah, who served under the Artuqid sultans Malik Salih and Malik Muzaffar, the mosque gives its name to the quarter around it.", "placeId": "latifiye-camii" },
-        { "year": "3 February 1385", "title": "The Zinciriye Medrese", "body": "The foundation inscription over the portal of the Sultan Isa Medrese records the completion date to the day. Sultan Isa was killed in battle and never buried in its tomb chamber.", "placeId": "zinciriye-medresesi" },
-        { "year": "1396", "title": "Timur's second assault", "body": "Timur destroys the monastery's walls, cells and gate. The Great Mosque is also damaged in these invasions and loses its minaret.", "placeId": "deyrulzafaran-manastiri" },
-        { "year": "1409 to 1451", "title": "Qara Qoyunlu and Aq Qoyunlu", "body": "The last Artuqid ruler yields the city to Qara Yusuf in 1409; the castle surrenders to the Aq Qoyunlu in 1432 and the rest of the century passes under their rule.", "placeId": "mardin-kalesi" },
-        { "year": "1445 to 1469", "title": "The Kasimiye is finished", "body": "Left unfinished when Sultan Isa was killed in 1407, the medrese is completed in the Aq Qoyunlu period in the name of Kasim, son of sultan Muizz al-Din. The water channel in its courtyard traces the course of a life from spring to pool.", "placeId": "kasimiye-medresesi" },
-        { "year": "1487 to 1502", "title": "The bazaar is built", "body": "The Kayseriye Bazaar north of the Great Mosque is thought to have been built in these years. Ottoman records count 74 shops in 1526, 80 in 1540 and 111 in 1564.", "placeId": "revakli-carsi" },
-        { "year": "1517", "title": "The Ottoman era", "body": "The town submits to the Ottomans in 1515 but the castle holds out; after Biyikli Mehmed Pasha returns with reinforcements the castle is taken in 1517.", "placeId": "mardin-kalesi" },
-        { "year": "1888", "title": "The monastery press", "body": "The printing press bought from England in 1874 and installed at the monastery in 1881 produces its first book; a copy is sent to Queen Victoria.", "placeId": "deyrulzafaran-manastiri" },
-        { "year": "1895", "title": "The mansion on the square", "body": "Patriarch Ignatius Behnam Banni has the building raised as the Syriac Catholic Patriarchate. The same mansion will open as the Mardin Museum in 2000.", "placeId": "mardin-muzesi" },
-        { "year": "1916", "title": "The minaret of the Sehidiye", "body": "The ruined minaret is rebuilt by the Mardin-born architect Sarkis Lole. With its floral carving and sun relief it is the most photographed minaret in the city.", "placeId": "sehidiye-medresesi" },
-        { "year": "2000", "title": "UNESCO Tentative List", "body": "Mardin Cultural Landscape is submitted to the UNESCO World Heritage Tentative List on 25 February 2000. The listing covers both the city and Deyrulzafaran Monastery. Mardin is on the tentative list, not the World Heritage List." }
+        {
+          "year": "Early 1st millennium BCE",
+          "title": "First trace in Assyrian records",
+          "body": "A Neo-Assyrian legal document records a road to Mardiane, commonly identified with modern Mardin."
+        },
+        {
+          "year": "150 BCE to 250 CE",
+          "title": "The kingdom of Osroene",
+          "body": "The city belongs to the kingdom of Osroene, ruled by the Abgarid dynasty."
+        },
+        {
+          "year": "4th century CE",
+          "title": "Marida on the Roman frontier",
+          "body": "The name Mardin first appears in the 4th-century historian Ammianus Marcellinus. In the Roman period the city is known as Marida, from a Syriac root meaning fortress."
+        },
+        {
+          "year": "493",
+          "title": "Deyrulzafaran is founded",
+          "body": "A site that had been a Roman fort and a Byzantine stronghold is turned into a monastery by Mor Shlemun. The Sasanians will destroy and abandon it in 607.",
+          "placeId": "deyrulzafaran-manastiri"
+        },
+        {
+          "year": "505",
+          "title": "Rome builds a city on the plain",
+          "body": "Emperor Anastasius I founds Dara as a frontier base against the Persians. Justinian’s engineers later divert the Cordes river into the city by canal and build one of the earliest known arch dams to hold back its floods.",
+          "placeId": "dara-antik-kenti"
+        },
+        {
+          "year": "Mid 6th century",
+          "title": "The Church of Mor Behnam",
+          "body": "The church known today as Kirklar is built; Turkish sources give the year 569. In 1293 it will become the Syriac patriarchal church.",
+          "placeId": "kirklar-kilisesi"
+        },
+        {
+          "year": "640",
+          "title": "The coming of Islam",
+          "body": "The Byzantine city is taken by the commander Iyad ibn Ghanm; heavy Arab settlement of the region begins and the city falls under the governorate of al-Jazira."
+        },
+        {
+          "year": "793",
+          "title": "The monastery is restored",
+          "body": "Metropolitan Mor Hananyo buys and restores the ruined site, founds a manuscript library and grows the community to about eighty monks. The monastery has carried his name ever since.",
+          "placeId": "deyrulzafaran-manastiri"
+        },
+        {
+          "year": "10th century",
+          "title": "The castle on the crest",
+          "body": "The castle is most likely built under the Hamdanids; Hamdan ibn Hamdun takes it in 885 and the Abbasid caliph al-Mu’tadid recovers it in 894.",
+          "placeId": "mardin-kalesi"
+        },
+        {
+          "year": "1103",
+          "title": "An Artuqid capital",
+          "body": "The city becomes capital to one of the two main branches of the Oghuz Turkish Artuqid dynasty, and over roughly three centuries reaches its architectural peak."
+        },
+        {
+          "year": "1176",
+          "title": "The inscription of the Great Mosque",
+          "body": "The minaret inscription attributes the mosque to the Artuqid ruler Qutb al-Din Ilghazi II. Of the Artuqid building only the north wall and the carved wooden minbar survive.",
+          "placeId": "mardin-ulu-camii"
+        },
+        {
+          "year": "1204",
+          "title": "A mihrab on the plain",
+          "body": "The mosque begun at Dunaysir is completed under Abu’l Fath Artuq Arslan. Its mihrab carving is considered the summit of Artuqid stonework.",
+          "placeId": "kiziltepe-ulu-camii"
+        },
+        {
+          "year": "1371",
+          "title": "The Latifiye Mosque",
+          "body": "Built by Abdullatif ibn Abdullah, who served under the Artuqid sultans Malik Salih and Malik Muzaffar, the mosque gives its name to the quarter around it.",
+          "placeId": "latifiye-camii"
+        },
+        {
+          "year": "3 February 1385",
+          "title": "The Zinciriye Medrese",
+          "body": "The foundation inscription over the portal of the Sultan Isa Medrese records the completion date to the day. Sultan Isa was killed in battle and never buried in its tomb chamber.",
+          "placeId": "zinciriye-medresesi"
+        },
+        {
+          "year": "1396",
+          "title": "Timur’s second assault",
+          "body": "Timur destroys the monastery’s walls, cells and gate. The Great Mosque is also damaged in these invasions and loses its minaret.",
+          "placeId": "deyrulzafaran-manastiri"
+        },
+        {
+          "year": "1409 to 1451",
+          "title": "Qara Qoyunlu and Aq Qoyunlu",
+          "body": "The last Artuqid ruler yields the city to Qara Yusuf in 1409; the castle surrenders to the Aq Qoyunlu in 1432 and the rest of the century passes under their rule.",
+          "placeId": "mardin-kalesi"
+        },
+        {
+          "year": "1445 to 1469",
+          "title": "The Kasimiye is finished",
+          "body": "Left unfinished when Sultan Isa was killed in 1407, the medrese is completed in the Aq Qoyunlu period in the name of Kasim, son of sultan Muizz al-Din. The water channel in its courtyard traces the course of a life from spring to pool.",
+          "placeId": "kasimiye-medresesi"
+        },
+        {
+          "year": "1487 to 1502",
+          "title": "The bazaar is built",
+          "body": "The Kayseriye Bazaar north of the Great Mosque is thought to have been built in these years. Ottoman records count 74 shops in 1526, 80 in 1540 and 111 in 1564.",
+          "placeId": "revakli-carsi"
+        },
+        {
+          "year": "1517",
+          "title": "The Ottoman era",
+          "body": "The town submits to the Ottomans in 1515 but the castle holds out; after Biyikli Mehmed Pasha returns with reinforcements the castle is taken in 1517.",
+          "placeId": "mardin-kalesi"
+        },
+        {
+          "year": "1888",
+          "title": "The monastery press",
+          "body": "The printing press bought from England in 1874 and installed at the monastery in 1881 produces its first book; a copy is sent to Queen Victoria.",
+          "placeId": "deyrulzafaran-manastiri"
+        },
+        {
+          "year": "1895",
+          "title": "The mansion on the square",
+          "body": "Patriarch Ignatius Behnam Banni has the building raised as the Syriac Catholic Patriarchate. The same mansion will open as the Mardin Museum in 2000.",
+          "placeId": "mardin-muzesi"
+        },
+        {
+          "year": "1916",
+          "title": "The minaret of the Sehidiye",
+          "body": "The ruined minaret is rebuilt by Sarkis Lole, an Armenian architect from Mardin. With its floral carving and sun relief it is the most photographed minaret in the city.",
+          "placeId": "sehidiye-medresesi"
+        },
+        {
+          "year": "2000",
+          "title": "UNESCO Tentative List",
+          "body": "Mardin Cultural Landscape is submitted to the UNESCO World Heritage Tentative List on 25 February 2000. The listing covers both the city and Deyrulzafaran Monastery. Mardin is on the tentative list, not the World Heritage List."
+        }
       ]
     },
     "nusaybin": {
       "title": "The Story of Nusaybin",
-      "cardTitle": "Where civilizations meet",
-    "cardBody": "A church and a mosque rising side by side, a mosaic thousands of years in the making.",
-      "intro": "Nusaybin, known in antiquity as Nisibis, has lived for millennia on the fertile lands of Mesopotamia, along the Silk Road.",
+      "cardTitle": "A church and a mosque, a hundred metres apart",
+      "cardBody": "The city is first named in Assyrian records, in 901 BCE. Shapur II besieged it three times between 337 and 350, and the walls held.",
+      "intro": "In antiquity Nusaybin was called Nisibis. It enters Assyrian inscriptions in 901 BCE. It stood on the Silk Road, at the border between Rome and Persia; the Sasanians besieged it three times and could not take it.",
       "blocks": [
-        { "icon": "layers-outline", "title": "A crossroads of civilizations", "body": "From Assyrian to Roman, Persian to Syriac, Islamic to modern, every civilization left a layer and a story on this land." },
-        { "icon": "puzzle-outline", "title": "A church and a mosque, side by side", "body": "In the heart of the city, the Mor Yakup Church and the Zeynel Abidin Mosque rise just a hundred metres apart. Centuries of coexistence among different faiths form Nusaybin's most striking symbol; both were added together to the UNESCO World Heritage Tentative List in 2014.", "placeId": "mor-yakup-kilisesi" },
-        { "icon": "school-outline", "title": "A cradle of learning: the School of Nisibis", "body": "Ancient Nisibis was renowned for its school of theology and science, remembered as a cradle of learning." }
+        {
+          "title": "A city on the border",
+          "body": "Assyrian inscriptions call it Nasibina. The Seleucids founded it again as Antiochia Mygdonia. On the Roman and Persian frontier it went through three great sieges, in 639 to 640 it joined the Islamic world peacefully, and the Ottoman period began in 1515."
+        },
+        {
+          "title": "A church and a mosque, side by side",
+          "body": "Only a hundred metres separate the Mor Yakup Church from the Zeynel Abidin Mosque. The two were added to the UNESCO World Heritage Tentative List together in 2014.",
+          "placeId": "mor-yakup-kilisesi"
+        },
+        {
+          "title": "The School of Nisibis",
+          "body": "After 489 the city’s school became one of the foremost centres of theology and learning of its age."
+        }
       ],
-    "antiquityStat": "~3,000 years",
-    "antiquityTitle": "A recorded history since 901 BCE",
-    "antiquityBody": "The city's name appears in Assyrian records as Nasibina as early as 901 BCE, giving Nusaybin nearly three thousand years of written history and making it one of Mesopotamia's most ancient settlements.",
-    "timeline": [
-      { "year": "901 BCE", "title": "First named in Assyrian records", "body": "The city enters Assyrian inscriptions as the Aramean town of Nasibina and is soon annexed by the Assyrian Empire." },
-      { "year": "332 BCE", "title": "Alexander and the Hellenistic age", "body": "After Alexander the Great's conquest, the Seleucids re-found the city as Antiochia Mygdonia." },
-      { "year": "337 to 350 CE", "title": "Three great sieges", "body": "On the Roman and Persian frontier, the Sasanian king Shapur II besieges the city three times, yet its walls hold; Nisibis is hailed as the Shield of the East.", "placeId": "cagcag-deresi" },
-      { "year": "359 CE", "title": "Church of Mor Yakup", "body": "The Mor Yakup baptistery, the most important structure surviving from the ancient city, is built in this period. An Ancient Greek inscription on its middle frieze dates the work to the time of metropolitan Volagesus.", "placeId": "mor-yakup-kilisesi" },
-      { "year": "489 CE", "title": "Rise of the School of Nisibis", "body": "The city's famous school becomes one of the foremost centres of theology and learning of its age." },
-      { "year": "639 to 640 CE", "title": "The coming of Islam", "body": "The city peacefully joins the Islamic world under Caliph Umar and serves as an administrative centre." },
-      { "year": "12th century", "title": "The Zengid era", "body": "Under Nur al-Din Zengi the city is reshaped; an inscription dates the complex to 1159, raised on the site of a church dedicated to Saint Febronia of Nisibis.", "placeId": "zeynel-abidin-camii" },
-      { "year": "1515", "title": "The Ottoman era", "body": "Under Sultan Selim I, Nusaybin becomes part of the Ottoman Empire." },
-      { "year": "Today", "title": "A district of Mardin", "body": "Today Nusaybin is a district of Mardin, carrying the legacy and multicultural fabric of ancient Nisibis." }
+      "antiquityStat": "~3,000 years",
+      "antiquityTitle": "A recorded history since 901 BCE",
+      "antiquityBody": "The city’s name appears in Assyrian records as Nasibina as early as 901 BCE. Nusaybin has nearly three thousand years of written history.",
+      "timeline": [
+        {
+          "year": "901 BCE",
+          "title": "First named in Assyrian records",
+          "body": "The city enters Assyrian inscriptions as the Aramean town of Nasibina and is soon annexed by the Assyrian Empire."
+        },
+        {
+          "year": "332 BCE",
+          "title": "Alexander and the Hellenistic age",
+          "body": "After Alexander the Great’s conquest, the Seleucids re-found the city as Antiochia Mygdonia."
+        },
+        {
+          "year": "337 to 350 CE",
+          "title": "Three great sieges",
+          "body": "On the Roman and Persian frontier, the Sasanian king Shapur II besieges the city three times, yet its walls hold; Nisibis is hailed as the Shield of the East.",
+          "placeId": "cagcag-deresi"
+        },
+        {
+          "year": "359 CE",
+          "title": "Church of Mor Yakup",
+          "body": "The Mor Yakup baptistery, the most important structure surviving from the ancient city, is built in this period. An Ancient Greek inscription on its middle frieze dates the work to the time of metropolitan Volagesus.",
+          "placeId": "mor-yakup-kilisesi"
+        },
+        {
+          "year": "489 CE",
+          "title": "Rise of the School of Nisibis",
+          "body": "The city’s famous school becomes one of the foremost centres of theology and learning of its age."
+        },
+        {
+          "year": "639 to 640 CE",
+          "title": "The coming of Islam",
+          "body": "The city peacefully joins the Islamic world under Caliph Umar and serves as an administrative centre."
+        },
+        {
+          "year": "12th century",
+          "title": "The Zengid era",
+          "body": "Under Nur al-Din Zengi the city is reshaped; an inscription dates the complex to 1159, raised on the site of a church dedicated to Saint Febronia of Nisibis.",
+          "placeId": "zeynel-abidin-camii"
+        },
+        {
+          "year": "1515",
+          "title": "The Ottoman era",
+          "body": "Under Sultan Selim I, Nusaybin becomes part of the Ottoman Empire."
+        },
+        {
+          "year": "Today",
+          "title": "A district of Mardin",
+          "body": "Today Nusaybin is a border district of Mardin. The church, the mosque and the bazaar are within walking distance of each other."
+        }
       ]
-    }
+    },
+    "back": "Back to the top"
+  },
+  "label": {
+    "date": "Built",
+    "time": "Visit",
+    "way": "Getting there",
+    "today": "Today",
+    "hours": "Hours",
+    "closed": "Closed",
+    "dress": "Dress",
+    "worship": "Worship"
+  },
+  "seen": {
+    "mark": "I have been here",
+    "undo": "Undo",
+    "resetTitle": "Clear everything?",
+    "resetBody": "Everything you marked in {{city}} will be cleared. This cannot be undone.",
+    "resetConfirm": "Clear",
+    "markNext": "Done, next stop",
+    "painted": "Visited, and coloured in on the drawing.",
+    "done": "Visited"
+  },
+  "places": {
+    "seen": "You have seen {{count}} of {{total}} places. Each one you visit gets its colour in the drawing.",
+    "find": "Search: dome, bazaar, monastery…",
+    "onFoot": "In town, on foot",
+    "byCar": "Out of town, by car",
+    "none": "Nothing found. Try another word.",
+    "notHere": "Not in {{city}}, but there is one in the other city.",
+    "fresh": "There are {{total}} places. Each one you visit gets its colour in the drawing."
+  },
+  "missions": {
+    "one": "Mission",
+    "anywhere": "Anywhere",
+    "fresh": "{{total}} missions in {{city}}",
+    "progress": "{{count}} of {{total}} missions done",
+    "all": "All missions done",
+    "hint": "Ticking a mission also marks its place as visited."
   }
 }

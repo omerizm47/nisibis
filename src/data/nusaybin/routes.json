@@ -1,113 +1,141 @@
 [
   {
     "id": "merkez-ultimate-rotasi",
-    "title": "Şehir Merkezi Tam Keşif Rotası",
-    "description": "Nusaybin merkezini tek bir yürüyüşte baştan sona keşfetmek isteyenler için kapsamlı rota. Antik Nisibis'in simgesi Mor Yakup Kilisesi ile Zeynel Abidin Camii ve Türbesi'nden başlar; Kültür İnanç Parkı ve Barış Parkı'nın yeşilinde dinlenir; Kaçakçılar Çarşısı'nın canlı esnaf kültürüne dalar ve rota Güzel Züccaciye'de bir bardak çay eşliğinde Nusaybin sohbetiyle taçlanır.",
+    "title": "Nusaybin, Baştan Sona",
+    "description": "Mor Yakup ile Zeynel Abidin’den başlar, iki parkta dinlenir, çarşıdan geçer. Güzel Züccaciye’de bir bardak çayla biter.",
     "estimatedDuration": "≈ 4-5 saat",
-    "poiIds": ["mor-yakup-kilisesi", "zeynel-abidin-camii", "kultur-inanc-parki", "barsi-parki", "kacakcilar-carsisi", "guzel-ticaret"],
+    "poiIds": [
+      "mor-yakup-kilisesi",
+      "zeynel-abidin-camii",
+      "kultur-inanc-parki",
+      "barsi-parki",
+      "kacakcilar-carsisi",
+      "guzel-ticaret"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Sabah başlangıç",
+    "recommendedTime": "sabah",
     "highlights": [
-      "Antik Nisibis'in simgesi Mor Yakup Kilisesi ve Nusaybin Okulu mirası",
-      "Zeynel Abidin Camii ve Türbesi'nde manevi atmosfer",
-      "Kültür İnanç Parkı ve Barış Parkı'nda yeşil molalar",
-      "Kaçakçılar Çarşısı'nda yöresel ürünler ve mırra",
-      "Güzel Züccaciye'de çay eşliğinde alışveriş ve Nusaybin sohbeti"
+      "Mor Yakup Kilisesi ve Nusaybin Okulu’nun hikâyesi",
+      "Zeynel Abidin Camii’nin avlusu ve türbeleri",
+      "Kültür İnanç Parkı ile Barış Parkı’nda iki mola",
+      "Kaçakçılar Çarşısı’nda yöresel ürünler ve mırra",
+      "Güzel Züccaciye’de çay eşliğinde alışveriş ve Nusaybin sohbeti"
     ],
     "safetyNotes": [
-      "Yaz aylarında öğlen sıcağından kaçının; yanınıza bol su ve şapka alın.",
-      "İbadet mekânlarında mütevazı kıyafet tercih edin ve sessiz olun.",
-      "Çarşıda yoğun saatlerde eşyalarınıza dikkat edin."
+      "Yaz aylarında öğlen sıcağından kaçın; yanına bol su ve şapka al.",
+      "İbadet mekânlarında mütevazı kıyafet tercih et ve sessiz ol.",
+      "Çarşıda yoğun saatlerde eşyalarına dikkat et."
     ]
   },
   {
     "id": "hizli-tur-2-saat",
-    "title": "2 Saatlik Hızlı Nusaybin Turu",
-    "description": "Az vaktiniz varsa kentin öne çıkan üç durağını kısa sürede gezdiren kompakt rota.",
-    "estimatedDuration": "≈ 2 saat",
-    "poiIds": ["mor-yakup-kilisesi", "zeynel-abidin-camii", "kacakcilar-carsisi"],
+    "title": "Kısa Nusaybin Turu",
+    "description": "Az vaktin varsa şehrin en eski kilisesi, yanındaki cami ve çarşı.",
+    "estimatedDuration": "≈ 2-3 saat",
+    "poiIds": [
+      "mor-yakup-kilisesi",
+      "zeynel-abidin-camii",
+      "kacakcilar-carsisi"
+    ],
     "difficulty": "kolay",
-    "recommendedTime": "Sabah",
+    "recommendedTime": "sabah",
     "highlights": [
-      "Antik Nisibis'in simgesi Mor Yakup Kilisesi",
+      "Mor Yakup Kilisesi ve 359 tarihli Yunanca kitabesi",
       "Zeynel Abidin Camii ve Türbesi",
-      "Kaçakçılar Çarşısı'nda yerel esnaf deneyimi"
+      "Kaçakçılar Çarşısı’nın esnafı"
     ],
     "safetyNotes": [
-      "Yaz aylarında öğlen sıcağından kaçının ve bol su için.",
-      "İbadet mekânlarında mütevazı kıyafet tercih edin."
+      "Yaz aylarında öğlen sıcağından kaçın ve bol su iç.",
+      "İbadet mekânlarında mütevazı kıyafet tercih et."
     ]
   },
   {
     "id": "kultur-inanc-rotasi",
     "title": "Kültür ve İnanç Rotası",
-    "description": "Yan yana yükselen Mor Yakup Kilisesi ile Zeynel Abidin Camii'nin tanıklığında, Nusaybin'in çok katmanlı inanç ve kültür mozaiğini adım adım keşfedin.",
+    "description": "Yüz metre arayla duran kilise ile cami, sonra yanlarındaki parkta mola.",
     "estimatedDuration": "≈ 3 saat",
-    "poiIds": ["mor-yakup-kilisesi", "zeynel-abidin-camii", "kultur-inanc-parki"],
+    "poiIds": [
+      "mor-yakup-kilisesi",
+      "zeynel-abidin-camii",
+      "kultur-inanc-parki"
+    ],
     "difficulty": "kolay",
-    "recommendedTime": "Sabah",
+    "recommendedTime": "sabah",
     "highlights": [
       "Erken dönem Süryani kültürü ve Nusaybin Okulu",
-      "Zeynel Abidin Türbesi'nde manevi atmosfer",
-      "Kültür İnanç Parkı'nda dinlenme"
+      "Zeynel Abidin ile Zeyneb’e atfedilen türbeler",
+      "Kültür İnanç Parkı’nda dinlenme"
     ],
     "safetyNotes": [
-      "İbadet mekânlarında sessiz ve saygılı olun.",
-      "İnsanları fotoğraflarken önce izin isteyin."
+      "İbadet mekânlarında sessiz ve saygılı ol.",
+      "İnsanları fotoğraflarken önce izin iste."
     ]
   },
   {
     "id": "carsi-lezzet-rotasi",
     "title": "Çarşı ve Merkez Rotası",
-    "description": "Kent merkezini yürüyerek keşfedin: önce Kaçakçılar Çarşısı'nda esnafla sohbet, ardından Çağ Çağ Deresi kıyısı ve Barış Parkı'nda ferah bir mola.",
+    "description": "Önce Kaçakçılar Çarşısı’nda esnafla sohbet, sonra Çağ Çağ kıyısı ve Barış Parkı’nda mola.",
     "estimatedDuration": "≈ 2-3 saat",
-    "poiIds": ["kacakcilar-carsisi", "cagcag-deresi", "barsi-parki"],
+    "poiIds": [
+      "kacakcilar-carsisi",
+      "cagcag-deresi",
+      "barsi-parki"
+    ],
     "difficulty": "kolay",
-    "recommendedTime": "Sabah",
+    "recommendedTime": "sabah",
     "highlights": [
-      "Kaçakçılar Çarşısı'nda yöresel ürünler ve mırra molası",
-      "Çağ Çağ Deresi kıyısında keyifli bir yürüyüş",
-      "Barış Parkı'nda yeşil bir dinlenme molası"
+      "Kaçakçılar Çarşısı’nda yöresel ürünler ve mırra molası",
+      "Çağ Çağ Deresi kıyısında yürüyüş",
+      "Barış Parkı’nda mola"
     ],
     "safetyNotes": [
-      "Çarşıda yoğun saatlerde eşyalarınıza dikkat edin.",
-      "Su kenarında adımlarınıza dikkat edin."
+      "Çarşıda yoğun saatlerde eşyalarına dikkat et.",
+      "Su kenarında adımlarına dikkat et."
     ]
   },
   {
     "id": "fotograf-rotasi",
     "title": "Doğa ve Fotoğraf Rotası",
-    "description": "Suyun, yeşilin ve manzaranın peşinde; altın saat ışığında doğa ve fotoğraf odaklı bir rota. Beyazsu şehir dışındadır, ulaşımı planlayın.",
-    "estimatedDuration": "≈ 4 saat",
-    "poiIds": ["cagcag-deresi", "barsi-parki", "beyazsu"],
+    "description": "Su, yeşil ve manzara; en güzel ışık gün doğumunda ve gün batımında. Beyazsu Midyat yolundadır, arabayla gidilir.",
+    "estimatedDuration": "≈ 4-5 saat",
+    "poiIds": [
+      "cagcag-deresi",
+      "barsi-parki",
+      "beyazsu"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Sabah veya akşam",
+    "recommendedTime": "sabah_aksam",
     "highlights": [
       "Çağ Çağ Deresi kıyısında gün batımı",
-      "Barış Parkı'nda yeşil ve doğal kareler",
-      "Beyazsu'nun berrak suyu ve vadisi"
+      "Barış Parkı’nın ağaçlı yolları",
+      "Beyazsu’nun berrak suyu ve vadisi"
     ],
     "safetyNotes": [
-      "Su kenarında adımlarınıza dikkat edin.",
-      "Beyazsu şehir dışıdır; ulaşımı önceden planlayın."
+      "Su kenarında adımlarına dikkat et.",
+      "Beyazsu şehir dışıdır; ulaşımı önceden planla."
     ]
   },
   {
     "id": "yarim-gun-kesif",
-    "title": "Yarım Günlük Nusaybin Keşfi",
-    "description": "Tarih, inanç, çarşı ve doğayı bir araya getiren kapsamlı yarım günlük rota. Beyazsu şehir dışında olduğundan ulaşımı önceden planlayın.",
-    "estimatedDuration": "≈ 4-5 saat",
-    "poiIds": ["zeynel-abidin-camii", "mor-yakup-kilisesi", "kacakcilar-carsisi", "beyazsu"],
+    "title": "Nusaybin ve Beyazsu",
+    "description": "Cami, kilise ve çarşı; sonra Midyat yolundaki Beyazsu’da su başında mola. Beyazsu’ya arabayla gidilir.",
+    "estimatedDuration": "≈ 5-6 saat",
+    "poiIds": [
+      "zeynel-abidin-camii",
+      "mor-yakup-kilisesi",
+      "kacakcilar-carsisi",
+      "beyazsu"
+    ],
     "difficulty": "orta",
-    "recommendedTime": "Sabah başlangıç",
+    "recommendedTime": "sabah",
     "highlights": [
-      "Kent merkezinin tarihî ve manevi durakları",
+      "Mor Yakup Kilisesi ile Zeynel Abidin Camii, yüz metre arayla",
       "Çarşıda yerel lezzetler",
-      "Beyazsu'da doğa molası"
+      "Beyazsu’da doğa molası"
     ],
     "safetyNotes": [
-      "Beyazsu şehir dışındadır; ulaşımı ve dönüşü önceden planlayın.",
-      "Gün boyu için yanınıza su ve şapka alın."
+      "Beyazsu şehir dışındadır; ulaşımı ve dönüşü önceden planla.",
+      "Gün boyu için yanına su ve şapka al."
     ]
   }
 ]

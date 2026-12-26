@@ -11,15 +11,5 @@ export type PlaceCategory =
   | 'park'
   | 'yerel-deneyim';
 
-export const PLACE_CATEGORIES: readonly PlaceCategory[] = [
-  'tarihi',
-  'inanc-kultur',
-  'carsi',
-  'fotograf',
-  'yemek-icecek',
-  'park',
-  'yerel-deneyim',
-] as const;
-
 /** İçeriğin kaynakla doğrulanıp doğrulanmadığını belirtir. */
 export type VerificationStatus = 'verified' | 'needs_review';
