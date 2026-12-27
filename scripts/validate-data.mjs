@@ -3,10 +3,13 @@
 // Exits non-zero if any route/task references a missing place, a place is missing
 // fields the UI reads, or a place has no bundled image, no picture on the map, no
 // piece on the city print or no translated name. Runs for every city.
+//
+//   node scripts/validate-data.mjs --store    yeni bir magaza surumu derlenirken: paketine giren gorselleri kaydeder
 
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readPins } from './prints/read-pins.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -183,6 +186,22 @@ for (const city of CITIES) {
     `${city}: ${places.length} places, ${routes.length} routes, ${tasks.length} tasks, ` +
       `${images} images`,
   );
+}
+
+// Icerigi magazadaki Android paketindekiyle ayni olan gorsel OTA ile yeniden inmez: telefon onu paketin icinde,
+// bugunku klasor adiyla arar. Tasinmis ama icerigi degismemis gorsel bu yuzden telefonda bos gorunur; Expo Go'da
+// ve tarayicida ise gorunur.
+const storeFile = join(__dirname, 'store-assets.json');
+const digests = {};
+for (const f of readdirSync(dirname(assets), { recursive: true, withFileTypes: true })) {
+  if (!f.isFile()) continue;
+  const file = join(f.parentPath, f.name);
+  (digests[createHash('md5').update(readFileSync(file)).digest('hex')] ??= []).push(relative(join(__dirname, '..'), file).replaceAll('\\', '/'));
+}
+if (process.argv.includes('--store')) writeFileSync(storeFile, `${JSON.stringify(digests, null, 2)}\n`);
+const store = JSON.parse(readFileSync(storeFile, 'utf8'));
+for (const [md5, files] of Object.entries(digests)) {
+  for (const file of files) if (store[md5] && !store[md5].includes(file)) errors.push(`"${file}" is byte for byte the same as "${store[md5][0]}" in the store build, so an OTA would leave it blank on Android: move it back, or save it again so its content differs`);
 }
 
 // Verisi silinen yerin resmi de silinmeli.

@@ -336,6 +336,11 @@ Veri klasörünü oluştur, `CityId` birleşimine ve `src/data/cities.ts` kaydı
 Yeni native modül eklenmedi, `app.json` ile uygulama simgesi ve açılış ekranı da değişmedi. Arayüzün
 tamamı mevcut 1.0.1 derlemelerine OTA ile gidebilir.
 
+**Taşınan görsel:** içeriği mağazadaki Android paketindekiyle aynı olan görsel güncellemeyle yeniden inmez, telefon
+onu paketin içinde bugünkü klasör adıyla arar. Klasörü değişen görsel bu yüzden telefonda boş kalır; Expo Go ve
+tarayıcı bunu göstermez. `npm run validate` bunu yakalar. Yeni bir mağaza sürümü derlenirken
+`node scripts/validate-data.mjs --store` ile o sürümün görselleri `scripts/store-assets.json` içine kaydedilir.
+
 ---
 
 ## Lisans / içerik notu
