@@ -9,7 +9,7 @@ import { clamp } from './press.mjs';
 const cacheDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules', '.cache', 'nisibis-osm');
 
 /** En ince izgaradan yukseklik ve egim; veri yoksa duz sayilir. */
-const GRIDS = ['mardin', 'dara', 'mardin-wide', 'nusaybin-wide', 'region'].flatMap((name) => {
+const GRIDS = ['mardin', 'dara', 'girnavaz', 'kalecik', 'morevgin', 'mardin-wide', 'nusaybin-wide', 'kalecik-wide', 'morevgin-wide', 'region'].flatMap((name) => {
   const file = join(cacheDir, `terrain-${name}.json`);
   if (!existsSync(file)) {
     console.warn(`terrain-${name} yok; once: node scripts/fetch-terrain.mjs`);

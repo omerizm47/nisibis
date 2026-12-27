@@ -18,7 +18,7 @@ export interface Moment {
 }
 
 export type Opening =
-  | { kind: 'exterior' | 'closedToday' | 'closedNow' | 'quietToday' }
+  | { kind: 'story' | 'exterior' | 'closedToday' | 'closedNow' | 'quietToday' }
   | { kind: 'opensAt' | 'openUntil'; time: string };
 
 const toMinutes = (clock: string) => {
@@ -28,6 +28,7 @@ const toMinutes = (clock: string) => {
 
 /** Bilinen bir kısıt ya da saat varsa döndürür; bilinmiyorsa null (uydurulmaz). */
 export function openingOf({ visit }: Pick<Place, 'visit'>, moment: Pick<Moment, 'weekday' | 'minutes'>): Opening | null {
+  if (visit.storyOnly) return { kind: 'story' };
   if (visit.exteriorOnly) return { kind: 'exterior' };
   if (visit.closedDays?.includes(moment.weekday)) return { kind: 'closedToday' };
   if (visit.hours) {
@@ -41,6 +42,9 @@ export function openingOf({ visit }: Pick<Place, 'visit'>, moment: Pick<Moment, 
 }
 
 export const isShut = (opening: Opening | null) => opening?.kind === 'closedToday' || opening?.kind === 'closedNow';
+
+/** Yerin ne olduğundan önce söylenmesi gereken bir şey var. */
+export const isWarning = (opening: Opening | null) => isShut(opening) || opening?.kind === 'story' || opening?.kind === 'exterior' || opening?.kind === 'quietToday';
 
 function visitMoment({ phase, summer }: Moment): VisitMoment | null {
   if (phase === 'morning' || phase === 'golden') return phase;
@@ -87,6 +91,8 @@ export function suggestPlace(
     // Ustalar tezgâh başında değilse sabahın da öne çıkanlığın da anlamı kalmaz.
     if (opening?.kind === 'quietToday') s -= 12;
     if (opening?.kind === 'exterior') s -= 3;
+    // Okunacak hikâye, gezilecek yer kalmayınca önerilir.
+    if (opening?.kind === 'story') s -= 100;
     if (now && visit.best?.includes(now)) s += 6;
     if (isDark(moment) && visit.best?.includes('morning')) s += 3;
     // Gün batımına az kala şehir dışına yetişilmez.

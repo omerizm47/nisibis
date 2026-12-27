@@ -34,6 +34,7 @@ export const ROUTE_PATHS: Record<string, RoutePath> = {
   'carsi-lezzet-rotasi': { legs: [1337, 1289], town: { x: 20787.8, y: 13451.1, w: 439.6, h: 1179, px: [338, 907], source: require('../../assets/images/paths/nusaybin-carsi-lezzet-rotasi-town.webp') }, near: { x: 20801.9, y: 13465.3, w: 411.3, h: 1150.6, px: [663, 1856], source: require('../../assets/images/paths/nusaybin-carsi-lezzet-rotasi-near.webp') } },
   'fotograf-rotasi': { legs: [1289, 22604], far: { x: 19751.3, y: -3685.3, w: 12363.1, h: 18986.5, px: [281, 432], source: require('../../assets/images/paths/nusaybin-fotograf-rotasi-far.webp') }, mid: { x: 20341.7, y: -3094.9, w: 11182.3, h: 17805.7, px: [486, 774], source: require('../../assets/images/paths/nusaybin-fotograf-rotasi-mid.webp') }, town: { x: 20317.8, y: 12781.1, w: 1356.5, h: 2409.1, px: [1043, 1853], source: require('../../assets/images/paths/nusaybin-fotograf-rotasi-town.webp') }, near: { x: 20317.8, y: 12781.1, w: 1356.5, h: 2409.1, px: [1149, 2040], source: require('../../assets/images/paths/nusaybin-fotograf-rotasi-near.webp') } },
   'yarim-gun-kesif': { legs: [118, 282, 22890], far: { x: 19751.3, y: -3685.3, w: 12363.1, h: 19276.4, px: [281, 438], source: require('../../assets/images/paths/nusaybin-yarim-gun-kesif-far.webp') }, mid: { x: 20341.7, y: -3094.9, w: 11182.3, h: 18095.6, px: [486, 787], source: require('../../assets/images/paths/nusaybin-yarim-gun-kesif-mid.webp') }, town: { x: 20263.7, y: 13890.9, w: 1111.7, h: 1608.2, px: [855, 1237], source: require('../../assets/images/paths/nusaybin-yarim-gun-kesif-town.webp') }, near: { x: 20263.7, y: 13890.9, w: 1111.7, h: 1608.2, px: [1410, 2040], source: require('../../assets/images/paths/nusaybin-yarim-gun-kesif-near.webp') } },
+  'sehir-disi-tam-gun': { legs: [11475, 36661], far: { x: 19819.3, y: 2798.4, w: 20806.2, h: 10937, px: [473, 249], source: require('../../assets/images/paths/nusaybin-sehir-disi-tam-gun-far.webp') }, mid: { x: 20409.7, y: 3388.8, w: 19625.4, h: 9756.2, px: [853, 424], source: require('../../assets/images/paths/nusaybin-sehir-disi-tam-gun-mid.webp') } },
 };
 
 /** Arabayla gidilen yerlerin şehir merkezinden yoldan uzaklığı, metre. */
@@ -43,4 +44,7 @@ export const DRIVES: Record<string, number> = {
   'dara-antik-kenti': 34042,
   'kiziltepe-ulu-camii': 23815,
   'beyazsu': 22604,
+  'mor-evgin-manastiri': 30527,
+  'girnavaz-hoyugu': 5363,
+  'kalecik': 10550,
 };

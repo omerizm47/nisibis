@@ -8,7 +8,7 @@ import type { CityId, Place, TourRoute, TourTask } from '@/types';
 
 interface Content {
   cities: Record<CityId, string>;
-  places: Record<string, { name: string; what: string; short: string; warnings?: string[]; viewLabel?: string }>;
+  places: Record<string, { name: string; what: string; short: string; warnings?: string[]; viewLabel?: string; story?: string[] }>;
   routes: Record<string, { title: string; description: string }>;
   tasks: Record<string, { title: string; description: string }>;
 }
@@ -36,9 +36,11 @@ export function useContent() {
       whatOf: (p: Place) => own?.places[p.id]?.what ?? p.what,
       shortOf: (p: Place) => own?.places[p.id]?.short ?? p.shortDescription,
       /** Girilemeyen yerin uyarısı: güvenlik bilgisi olduğu için her dilde yazılıdır. */
-      warningsOf: (p: Place) => (p.visit.exteriorOnly ? own?.places[p.id]?.warnings ?? p.safetyNotes.slice(0, 2) : []),
+      warningsOf: (p: Place) => (p.visit.exteriorOnly ? own?.places[p.id]?.warnings ?? p.safetyNotes.slice(0, p.visit.storyOnly ? undefined : 2) : []),
       /** Girilemeyen yerde yol tarifi düğmesinin yazısı: göründüğü yere götürür. */
       viewOf: (p: Place) => (p.visit.viewFrom ? own?.places[p.id]?.viewLabel ?? p.visit.viewLabel : undefined),
+      /** Yalnızca okunan yerin hikâyesi her dilde yazılıdır; ötekilerin uzun metni Türkçedir. */
+      storyOf: (p: Place) => own?.places[p.id]?.story ?? [p.longDescription, p.history].flatMap((x) => x.split('\n\n')).filter(Boolean),
       titleOf: (r: TourRoute) => own?.routes[r.id]?.title ?? r.title,
       aboutOf: (r: TourRoute) => own?.routes[r.id]?.description ?? r.description,
       taskOf: (t: TourTask) => own?.tasks[t.id] ?? { title: t.title, description: t.description },

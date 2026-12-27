@@ -10,7 +10,7 @@ import { gutter, makeStyles } from '@/theme';
 import type { Place } from '@/types';
 import { formatDistance } from '@/utils/distance';
 import { hapticSuccess } from '@/utils/haptics';
-import { isShut, openingOf, reasonFor } from '@/utils/host';
+import { isWarning, openingOf, reasonFor } from '@/utils/host';
 import { localClock, phrase } from '@/utils/text';
 import { Button } from './Button';
 import { Photo } from './Photo';
@@ -42,7 +42,7 @@ export function PlaceCard({ place, role, step, walking, onLayout }: PlaceCardPro
   const name = nameOf(place);
 
   const opening = openingOf(place, moment);
-  const warn = isShut(opening) || opening?.kind === 'exterior' || opening?.kind === 'quietToday';
+  const warn = isWarning(opening);
   const idea = role === 'suggested' && !warn;
   const reason = idea ? reasonFor(place, moment, meters) : null;
   // Kart tek cümle söyler: önerinin sebebi varsa o, yoksa yerin kendisi.
@@ -60,7 +60,7 @@ export function PlaceCard({ place, role, step, walking, onLayout }: PlaceCardPro
           warn || role === 'here' ? null : meters != null
             ? t('map.away', { distance: formatDistance(meters, i18n.language) })
             : place.visit.byCar ? t('map.drive', { city: cityName(cityId), distance: formatDistance(DRIVES[place.id], i18n.language) }) : null,
-          warn ? null : opening ? t(`opening.${opening.kind}`, { time: 'time' in opening ? localClock(opening.time, i18n.language) : '' }) : t('map.visit', { count: place.estimatedVisitMinutes }),
+          warn ? null : opening ? t(`opening.${opening.kind}`, { time: 'time' in opening ? localClock(opening.time, i18n.language) : '' }) : place.visit.askFirst ? t('map.askFirst') : t('map.visit', { count: place.estimatedVisitMinutes }),
         ],
         i18n.language,
       );
@@ -85,10 +85,12 @@ export function PlaceCard({ place, role, step, walking, onLayout }: PlaceCardPro
             {marking ? <Txt v="smallStrong" c="accent" maxFontSizeMultiplier={1.3} style={s.link}>{t('map.details')}</Txt> : null}
           </View>
         </Pressable>
+        {place.visit.storyOnly ? <Button label={t('map.read')} onPress={open} /> : (
         <View style={s.actions}>
           {arrived ? <Button label={done} onPress={mark} style={s.wide} /> : <Button label={viewOf(place) ?? t('map.go')} onPress={() => go(place)} style={s.wide} />}
           {marking ? <Button label={done} kind="quiet" onPress={mark} style={s.wide} /> : <Button label={t('map.details')} kind="quiet" onPress={open} style={s.wide} />}
         </View>
+        )}
       </Animated.View>
     </Animated.View>
   );

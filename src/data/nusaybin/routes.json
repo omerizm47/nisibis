@@ -137,5 +137,28 @@
       "Beyazsu şehir dışındadır; ulaşımı ve dönüşü önceden planla.",
       "Gün boyu için yanına su ve şapka al."
     ]
+  },
+  {
+    "id": "sehir-disi-tam-gun",
+    "title": "Höyük, Köy ve Manastır",
+    "description": "Arabayla Nusaybin’in kuzeyi: önce Gırnavaz Höyüğü, sonra kaya sırtındaki Kalecik, en son ovaya bakan Mor Evgin. Manastırın açık olup olmadığını yola çıkmadan sor.",
+    "estimatedDuration": "≈ 4-5 saat",
+    "poiIds": [
+      "girnavaz-hoyugu",
+      "kalecik",
+      "mor-evgin-manastiri"
+    ],
+    "difficulty": "orta",
+    "recommendedTime": "sabah",
+    "highlights": [
+      "Gırnavaz’da Asur tabletlerinin çıktığı tepe ve Mir Osman inancı",
+      "Kalecik’in kale gibi birbirine yaslanan evleri",
+      "Mor Evgin’in terasından Suriye’ye kadar uzanan ova"
+    ],
+    "safetyNotes": [
+      "Üç yer birbirinden uzaktır; araba gerekir, yakıtını ve suyunu şehirden al.",
+      "Mor Evgin’e son bir kilometreyi yokuş yukarı yürümen gerekebilir.",
+      "Kalecik’te insanlar yaşıyor; girmeden ve fotoğraf çekmeden önce izin iste."
+    ]
   }
 ]

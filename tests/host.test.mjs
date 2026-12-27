@@ -40,6 +40,16 @@ test('ogle serinligi yalnizca yazin sebep sayilir', () => {
   assert.equal(reasonFor(abbara, now({ summer: false }), null), null);
 });
 
+test('yalnizca hikayesi okunan yer, gezilecek yer varken onerilmez', () => {
+  const nusaybin = JSON.parse(readFileSync(new URL('../src/data/nusaybin/places.json', import.meta.url), 'utf8'));
+  const border = nusaybin.find((p) => p.visit.storyOnly);
+  const others = nusaybin.filter((p) => p !== border).map((p) => p.id);
+  const near = (p) => (p === border ? 50 : 9000);
+  assert.equal(openingOf(border, now()).kind, 'story');
+  assert.notEqual(suggestPlace(nusaybin, others.slice(1), now(), near), border);
+  assert.equal(suggestPlace(nusaybin, others, now(), near), border);
+});
+
 test('girilemeyen kale yakinda olsa bile ilk oneri olmaz; hepsi gezildiyse oneri yok', () => {
   const near = (p) => (p.id === 'mardin-kalesi' ? 100 : 900);
   assert.notEqual(suggestPlace(mardin, [], now(), near).id, 'mardin-kalesi');

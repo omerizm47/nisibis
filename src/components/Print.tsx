@@ -37,8 +37,8 @@ function Print({ cityId, phase, scale, seen }: PrintProps) {
   const [left, right] = p.phases[phase];
   return (
     <View style={{ width, height }}>
-      <Image source={only3x(left)} fadeDuration={0} style={[styles.half, { left: 0, width: width * p.split + 0.5, height }]} />
-      <Image source={only3x(right)} fadeDuration={0} style={[styles.half, { left: width * p.split, width: width * (1 - p.split), height }]} />
+      <Image source={only3x(left)} resizeMode="stretch" fadeDuration={0} style={[styles.half, { left: 0, width: width * p.split + 0.5, height }]} />
+      <Image source={only3x(right)} resizeMode="stretch" fadeDuration={0} style={[styles.half, { left: width * p.split, width: width * (1 - p.split), height }]} />
       {p.stops.map((s) => (seen.has(s.id) ? <PieceImage key={s.id} piece={pieceOf(s, phase)} scale={scale} /> : null))}
     </View>
   );
@@ -85,9 +85,10 @@ export function Panorama({ cityId, places, phase, seen, onSelect, width, height 
         showsHorizontalScrollIndicator={false}
         overScrollMode="never"
         bounces={false}
-        contentContainerStyle={{ width: print.width * scale, height, justifyContent: 'flex-end' }}
+        contentContainerStyle={{ width: print.width * scale, height }}
       >
-        <Print cityId={cityId} phase={phase} scale={scale} seen={seenSet} />
+        {/* Yükseklik yetmezse gökten kesilir, şehrin ayağı hep görünür. */}
+        <View style={styles.standing}><Print cityId={cityId} phase={phase} scale={scale} seen={seenSet} /></View>
         {targets.map(({ p, at }) => {
           const [x, y, w, h] = at.day.box;
           return (
@@ -227,6 +228,7 @@ export function Cover({ cityId, phase, width, height, focus }: CoverProps) {
 
 const styles = StyleSheet.create({
   half: { position: 'absolute', top: 0 },
+  standing: { position: 'absolute', left: 0, bottom: 0 },
   stop: { position: 'absolute', width: STEP, height: STEP, borderRadius: STEP / 2, borderWidth: 1.5, borderColor: sheet.cloth, backgroundColor: sheet.ink, alignItems: 'center', justifyContent: 'center' },
   step: { fontFamily: fonts.uiStrong, fontSize: 15, lineHeight: 19, fontVariant: ['lining-nums'] },
 });

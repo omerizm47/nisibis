@@ -123,6 +123,37 @@
       "name": "Beyazsu Valley",
       "what": "Green valley with clear water",
       "short": "A green valley with clear water on the road from Nusaybin to Midyat. People come here to picnic."
+    },
+    "mor-evgin-manastiri": {
+      "name": "Mor Evgin Monastery",
+      "what": "Mountainside Syriac monastery",
+      "short": "A Syriac monastery on the rocky slope of Mount Izla, looking out over the plain. By tradition, monastic life in Mesopotamia began here. Ask whether it is open before you drive up."
+    },
+    "girnavaz-hoyugu": {
+      "name": "Girnavaz Mound",
+      "what": "6,000-year-old settlement mound",
+      "short": "A hill built up by one settlement on top of another, beginning six thousand years ago, beside the Çağ Çağ, four kilometres north of town. Local people believe that Mir Osman, a lord of the jinn, lies buried here."
+    },
+    "kalecik": {
+      "name": "Kalecik Village",
+      "what": "Old village on a ridge of rock",
+      "short": "A village on a steep ridge above the road to Midyat, its houses pressed together like a castle. People live here, so ask before you take photos."
+    },
+    "nusaybin-suriye-siniri": {
+      "name": "The Syrian Border",
+      "what": "A story to read, not a place to visit",
+      "short": "The line drawn in 1921 that now divides Nusaybin from Qamishli. Five columns of ancient Nisibis were left standing between its two fences. Read the story here, and do not go to the border.",
+      "warnings": [
+        "Military zone with landmines. Do not go near the border or its fences.",
+        "Taking photos or video of the border zone is forbidden.",
+        "Some governments tell their citizens not to travel within 10 kilometres of the Syrian border, and all of Nusaybin town lies within that distance. Check your own government’s advice."
+      ],
+      "story": [
+        "When Gertrude Bell came to Nusaybin in 1911 there was no border here. She pitched her tents among the ruins of the old city and photographed five columns still standing in the plain. They stand there today, but in the strip between the fences of Turkey and Syria, where no one may go.",
+        "The line was drawn by the Ankara Agreement of 1921 and accepted at Lausanne in 1923. As far as Nusaybin it follows the Baghdad Railway. On the other side the French set up a military post in 1926. Within a year hundreds of Syriac and Armenian refugees and almost all of Nusaybin’s Jews had settled around it, and Kurds followed. That is how Qamishli began. The Çağ Çağ flows through both towns.",
+        "The first barbed wire went up in 1928. In 1956 it was decided to mine the border; by Turkey’s own count, 615,419 mines were laid along the whole Syrian frontier.",
+        "Families were left on both sides. In the 1970s relatives came to the wire at the religious holidays to greet each other from a distance. In 2000 the governors of the two districts agreed to allow holiday visits, and 971 people came from Syria for the first one. The crossing closed in the early years of the war in Syria. In December 2026 it was still closed, and work to reopen it was under way."
+      ]
     }
   },
   "routes": {
@@ -173,6 +204,10 @@
     "yarim-gun-kesif": {
       "title": "Nusaybin and Beyazsu",
       "description": "A mosque, a church and the bazaar, then a rest by the water at Beyazsu on the road to Midyat. You need a car for Beyazsu."
+    },
+    "sehir-disi-tam-gun": {
+      "title": "Mound, Village, Monastery",
+      "description": "North of Nusaybin by car: Girnavaz Mound first, then Kalecik on its ridge, and last Mor Evgin above the plain. Ask whether the monastery is open before you set out."
     }
   },
   "tasks": {
@@ -279,6 +314,22 @@
     "gorev-nisibis-tarih": {
       "title": "Read the story of Nisibis",
       "description": "That was Nusaybin’s name in antiquity. Its story is in this app."
+    },
+    "gorev-girnavaz-hoyugu": {
+      "title": "Climb Girnavaz Mound",
+      "description": "Look out to where the Çağ Çağ leaves the mountains for the plain. Assyrian tablets were found here."
+    },
+    "gorev-kalecik-tas-koy": {
+      "title": "See Kalecik",
+      "description": "The houses lean together like a castle. Ask first, then walk down its one narrow street."
+    },
+    "gorev-mor-evgin-yolculuk": {
+      "title": "Go to Mor Evgin Monastery",
+      "description": "Look out over the plain from the terrace. Ask whether it is open before you set out."
+    },
+    "gorev-sinir-hikaye": {
+      "title": "Read the story of the border",
+      "description": "The story is in this app. Do not go to the border."
     }
   }
 }

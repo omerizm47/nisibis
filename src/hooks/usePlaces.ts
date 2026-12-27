@@ -17,14 +17,14 @@ export interface NearbyPlace {
   meters: number;
 }
 
-/** Verilen mekana yürüme mesafesindeki (varsayılan 600 m) diğer mekanları döndürür. */
+/** Verilen mekana yürüme mesafesindeki (varsayılan 600 m) diğer mekanları döndürür. Gidilmeyen yerden uzaklık ölçülmez. */
 export function getNearbyPlaces(placeId: string, maxMeters = 600, limit = 3): NearbyPlace[] {
   const { places } = getActiveCity();
   const origin = places.find((p) => p.id === placeId);
   const originCoord = origin ? getDisplayCoordinate(origin) : null;
-  if (!origin || !originCoord) return [];
+  if (!origin || !originCoord || origin.visit.storyOnly) return [];
   return places
-    .filter((p) => p.id !== placeId)
+    .filter((p) => p.id !== placeId && !p.visit.storyOnly)
     .map((p) => {
       const coord = getDisplayCoordinate(p);
       return coord ? { place: p, meters: haversineDistance(originCoord, coord) } : null;

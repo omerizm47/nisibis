@@ -16,7 +16,7 @@ import type { CityId } from '@/types';
 import { westToEast, westToEastStyle } from '@/utils/a11y';
 import { only3x } from '@/utils/asset';
 import { clamp, flightAt, flightMs, lookAt, ramp, within, zoomAround, type Box, type Camera, type Inset, type Size } from '@/utils/camera';
-import { boxOf, fitTo, hit, poseOf, THREAD, type Spot } from '@/utils/spots';
+import { boxOf, fitTo, hit, poseOf, THREAD, threadEnd, type Spot } from '@/utils/spots';
 import { toWorld, type WorldPoint } from '@/utils/world';
 import { Txt } from './Txt';
 
@@ -454,23 +454,19 @@ function Mark({ spot, at, night }: { spot: MapSpot; at: [number, number]; night:
   );
 }
 
-/** Açığa kaydırılmış resimden gerçek noktasına inen ince çizgi. Resim yukarıdaysa adının altından başlar, yazının arkasından geçmez. */
+/** Açığa kaydırılmış resimden gerçek noktasına inen ince çizgi. */
 const Thread = memo(function Thread({ spot, z, fit, far, color, paper }: { spot: MapSpot; z: SharedValue<number>; fit: number; far: number; color: string; paper: string }) {
-  const under = spot.name[1];
-  const endOf = (dy: number, scale: number) => {
-    'worklet';
-    return dy < 0 ? Math.min(0, dy + under * scale) : dy;
-  };
   const at = useAnimatedStyle(() => {
     const p = poseOf(spot, z.value, far, fit);
+    const [x, y] = threadEnd(spot, p);
     return {
       opacity: p.opacity * clamp((Math.hypot(p.dx, p.dy) - THREAD) / 6, 0, 1),
-      transform: [{ translateX: spot.x * z.value }, { translateY: spot.y * z.value }, { rotate: `${Math.atan2(endOf(p.dy, p.scale), p.dx)}rad` }],
+      transform: [{ translateX: spot.x * z.value }, { translateY: spot.y * z.value }, { rotate: `${Math.atan2(y, x)}rad` }],
     };
   });
   const reach = useAnimatedStyle(() => {
-    const p = poseOf(spot, z.value, far, fit);
-    return { transform: [{ scaleX: Math.max(0.01, Math.hypot(p.dx, endOf(p.dy, p.scale))) }] };
+    const [x, y] = threadEnd(spot, poseOf(spot, z.value, far, fit));
+    return { transform: [{ scaleX: Math.max(0.01, Math.hypot(x, y)) }] };
   });
   return (
     <Animated.View style={[styles.spot, styles.point, at]}>

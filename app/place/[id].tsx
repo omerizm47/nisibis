@@ -16,7 +16,7 @@ import type { Place, PlaceSource } from '@/types';
 import { formatDistance } from '@/utils/distance';
 import { hapticLight, hapticSuccess } from '@/utils/haptics';
 import { isShut, openingOf } from '@/utils/host';
-import { mapsUrl, shareContent } from '@/utils/links';
+import { callTourismOffice, mapsUrl, shareContent } from '@/utils/links';
 import { getDisplayCoordinate } from '@/utils/map';
 import { formatCityTime } from '@/utils/sun';
 import { commas, localClock } from '@/utils/text';
@@ -55,7 +55,7 @@ function PlacePage({ place }: { place: Place }) {
   const go = useGo();
   const phase = usePhase();
   const { cityId } = useCity();
-  const { turkish, cityName, nameOf, shortOf, viewOf, warningsOf } = useContent();
+  const { turkish, cityName, nameOf, shortOf, storyOf, viewOf, warningsOf } = useContent();
   const { light } = useCityMoment();
   const { seen, isSeen, toggleSeen } = useProgress();
   const pageRef = useRef<ScrollView>(null);
@@ -87,10 +87,11 @@ function PlacePage({ place }: { place: Place }) {
           to: formatCityTime(light.sunset, i18n.language),
         })
       : null;
-  const story = [place.longDescription, place.history].filter(Boolean);
+  const story = storyOf(place);
+  const reading = !!visit.storyOnly;
   const photoTips = goldenToday && place.photoTips.length ? [goldenToday, ...place.photoTips] : place.photoTips;
 
-  const share = () => void shareContent(t('place.shareMessage', { name, city: cityName(cityId), url: coord ? mapsUrl(coord) : '' }).trim());
+  const share = () => void shareContent(t('place.shareMessage', { name, city: cityName(cityId), url: coord && !reading ? mapsUrl(coord) : '' }).trim());
 
   return (
     <View style={s.screen}>
@@ -112,6 +113,8 @@ function PlacePage({ place }: { place: Place }) {
           {place.coordinatesVerified ? null : <Txt v="small" c="ink3">{t('common.approxLocation')}</Txt>}
         </View>
 
+        {reading ? <Section title={t('place.story')}><Paragraphs texts={story} /></Section> : null}
+
         {missions.length ? (
           <Section title={t(missions.length > 1 ? 'tabs.missions' : 'missions.one')}>
             <View style={s.ruled}>{missions.map((task) => <TaskRow key={task.id} task={task} onDone={() => setFresh(!visited)} />)}</View>
@@ -125,7 +128,7 @@ function PlacePage({ place }: { place: Place }) {
           >
             <PlaceOnPrint cityId={cityId} placeId={place.id} phase={phase} seen={seen} fresh={fresh} width={frame.width} height={Math.round(frame.width * 0.48)} />
             <View style={s.painted} accessibilityLiveRegion="polite">
-              <Txt v="uiStrong" style={s.grow}>{t('seen.painted')}</Txt>
+              <Txt v="uiStrong" style={s.grow}>{t(reading ? 'seen.paintedRead' : 'seen.painted')}</Txt>
               <Button label={t('seen.undo')} kind="link" onPress={mark} />
             </View>
           </View>
@@ -149,7 +152,7 @@ function PlacePage({ place }: { place: Place }) {
           </Section>
         ) : null}
 
-        {turkish ? (
+        {reading ? null : turkish ? (
           <>
             {story.length ? <Fold title={t('place.story')}><Paragraphs texts={story} /></Fold> : null}
             {notes.length ? <Fold title={t('place.before')}><Notes items={notes} /></Fold> : null}
@@ -165,8 +168,8 @@ function PlacePage({ place }: { place: Place }) {
       </ScrollView>
 
       <View style={[s.actions, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-        <Button label={viewOf(place) ?? t('map.go')} onPress={() => go(place)} style={s.wide} />
-        <Button label={visited ? `✓ ${t('seen.done')}` : t('seen.mark')} kind="quiet" onPress={mark} style={s.wide} />
+        {reading ? null : <Button label={viewOf(place) ?? t('map.go')} onPress={() => go(place)} style={s.wide} />}
+        <Button label={visited ? `✓ ${t(reading ? 'seen.read' : 'seen.done')}` : t(reading ? 'seen.read' : 'seen.mark')} kind="quiet" onPress={mark} style={s.wide} />
       </View>
     </View>
   );
@@ -197,15 +200,16 @@ function Facts({ place }: { place: Place }) {
   const list = (parts: (string | null)[]) => commas(parts, i18n.language);
   const opening = openingOf(place, moment);
   const rows: TableRow[] = [];
-  const row = (label: string, value: string, alert = false) => rows.push({ label: t(`label.${label}`), value, alert });
+  const row = (label: string, value: string, alert = false, link?: TableRow['link']) => rows.push({ label: t(`label.${label}`), value, alert, link });
 
-  if (opening && opening.kind !== 'exterior') {
+  if (opening && opening.kind !== 'exterior' && opening.kind !== 'story') {
     row('today', t(`opening.${opening.kind}`, { time: 'time' in opening ? clock(opening.time) : '' }), isShut(opening) || opening.kind === 'quietToday');
   }
   if (visit.hours) {
     const { open, close, lastEntry } = visit.hours;
     row('hours', t('place.hours', { open: clock(open), close: clock(close), last: clock(lastEntry ?? close) }));
   }
+  if (visit.askFirst) row('hours', t('place.askFirst'), true, { label: t('place.askOffice'), onPress: callTourismOffice });
   if (visit.closedDays?.length) row('closed', list(visit.closedDays.map((d) => days[d])));
   if (visit.quietDays?.length) row('closed', list(visit.quietDays.map((d) => t('place.quietOn', { day: days[d] }))));
   if (visit.worship) row('worship', t(`place.${visit.worship}`));
@@ -214,8 +218,8 @@ function Facts({ place }: { place: Place }) {
   // İçine girilemeyen yerin süresi yazmaz.
   if (!visit.exteriorOnly) row('time', t('place.takes', { count: place.estimatedVisitMinutes }));
   rows.push({
-    label: t('label.way'),
-    value: meters != null
+    label: t(visit.storyOnly ? 'label.where' : 'label.way'),
+    value: visit.storyOnly ? undefined : meters != null
       ? t('map.away', { distance: formatDistance(meters, i18n.language) })
       : visit.byCar ? t('map.drive', { city: cityName(cityId), distance: formatDistance(DRIVES[place.id], i18n.language) }) : undefined,
     link: { label: t('place.onMap'), onPress: () => router.dismissTo({ pathname: '/', params: { focus: place.id, ts: String(Date.now()) } }) },

@@ -7,6 +7,8 @@ export interface PlaceImageEntry {
   credit: string;
   license: string;
   sourceUrl: string;
+  /** Fotoğraf değil, bu uygulama için yapılmış çizim. */
+  drawn?: boolean;
 }
 
 /** Arama öteki şehrin durağını da gösterdiği için yalnızca seçili şehre bakılmaz; kimlikler benzersizdir. */
@@ -18,7 +20,7 @@ const bundledOf = (id: string) => CITY_IDS.map((city) => CITIES[city].images[id]
  */
 export function getPlaceImages(place: Place): PlaceImageEntry[] {
   const meta = [
-    { credit: place.imageCredit, license: place.imageLicense, sourceUrl: place.imageSourceUrl },
+    { credit: place.imageCredit, license: place.imageLicense, sourceUrl: place.imageSourceUrl, drawn: place.drawn },
     ...(place.gallery ?? []),
   ];
   return bundledOf(place.id).map((source, i) => ({ source, ...(meta[i] ?? meta[0]) }));

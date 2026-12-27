@@ -87,5 +87,37 @@
     "opens": "story",
     "points": 10,
     "category": "tarihi"
+  },
+  {
+    "id": "gorev-girnavaz-hoyugu",
+    "title": "Gırnavaz Höyüğü’ne çık",
+    "description": "Tepeden Çağ Çağ’ın ovaya açıldığı yere bak. Asur tabletleri burada bulundu.",
+    "relatedPoiId": "girnavaz-hoyugu",
+    "points": 15,
+    "category": "tarihi"
+  },
+  {
+    "id": "gorev-kalecik-tas-koy",
+    "title": "Kalecik’i gör",
+    "description": "Evlerin kale gibi birbirine yaslandığı köyde, izin isteyip dar sokakta yürü.",
+    "relatedPoiId": "kalecik",
+    "points": 10,
+    "category": "yerel-deneyim"
+  },
+  {
+    "id": "gorev-mor-evgin-yolculuk",
+    "title": "Mor Evgin Manastırı’na git",
+    "description": "Terastan ovaya bak. Açık olup olmadığını yola çıkmadan sor.",
+    "relatedPoiId": "mor-evgin-manastiri",
+    "points": 20,
+    "category": "inanc-kultur"
+  },
+  {
+    "id": "gorev-sinir-hikaye",
+    "title": "Sınırın hikâyesini oku",
+    "description": "Hikâye uygulamanın içinde. Sınıra gitme.",
+    "relatedPoiId": "nusaybin-suriye-siniri",
+    "points": 10,
+    "category": "tarihi"
   }
 ]

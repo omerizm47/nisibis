@@ -16,12 +16,13 @@ export default function MissionsScreen() {
   useStatusBar('ground');
 
   const total = tasks.length;
-  const byCar = new Set(city.places.filter((p) => p.visit.byCar).map((p) => p.id));
-  const groups = [
-    { title: t('places.onFoot'), list: tasks.filter((q) => q.relatedPoiId && !byCar.has(q.relatedPoiId)) },
-    { title: t('places.byCar'), list: tasks.filter((q) => q.relatedPoiId && byCar.has(q.relatedPoiId)) },
-    { title: t('missions.anywhere'), list: tasks.filter((q) => !q.relatedPoiId) },
-  ];
+  const visits = new Map(city.places.map((p) => [p.id, p.visit]));
+  /** Yalnızca okunan yerin görevi her yerde yapılır. */
+  const whereOf = (id: string | null) => {
+    const visit = id ? visits.get(id) : undefined;
+    return !visit || visit.storyOnly ? 'missions.anywhere' : visit.byCar ? 'places.byCar' : 'places.onFoot';
+  };
+  const groups = ['places.onFoot', 'places.byCar', 'missions.anywhere'].map((key) => ({ title: t(key), list: tasks.filter((q) => whereOf(q.relatedPoiId) === key) }));
 
   return (
     <View style={s.screen}>

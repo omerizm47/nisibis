@@ -35,4 +35,20 @@ export const nusaybinImages: Record<string, ImageSourcePropType[]> = {
   'guzel-ticaret': [
     require('../../../assets/images/places/nusaybin/guzel-ticaret.jpg'),
   ],
+  'mor-evgin-manastiri': [
+    require('../../../assets/images/places/nusaybin/mor-evgin.jpg'),
+    require('../../../assets/images/places/nusaybin/mor-evgin-2.jpg'),
+    require('../../../assets/images/places/nusaybin/mor-evgin-3.jpg'),
+    require('../../../assets/images/places/nusaybin/mor-evgin-4.jpg'),
+  ],
+  'girnavaz-hoyugu': [
+    require('../../../assets/images/places/nusaybin/girnavaz.jpg'),
+  ],
+  kalecik: [
+    require('../../../assets/images/places/nusaybin/kalecik.jpg'),
+  ],
+  'nusaybin-suriye-siniri': [
+    require('../../../assets/images/places/nusaybin/suriye-siniri.jpg'),
+    require('../../../assets/images/places/nusaybin/suriye-siniri-2.jpg'),
+  ],
 };

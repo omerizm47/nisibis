@@ -358,5 +358,306 @@
     "isFeatured": true,
     "sources": [],
     "verificationStatus": "verified"
+  },
+  {
+    "id": "mor-evgin-manastiri",
+    "name": "Mor Evgin Manastırı",
+    "slug": "mor-evgin-manastiri",
+    "category": "inanc-kultur",
+    "what": "Dağ yamacında Süryani manastırı",
+    "shortDescription": "İzlâ Dağı’nın kayalık yamacında, ovaya bakan Süryani manastırı. Geleneğe göre Mezopotamya’da keşişlik burada başladı. Açık olup olmadığını yola çıkmadan sor.",
+    "longDescription": "Mor Evgin (Mor Augin) Manastırı, Nusaybin’den arabayla yaklaşık 30 kilometre uzakta, İzlâ Dağı’nın yamacında, denizden yaklaşık 900 metre yüksektedir. Yüksek duvarların içindeki yapılar bir avlunun çevresinde toplanır. Avlunun kuzeyinde doğu-batı yönünde uzanan ana kilise, doğusunda geleneğe göre Mor Evgin’in yetmiş öğrencisinin yattığı mezar odası vardır; kurucunun kendi mezarı onun kuzeyindeki penceresiz odadadır. Meryem Ana şapelini, bölgede sekizinci yüzyılda gelişen tarzda küçük bir tuğla kubbe örter. Avlunun karşısındaki kayaya oyulmuş mağaralarda bir zamanlar keşişler yaşardı. Terastan bütün ova, Suriye’nin içlerine kadar görünür.",
+    "history": "Geleneğe göre Mor Evgin, Mısır’da inci dalgıcıyken keşiş oldu, yetmiş öğrencisiyle İzlâ Dağı’na geldi ve dördüncü yüzyılda bu manastırı kurdu. Araştırmacılar anlatının sağlam bir tarihî dayanağı olmadığını söyler; Mor Evgin yine de Süryani manastır geleneğinin kurucusu sayılır. Manastır Doğu Kilisesi’ne bağlıydı; 1621’de burada yazılmış bir el yazması bugün Berlin’dedir. Sonra bir süre boş kaldı, ardından Süryani Ortodokslara geçti. 1915’te, Süryanilerin Seyfo dediği kırımda, keşişler aşağıdaki ovada Süryani köylerinin yok edilişine tanık oldu. Son keşiş 1968’de öldü; yapılara yıllarca burada yaşayan Ezidi bir aile göz kulak oldu. 2010’da manastıra yeniden bir başrahip atandı, yapılar onarıldı ve ibadete açıldı.",
+    "activities": [
+      "Terastan ovaya bak; Suriye’nin içlerine kadar görünür",
+      "Ana kiliseyi ve Meryem Ana şapelinin küçük tuğla kubbesini gör",
+      "Avlunun karşısındaki kayada eski keşiş mağaralarını bul"
+    ],
+    "tips": [
+      "Ziyaret saatlerinde kaynaklar birbirini tutmuyor; biri 08.00–18.00 arası açık, pazar günü kapalı diyor. Yola çıkmadan Mardin İl Kültür ve Turizm Müdürlüğü’ne sor: 0482\u00A0280\u00A013\u00A000.",
+      "Nusaybin’den arabayla yaklaşık 35 dakika sürer.",
+      "Arabalar kapıya kadar her zaman alınmaz; son bir kilometreyi yokuş yukarı yürümen gerekebilir."
+    ],
+    "photoTips": [
+      "Manastırı arkasındaki kayalıkla birlikte, yoldan çek.",
+      "Kilisenin içinde çekmeden önce izin iste."
+    ],
+    "safetyNotes": [
+      "Faal bir ibadet yeridir; sade giyin, sessiz ol.",
+      "Ayin sırasında ve insanları çekmeden önce izin iste.",
+      "Yamaç diktir, duvar kenarlarında dikkatli ol."
+    ],
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hauptgeb%C3%A4ude%20des%20Klosters%20Mor%20Augin%2C%20n%C3%B6rdliche%20Sicht.jpg?width=1200",
+    "imageCredit": "SuryoyoWriter, Wikimedia Commons",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hauptgeb%C3%A4ude_des_Klosters_Mor_Augin,_n%C3%B6rdliche_Sicht.jpg",
+    "gallery": [
+      {
+        "credit": "SuryoyoWriter, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kloster_Mor_Augin,_%C3%B6stliche_Sicht.jpg"
+      },
+      {
+        "credit": "SuryoyoWriter, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hauptkirche_Kloster_Mor_Augin.jpg"
+      },
+      {
+        "credit": "Gertrude Bell, 1909, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Syriac_Orthodox_Monastery_of_Mor_Augin,_Tur_Abdin_(1909).jpg"
+      }
+    ],
+    "latitude": 37.16774,
+    "longitude": 41.40832,
+    "approxLatitude": 37.16774,
+    "approxLongitude": 41.40832,
+    "coordinatesVerified": true,
+    "estimatedVisitMinutes": 75,
+    "visit": {
+      "era": {
+        "century": 4,
+        "basis": "dated"
+      },
+      "byCar": true,
+      "askFirst": true
+    },
+    "tags": ["manastır", "süryani", "mor evgin", "mor augin", "mar awgin", "tur abdin", "izlâ dağı", "inanç", "keşiş", "manzara", "şehir dışı"],
+    "isFeatured": true,
+    "sources": [
+      {
+        "title": "Mor Evgin Manastırı, Mardin İl Kültür ve Turizm Müdürlüğü",
+        "url": "https://mardin.ktb.gov.tr/TR-311849/mor-evgin-manastiri.html"
+      },
+      {
+        "title": "The Monastery of Mor Augin, Orígenes de Europa",
+        "url": "https://origenesdeeuropa.eu/lugar_patrimonio/the-monastery-of-mor-augin/"
+      },
+      {
+        "title": "Mor Augin Monastery, manastırın sitesi",
+        "url": "https://morauginmonastery.wordpress.com/"
+      },
+      {
+        "title": "Awgen, Mar, Gorgias Encyclopedic Dictionary of the Syriac Heritage",
+        "url": "https://gedsh.bethmardutho.org/Awgen-Mar"
+      },
+      {
+        "title": "Coming Home, CNEWA, 2015",
+        "url": "https://cnewa.org/magazine/coming-home-33810/"
+      },
+      {
+        "title": "Mor Evgin Manastırı, OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/377754866"
+      }
+    ],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "girnavaz-hoyugu",
+    "name": "Gırnavaz Höyüğü",
+    "slug": "girnavaz-hoyugu",
+    "category": "tarihi",
+    "what": "6000 yıllık yerleşim höyüğü",
+    "shortDescription": "Nusaybin’in dört kilometre kuzeyinde, Çağ Çağ’ın kıyısında, altı bin yıl önce başlayan yerleşimlerin üst üste yığıldığı tepe. Halk, cinlerin beyi Mir Osman’ın burada yattığına inanır.",
+    "longDescription": "Gırnavaz Höyüğü, Nusaybin’in yaklaşık dört kilometre kuzeyinde, Çağ Çağ’ın dağlardan ovaya çıktığı yerde, derenin hemen yanındadır. 24–25 metre yüksekliğindeki yuvarlak tepe, üst üste kurulmuş yerleşimlerden oluşur; çevresi bahçeliktir ve yöre halkı buraya dinlenmeye gelir. Tepe aynı zamanda kutsal sayılır. Halk, cinlerin beylerinden Mir Osman’ın mezarının burada olduğuna inanır ve yüzyıllardır şifa dilemeye çıkar; yalnız Müslümanlar değil, Süryaniler ve Ezidiler de. Bunun günü çarşambadır, Ezidilerin kutsal günü.",
+    "history": "Ankara Üniversitesi’nden Hayat Erkanal’ın 1982’de başlattığı kazılar, burada MÖ dördüncü binyıldan MÖ yedinci yüzyıla kadar yaşandığını gösterdi. Mezarlardan silahlar, süs eşyaları, mühürler ve tabletler çıktı. Tabletlerden birinde Nabula adı geçer; araştırmacılar Gırnavaz’ı bu eski kentle eşleştirir. Antik Nisibis ise burası değil, bugünkü Nusaybin’in kendisidir. MÖ yedinci yüzyıldan kalma bir tablet, bir meyve bahçesinin satışını, bedelini ve tanıklarını kaydeder; bugün Mardin Müzesi’nde sergilenir. Kazılar 1991’de, ekibin aracına konan bomba arkeologlar Metin Akyurt ile Bahattin Devam’ı öldürünce durdu.",
+    "activities": [
+      "Tepeye çık, Çağ Çağ’ın dağlardan ovaya açıldığı yere bak",
+      "Mardin’e gidersen, burada bulunan bahçe satışı tabletini Mardin Müzesi’nde gör"
+    ],
+    "tips": [
+      "Açık bir tepedir; su ve şapka al, yazın sabah ya da akşamüstü git.",
+      "Dilek ve şifa için gelenler çarşamba günlerini seçer.",
+      "Kazılarda çıkanlar burada değil, müzededir."
+    ],
+    "photoTips": [
+      "Höyüğün tamamını, arkasındaki dağlarla birlikte aşağıdan çek.",
+      "Dua eden insanları izinsiz çekme."
+    ],
+    "safetyNotes": [
+      "Kutsal sayılan bir yerdir; dua edenleri rahatsız etme.",
+      "Arkeolojik alandır; toprağı kazmak, taş ya da çanak parçası almak yasaktır."
+    ],
+    "image": "",
+    "imageCredit": "Nisibis",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "drawn": true,
+    "latitude": 37.10515,
+    "longitude": 41.23064,
+    "approxLatitude": 37.10515,
+    "approxLongitude": 41.23064,
+    "coordinatesVerified": true,
+    "estimatedVisitMinutes": 40,
+    "visit": {
+      "byCar": true
+    },
+    "tags": ["höyük", "arkeoloji", "asur", "nabula", "tablet", "cin", "mir osman", "efsane", "şifa", "mesire", "şehir dışı"],
+    "isFeatured": true,
+    "sources": [
+      {
+        "title": "Gırnavaz Höyük ve Cinleri, Mardin İl Kültür ve Turizm Müdürlüğü",
+        "url": "https://mardin.ktb.gov.tr/TR-311972/girnavaz-hoyuk-ve-cinleri.html"
+      },
+      {
+        "title": "Girnavaz, TAY Projesi",
+        "url": "http://www.tayproject.org/TAYages.fm$Retrieve?CagNo=5050&html=ages_detail_e.html&layout=web"
+      },
+      {
+        "title": "Gırnavaz tableti Mardin Müzesi’nde, Mardin Life, 2026",
+        "url": "https://www.mardinlife.com/gundem/mardin-de-tarihi-belge-2-bin-700-yillik-ilk-tapu-senedi-muzede-sergileniyor"
+      },
+      {
+        "title": "Metin Akyurt ve Bahattin Devam unutulmadı, Arkeolojik Haber, 2018",
+        "url": "https://www.arkeolojikhaber.com/haber-arkeoloji-sehitleri-metin-akyurt-ve-bahattin-devam-unutulmadi-17016/"
+      },
+      {
+        "title": "Gırnavaz Höyüğü, OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/94916506"
+      }
+    ],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "kalecik",
+    "name": "Kalecik",
+    "slug": "kalecik",
+    "category": "yerel-deneyim",
+    "what": "Kaya sırtında eski bir köy",
+    "shortDescription": "Midyat yolunun üstünde, sarp bir kaya sırtına kurulu köy; evleri kale gibi birbirine yaslanır. İçinde insanlar yaşıyor, fotoğraf çekmeden önce izin iste.",
+    "longDescription": "Kalecik, Kürtçe adıyla Keleha Bûnûsra, Nusaybin’e yaklaşık on kilometre uzakta, iki vadinin birleştiği dar bir kaya sırtındadır. Evler birbirine bitişik yapılmış, köy dışarıdan bir kale gibi görünür; ortasından tek bir dar sokak geçer. Köy büyüdükçe yamaçtan aşağı, dereye ve yola doğru yayılmış; eski evlerin yanında yeni beton evler de vardır. Bugün de insanların yaşadığı küçük bir köydür, 2025’te nüfusu 111’di.",
+    "history": "Köyün adı kayıtlarda 1928’de Kale, 1946’da Kalebunzir diye geçer; Nişanyan, Kürtçe adını “Ebu Nisra kalesi” diye açıklar. Ayakta duran ayrı bir kale bilinmiyor. Yerleşim 2007’de arkeolojik sit olarak tescil edildi, bugün üçüncü derece arkeolojik sit alanıdır. 2025’te köydeki bazı yapılar da korunması gerekli kültür varlığı olarak tescillendi.",
+    "activities": [
+      "Yoldan, köyün kaya sırtındaki görünüşüne bak",
+      "İzin isteyip evlerin arasındaki dar sokakta yürü",
+      "Sırttan iki vadiye birden bak"
+    ],
+    "tips": [
+      "Nusaybin-Midyat minibüsleri köyün altındaki yoldan geçer.",
+      "Köye sarp yerlerden çıkılır; rahat ayakkabı giy, su al."
+    ],
+    "photoTips": [
+      "Köyün bütününü yoldan ya da karşı yamaçtan çek.",
+      "Evlerin içini, avluları ve insanları izinsiz çekme."
+    ],
+    "safetyNotes": [
+      "İnsanların evidir; avlulara ve evlere davet edilmeden girme.",
+      "Sırtın kenarları sarptır, çocukların elini tut.",
+      "Arkeolojik sit alanıdır; taşlara ve kalıntılara dokunma."
+    ],
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Keleha%20B%C3%BBn%C3%BBsra.jpg?width=1200",
+    "imageCredit": "Dûrzan cîrano, Wikimedia Commons",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Keleha_B%C3%BBn%C3%BBsra.jpg",
+    "latitude": 37.15019,
+    "longitude": 41.2423,
+    "approxLatitude": 37.15019,
+    "approxLongitude": 41.2423,
+    "coordinatesVerified": true,
+    "estimatedVisitMinutes": 45,
+    "visit": {
+      "byCar": true
+    },
+    "tags": ["köy", "taş ev", "keleha bûnûsra", "keleh", "kalebunzir", "kale", "kaya", "manzara", "midyat yolu", "şehir dışı"],
+    "isFeatured": false,
+    "sources": [
+      {
+        "title": "The Village of Kalecik, The Art of Wayfaring, 2023",
+        "url": "https://artofwayfaring.com/destinations/the-village-of-kalecik/"
+      },
+      {
+        "title": "Kalecik, Nişanyan Yeradları",
+        "url": "https://www.nisanyanyeradlari.com/yer/kalecik-nusaybin-mardin"
+      },
+      {
+        "title": "Mardin Kültür Varlıklarını Koruma Bölge Kurulu, 1528 sayılı karar, 2025",
+        "url": "https://korumakurullari.ktb.gov.tr/Eklenti/132984,1528-sayilipdf.pdf"
+      },
+      {
+        "title": "Kalecik nüfusu, 2025",
+        "url": "https://www.nufusune.com/158203-mardin-nusaybin-kalecik-mahallesi-nufusu"
+      },
+      {
+        "title": "Kalecik, OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1101843864"
+      }
+    ],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "nusaybin-suriye-siniri",
+    "name": "Suriye Sınırı",
+    "slug": "nusaybin-suriye-siniri",
+    "category": "tarihi",
+    "what": "Gidilmez, hikâyesi okunur",
+    "shortDescription": "Nusaybin ile Kamışlı’yı ayıran, 1921’de çizilmiş hat. Antik Nisibis’in beş sütunu iki sınır çitinin arasında kaldı. Hikâyesini buradan oku, sınıra gitme.",
+    "longDescription": "Gertrude Bell 1911’de Nusaybin’e geldiğinde burada sınır yoktu. Çadırını eski kentin kalıntıları arasına kurdu, ovada ayakta duran beş sütunu fotoğrafladı. Sütunlar bugün de aynı yerde, ama Türkiye ile Suriye’nin çitleri arasında kalan, kimsenin giremediği şeritte.\n\nSınırı 1921’deki Ankara Anlaşması çizdi, 1923’te Lozan aynı hattı kabul etti. Hat Nusaybin’e kadar Bağdat demiryolunu izler. Karşı tarafta Fransızlar 1926’da bir askerî karakol kurdu. Bir yıl içinde çevresine yüzlerce Süryani ve Ermeni mülteci ile Nusaybin’in Yahudilerinin neredeyse tamamı yerleşti, ardından Kürtler de geldi. Kamışlı böyle doğdu. Çağ Çağ iki şehirden de geçer.",
+    "history": "İlk dikenli tel 1928’de çekildi. 1956’da sınırın mayınlanmasına karar verildi; Türkiye’nin bildirdiğine göre Suriye sınırının tamamına 615.419 mayın döşendi.\n\nAileler iki yanda kaldı. 1970’lerde akrabalar bayramlaşmak için tel örgünün iki yanına gelir, birbirini uzaktan görürdü. 2000’de iki ilçenin kaymakamları anlaştı ve bayram ziyaretlerine izin verildi; ilk bayramda Suriye’den 971 kişi geldi. Sınır kapısı Suriye savaşının ilk yıllarında kapandı. Aralık 2026’da hâlâ kapalıydı, yeniden açılması için çalışılıyordu.",
+    "activities": [],
+    "tips": [],
+    "photoTips": [],
+    "safetyNotes": [
+      "Askerî yasak bölge ve mayınlı arazi. Sınıra ve çitlere yaklaşma.",
+      "Sınır bölgesinin fotoğrafını ve videosunu çekmek yasaktır.",
+      "Bazı ülkeler vatandaşlarına Suriye sınırına 10 kilometreden yakın yerlere gitmemelerini söylüyor. Yabancı misafirsen kendi ülkenin uyarılarına bak."
+    ],
+    "image": "",
+    "imageCredit": "Gertrude Bell Archive, Newcastle University, 1911",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "https://gertrudebell.ncl.ac.uk/p/gb-3-1-18-1-105",
+    "gallery": [
+      {
+        "credit": "Gertrude Bell Archive, Newcastle University, 1911",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://gertrudebell.ncl.ac.uk/p/gb-3-1-18-1-106"
+      }
+    ],
+    "latitude": 37.06421,
+    "longitude": 41.21723,
+    "approxLatitude": 37.06421,
+    "approxLongitude": 41.21723,
+    "coordinatesVerified": true,
+    "estimatedVisitMinutes": 5,
+    "visit": {
+      "exteriorOnly": true,
+      "storyOnly": true
+    },
+    "tags": ["sınır", "suriye", "kamışlı", "qamişlo", "nisibis", "sütun", "roma", "demiryolu", "gertrude bell", "yakın tarih", "bayramlaşma"],
+    "isFeatured": false,
+    "sources": [
+      {
+        "title": "R. Palermo, Nisibis, capital of the province of Mesopotamia, Journal of Roman Archaeology 27, 2014",
+        "url": "https://www.academia.edu/8838657/_Nisibis_Capital_of_the_Province_of_Mesopotamia_Some_Historical_and_Archaeological_Perspectives_in_Journal_of_Roman_Archaeology_27_2014_456_471"
+      },
+      {
+        "title": "Colonnade near S gate of city, Gertrude Bell Archive, 1911",
+        "url": "https://gertrudebell.ncl.ac.uk/p/gb-3-1-18-1-105"
+      },
+      {
+        "title": "Lozan Barış Antlaşması, 3. madde, T.C. Dışişleri Bakanlığı",
+        "url": "https://www.mfa.gov.tr/lausanne-peace-treaty-part-i_-political-clauses.en.mfa"
+      },
+      {
+        "title": "J. Tejel, Rethinking State and Border Formation in the Middle East, 2. bölüm",
+        "url": "https://www.cambridge.org/core/books/abs/rethinking-state-and-border-formation-in-the-middle-east/refugees-borders-and-identity-boundaries/E4D514DDA2B8F662868620382D381FF9"
+      },
+      {
+        "title": "Sınır Taşlarından Dikenli Tel ve Mayına, Kebikeç 49, 2020",
+        "url": "https://kebikec.org/sayi-49/makale/1006-sinir-taslarindan-dikenli-tel-ve-mayina-turkiye-suriye-sinirinin-kalin"
+      },
+      {
+        "title": "Suriye sınırındaki mayınlar, Human Rights Watch, 2014",
+        "url": "https://www.ecoi.net/en/document/1234587.html"
+      },
+      {
+        "title": "Askerî Yasak Bölgeler ve Güvenlik Bölgeleri Kanunu, 7. madde",
+        "url": "https://mevzuat.kslaw.com.tr/mevzuat/askeri-yasak-bolgeler-ve-guvenlik-bolgeleri-kanunu/madde/7"
+      },
+      {
+        "title": "Nusaybin Sınır Kapısı’ndaki çalışmalar, İpekyolu Gümrük Bölge Müdürlüğü, 24 Aralık 2026",
+        "url": "https://ipekyolu.ticaret.gov.tr/haberler/mardin-valisi-sayin-dr-suleyman-elban-nusaybin-sinir-kapisinda-yurutulen-calismalari-yerinde-degerlendirdi"
+      }
+    ],
+    "verificationStatus": "verified"
   }
 ]

@@ -32,6 +32,11 @@ export interface PlaceVisit {
   era?: PlaceEra;
   /** İçine girilemez, yalnızca dışarıdan görülür. */
   exteriorOnly?: boolean;
+  /**
+   * Gidilmez, yalnızca hikâyesi okunur: yol tarifi ve uzaklık verilmez, rotaya ve "yakındakiler"e girmez.
+   * `exteriorOnly` ile birlikte yazılır.
+   */
+  storyOnly?: boolean;
   /** İçine girilemeyen yerin en iyi göründüğü durak; yol tarifi oraya verilir. */
   viewFrom?: string;
   /** O durağa götüren düğmenin yazısı. */
@@ -40,6 +45,8 @@ export interface PlaceVisit {
   byCar?: boolean;
   /** Şehir saatiyle, "08:30" biçiminde. */
   hours?: { open: string; close: string; lastEntry?: string };
+  /** Saatlerinde kaynaklar birbirini tutmuyor; yola çıkmadan sorulmalı. */
+  askFirst?: boolean;
   /** Kapalı olduğu günler: 0 pazar .. 6 cumartesi. */
   closedDays?: number[];
   /** Açık ama çoğu yerin kapalı olduğu günler. */
@@ -83,6 +90,8 @@ export interface Place {
   imageCredit: string;
   imageLicense: string;
   imageSourceUrl: string;
+  /** Ana görsel fotoğraf değil, bu uygulama için yapılmış çizimdir. */
+  drawn?: boolean;
   /** Ana görselden sonra gelen ek görseller. Boş ya da tanımsız olabilir. */
   gallery?: PlaceImage[];
   latitude: number | null;

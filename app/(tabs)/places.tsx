@@ -10,7 +10,7 @@ import { useCity, useCityMoment, useContent, useFrame, useMetersTo, usePhase, us
 import { gutter, makeStyles, useTheme } from '@/theme';
 import type { Place } from '@/types';
 import { formatDistance } from '@/utils/distance';
-import { isShut, openingOf } from '@/utils/host';
+import { isWarning, openingOf } from '@/utils/host';
 import { isRtl } from '@/utils/rtl';
 import { matchPlaces } from '@/utils/search';
 import { phrase } from '@/utils/text';
@@ -18,7 +18,7 @@ import { phrase } from '@/utils/text';
 /** Odak, kutunun kendi çerçevesinden belli olur; tarayıcının köşeli çizgisi gerekmez. */
 const noOutline = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as unknown as TextStyle) : null;
 
-/** Ne var, neyi gezdim? Tek liste: önce yürünenler, sonra arabayla gidilenler. */
+/** Ne var, neyi gezdim? Tek liste: önce yürünenler, sonra arabayla gidilenler, en sonda gidilmeyip okunanlar. */
 export default function PlacesScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -46,7 +46,7 @@ export default function PlacesScreen() {
 
   const metaOf = (p: Place) => {
     const opening = openingOf(p, moment);
-    if (isShut(opening) || opening?.kind === 'exterior' || opening?.kind === 'quietToday') return { meta: t(`opening.${opening?.kind}`), warn: true };
+    if (isWarning(opening)) return { meta: t(`opening.${opening?.kind}`), warn: true };
     const meters = metersTo(p);
     const far = meters ?? DRIVES[p.id];
     return { meta: phrase([whatOf(p), far != null ? formatDistance(far, i18n.language) : t('map.visit', { count: p.estimatedVisitMinutes })], i18n.language) };
@@ -95,8 +95,9 @@ export default function PlacesScreen() {
         </View>
 
         {searching && !found.length ? <Txt v="read" c="ink2" style={s.none}>{t(elsewhere.length ? 'places.notHere' : 'places.none', { city: cityName(cityId) })}</Txt> : null}
-        {group(t('places.onFoot'), found.filter((p) => !p.visit.byCar))}
+        {group(t('places.onFoot'), found.filter((p) => !p.visit.byCar && !p.visit.storyOnly))}
         {group(t('places.byCar'), found.filter((p) => p.visit.byCar))}
+        {group(t('places.toRead'), found.filter((p) => p.visit.storyOnly))}
         {group(cityName(other.id), elsewhere)}
 
         {searching ? null : (

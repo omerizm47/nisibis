@@ -11,6 +11,7 @@ import { mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { girnavazScene } from './prints/girnavaz.ts';
 import { mardinScene } from './prints/mardin.ts';
 import { nusaybinScene } from './prints/nusaybin.ts';
 import { bench } from './prints/bench.mjs';
@@ -113,6 +114,14 @@ async function printCity(name, scene, { top, ...sky }) {
   const stops = Object.entries(scene.stops).sort(([, a], [, b]) => a.x - b.x || b.y - a.y);
   return { width: scene.width, height: scene.height - top, split: half / width, stops: stops.map(([id, p]) => [id, { x: p.x, y: p.y - top }]), pieces };
 }
+
+/** Ozgurce kullanilabilen fotografi bulunmayan yerin sayfasindaki resim. Kenari kalibin kenari gibidir. */
+async function printPlace(file, { width, height, shapes }) {
+  const press = table(width, height, 0, 4);
+  const px = press.compose(await press.plan(shapes, 'day', true), INKS.day);
+  await sharp(px, { raw: { width: press.W, height: press.H, channels: 3 } }).resize(1280).jpeg({ quality: 82, mozjpeg: true }).toFile(join(root, 'assets', 'images', 'places', file));
+}
+await printPlace('nusaybin/girnavaz.jpg', girnavazScene());
 
 mkdirSync(outDir, { recursive: true });
 for (const f of readdirSync(outDir)) rmSync(join(outDir, f));

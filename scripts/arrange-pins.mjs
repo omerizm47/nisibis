@@ -7,7 +7,7 @@
 //   node --no-warnings scripts/generate-pins.mjs          sonra bu islenir
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { boxOf, fitTo, frameSpots, poseOf, STANDS, THREAD } from '../src/utils/spots.ts';
+import { boxOf, fitTo, frameSpots, poseOf, STANDS, THREAD, threadEnd } from '../src/utils/spots.ts';
 import { toWorld } from '../src/utils/world.ts';
 import { random } from './prints/press.mjs';
 import { readPins } from './prints/read-pins.mjs';
@@ -40,7 +40,7 @@ for (const city of process.argv[2] ? [process.argv[2]] : ['mardin', 'nusaybin'])
     const pose = poseOf({ ...s, z0 }, z, z0, fit);
     const b = boxOf(s, pose);
     const [x, y] = [s.x * z, s.y * z];
-    return { b: [b[0] + x, b[1] + y, b[2] + x, b[3] + y], x, y, dx: pose.dx, dy: pose.dy, far: Math.hypot(pose.dx, pose.dy) > THREAD };
+    return { b: [b[0] + x, b[1] + y, b[2] + x, b[3] + y], x, y, dx: pose.dx, dy: pose.dy, far: Math.hypot(pose.dx, pose.dy) > THREAD, end: threadEnd(s, pose) };
   });
   const cost = (parts) => {
     let e = 0;
@@ -59,8 +59,8 @@ for (const city of process.argv[2] ? [process.argv[2]] : ['mardin', 'nusaybin'])
         home.forEach((q, j) => {
           if (j > i) sum += overlap(p.b, q.b, 11 * fit) * 1.3;
           // Hicbir resim bir noktayi ortmesin; cizgi baska resmin arkasindan gecmesin.
-          if ((i !== j || p.far) && within(p.b, q.x, q.y, 5)) sum += i === j ? 90 : 60;
-          if (i !== j && q.far) for (let t = 0.1; t < 1; t += 0.1) if (within(p.b, q.x + q.dx * t, q.y + q.dy * t, 3)) sum += 9;
+          if ((i !== j || p.far) && within(p.b, q.x, q.y, 5)) sum += i === j ? 90 : 130;
+          if (i !== j && q.far) for (let t = 0.1; t < 1; t += 0.1) if (within(p.b, q.x + q.end[0] * t, q.y + q.end[1] * t, 3)) sum += 9;
         });
       });
       if (parts) parts.push([`${size.width}`, sum]);

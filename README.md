@@ -141,13 +141,12 @@ Harita uygulamanın kendi bileşenidir (`src/components/PictureMap.tsx`); iOS, A
 Google ya da Apple haritası, anahtar, hesap ve internet gerekmez.
 
 - **Paftalar** `scripts/generate-map.mjs` ile basılır: yöre, iki şehrin çevresi, iki şehir (eski şehir daha
-  ayrıntılı) ve şehir dışındaki dört yer. Sokak adları ayrı katmandadır, yaklaşınca belirir.
+  ayrıntılı) ve şehir dışındaki yedi yer. Sokak adları ayrı katmandadır, yaklaşınca belirir.
 - **Yapıların resimleri** `scripts/prints/pins.ts` içinde çizilir, `scripts/generate-pins.mjs` ile kesilir. Haritadaki
   adlar üç dilde ayrı görsellerdir.
 - **Yerleşim**: şehrin bütünü görünürken yapılar sokakların üstünde ve altında iki sıra durur, her birinden gerçek
-  yerine dik bir çizgi iner;
-  yaklaştıkça yerlerine otururlar. Payları `scripts/arrange-pins.mjs` bulur ve `scripts/prints/arrangement.json`
-  içine yazar.
+  yerine bir çizgi iner; yaklaştıkça yerlerine otururlar. Payları `scripts/arrange-pins.mjs` bulur ve `scripts/prints/arrangement.json`
+  içine yazar. Şehir dışındakilerin yöre haritasındaki payı elle verilir: `generate-pins.mjs` içindeki `far`.
 - Askerî alanların içi çizilmez. Mardin Kalesi'nin oturduğu kayanın üstü de boş bırakılır.
 - Harita verisi ODbL lisanslıdır; haritanın üstündeki "© OpenStreetMap contributors" yazısı kaldırılamaz.
   Yükseklikler NASA SRTM'dendir (kamu malı).
@@ -167,7 +166,7 @@ app/
   _layout.tsx              # Kök: yazı tipleri, dil, tema, sağlayıcılar, yön (RTL)
   (tabs)/
     index.tsx              # Harita: ilk soru, öneri, seçilen yerin kartı, rota yürüyüşü
-    places.tsx             # Yerler: şehrin resmi, arama, yürüyerek ve arabayla gidilenler
+    places.tsx             # Yerler: şehrin resmi, arama; yürüyerek ve arabayla gidilenler, gidilmeyip okunanlar
     routes.tsx             # Rotalar, kısadan uzuna
     missions.tsx           # Görevler: yürüyerek, arabayla ve her yerde yapılanlar
   place/[id].tsx           # Yer
@@ -201,8 +200,8 @@ tests/                     # node --test
 
 1. İlgili şehrin `places.json` dosyasına kaydı ekle (alanlar `src/types/place.ts` ile uyumlu olmalı).
 2. Görselleri `assets/images/places/<sehir>/` altına koy, `images.ts` içinde eşle.
-3. `src/i18n/content.en.json` ve `content.ar.json` içine adını ve kısa tanıtımını yaz. Girilemeyen yerin uyarısı da
-   her dilde yazılır.
+3. `src/i18n/content.en.json` ve `content.ar.json` içine adını ve kısa tanıtımını yaz. Girilemeyen yerin uyarısı,
+   gidilmeyen yerin hikâyesi de her dilde yazılır.
 4. `scripts/prints/pins.ts` içinde yapının harita resmini çiz, `scripts/generate-pins.mjs` içinde üç dildeki kısa
    adını yaz.
 5. `scripts/prints/<sehir>.ts` içinde yapıyı şehir resmindeki yerine çiz ve `stops` listesine ekle.
@@ -224,12 +223,17 @@ metinlerinde geçen bilgi yazılır**; bilinmeyen alan hiç konmaz, uygulama da 
   "best": ["morning", "golden"], // morning | midday (yalnızca yazın önerilir) | golden
   "byCar": true, "modestDress": true, "headscarf": true, "shoesOff": true,
   "worship": "mosque",          // mosque | church: namaz ya da ayin sırasında gezilmez
-  "exteriorOnly": true, "viewFrom": "zinciriye-medresesi", "viewLabel": "Zinciriye terasına git"
+  "askFirst": true,             // kaynaklar saatlerde birbirini tutmuyor: "gitmeden sor" yazar, telefonu verir
+  "exteriorOnly": true, "viewFrom": "zinciriye-medresesi", "viewLabel": "Zinciriye terasına git",
+  "storyOnly": true             // exteriorOnly ile birlikte, viewFrom olmadan: gidilmez, yalnızca okunur
 }
 ```
 
 > **Güvenlik kuralı:** İçine girilemeyen yerde (`exteriorOnly`) `viewFrom` zorunludur. Yol tarifi
 > oranın kapısına değil, göründüğü yere verilir. Mardin Kalesi askerî bölgedir.
+>
+> Yanına hiç gidilmemesi gereken yer (`storyOnly`) yalnızca okunur: yol tarifi, uzaklık ve paylaşılan konum
+> verilmez; rotalara, önerilere ve "Yakındakiler"e girmez. Suriye sınırı mayınlı askerî bölgedir.
 
 ### Görseller ve galeri
 
@@ -237,6 +241,10 @@ Her mekanın görselleri `src/data/<sehir>/images.ts` içinde bir **dizi** olara
 elemanlı ana görseldir ve künyesi mekanın `imageCredit` / `imageLicense` / `imageSourceUrl`
 alanlarından gelir; kalan elemanlar `gallery` dizisiyle **sırayla** eşleşir. Her fotoğrafın künyesi
 kendi köşesinde yazar.
+
+Özgürce kullanılabilen fotoğrafı bulunmayan yerin resmi çizilir (`"drawn": true`): Gırnavaz Höyüğü'nünki
+`scripts/prints/girnavaz.ts` içindedir, `generate-prints.mjs` ile basılır ve köşesinde "Bu uygulama için çizildi"
+yazar. İzinli bir fotoğraf bulununca yerine konur, `drawn` silinir.
 
 `node scripts/validate-data.mjs` paketlenmiş görsel sayısı ile künye sayısının eşit olmasını ve
 her galeri kaydında `credit`, `license`, `sourceUrl` bulunmasını zorunlu tutar, böylece yanlış
@@ -350,7 +358,8 @@ Görseller Wikimedia Commons katkıcılarına aittir ve cihazda paketlenir. Her 
 künyesi de `gallery` içinde ayrı durur. Atıf her fotoğrafın köşesinde yazar.
 
 Commons'tan gelen bütün görsellerin lisansı ve yazarı Commons API'sinden okunarak doldurulmuştur
-(CC BY 3.0, CC BY-SA 3.0, CC BY-SA 4.0 ve kamu malı). Üç Nusaybin kaydının görseli Commons'tan
+(CC BY 3.0, CC BY-SA 3.0, CC BY-SA 4.0 ve kamu malı). Suriye Sınırı'nın 1911 tarihli iki fotoğrafı Newcastle
+Üniversitesi'ndeki Gertrude Bell Arşivi'ndendir (CC BY-SA 4.0). Üç Nusaybin kaydının görselinin izni ise belli
 değildir: Kültür İnanç Parkı'nın fotoğrafı Sinan Doğan'a aittir, Kaçakçılar Çarşısı ve Güzel
 Züccaciye kayıtlarında ise künye alanı boştur ve bu durumda uygulama künye satırını hiç
 göstermez. Bu iki kayda fotoğraf eklenirken künyesinin de girilmesi gerekir.

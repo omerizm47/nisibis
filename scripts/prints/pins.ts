@@ -234,6 +234,87 @@ export const PINS: Record<string, Draw> = {
     for (const [x, y, h] of [[-22, 0, 17], [-15.4, 1, 21], [15.6, 1, 22], [22.4, 0.4, 17]] as const) cypress(poplars, x, y, h, id);
   },
 
+  'mor-evgin-manastiri'(row, id, front) {
+    // İzlâ'nın kayalığı ve içindeki keşiş mağaraları.
+    row.add('rock', poly([[-34, 0], [-33, -14], [-28, -27], [-20, -35], [-10, -32], [1, -41], [12, -37], [21, -39], [29, -27], [34, -13], [35, 0]]), id);
+    row.add('rockLight', poly([[-20, -35], [-10, -32], [-12, -28.4], [-22, -30]]), id);
+    row.add('rockLight', poly([[1, -41], [12, -37], [10, -33], [0, -36]]), id);
+    for (const [x, y, l] of [[-29.6, -19, 9], [-4, -32, 6], [16.4, -33, 6], [30, -20, 9]] as const) row.add('rockShade', cut([[x, y], [x + 0.9, y + l / 2], [x, y + l]], 1.3), id);
+    for (const [x, y] of [[-25, -17.6], [-16, -21], [5, -29.6]] as const) row.add('void', roundArch(x - 2.3, y, 4.6, 6), id);
+    const church = front();
+    block(church, -9, 0, 26, 18.4, { tone: 's1', side: 'R', sideW: 3.4, stop: id, cornice: 0 });
+    church.add('dome', poly([[-11.4, -18], [-7, -26.6], [15, -26.6], [19.4, -18]]), id);
+    for (const x of [-4.6, 1.2, 7, 12.8]) church.add('domeRib', poly([[x - 0.4, -26.2], [x + 0.4, -26.2], [x + (x - 4) * 0.2 + 0.5, -18.4], [x + (x - 4) * 0.2 - 0.5, -18.4]]), id);
+    windows(church, id, [-1.4, 5.2, 11.4], -8.4, 2.8, 5.4);
+    const yard = front();
+    block(yard, -28, 0, 25, 11, { tone: 's3', side: 'R', sideW: 2.6, stop: id });
+    for (const x of [-23.4, -16.4, -9.4]) yard.add('void', roundArch(x - 2.3, 0, 4.6, 7.4), id);
+    // Ovaya bakan çan kemeri.
+    yard.add('s0', roundArch(18.4, 0, 12, 19.4), id);
+    yard.add('void', roundArch(21.2, -2.6, 6.4, 12.6), id);
+    yard.add('bare', poly([[23.2, -10.4], [25.6, -10.4], [26.8, -5.4], [22, -5.4]]), id);
+    // Kırmızı kayanın önünde seçilsin diye haç açık renktir.
+    yard.add('bare', rect(23.6, -26.8, 1.7, 8), id);
+    yard.add('bare', rect(21.8, -24.8, 5.3, 1.7), id);
+  },
+  'girnavaz-hoyugu'(row, id, front) {
+    row.add('plain', 'M-38 0C-33 -8 -25 -16 -13 -18.6C-4 -20.4 6 -20.2 14 -18C25 -15 33 -7.4 38 0z', id);
+    // Üst üste yerleşimlerin izi.
+    for (const [y, l, r] of [[-13.4, -19, 20], [-8.4, -25, 26], [-3.6, -30, 31]] as const) row.add('plainDark', cut([[l, y + 1.6], [l * 0.4, y - 0.5], [r * 0.3, y - 0.8], [r, y + 1.4]], 2.3), id);
+    // Tepede, sundurmanın altında Mir Osman ile kız kardeşi Zeyneb'in mezarları.
+    const graves = front();
+    for (const x of [-12, -4.6, 5.4, 12.6]) graves.add('trunk', rect(x - 0.6, -31, 1.2, 12.6), id);
+    graves.add('water', poly([[-9.6, -18.4], [-9.6, -23.2], [-1.2, -23.6], [-1.2, -18.8]]), id);
+    graves.add('water', poly([[1.6, -18.8], [1.6, -24], [10.4, -23.4], [10.4, -18.2]]), id);
+    graves.add('dome', poly([[-16, -30.4], [-15, -33], [16.4, -34.4], [17, -31.4]]), id);
+    const rnd = seeded(14);
+    const garden = front();
+    for (const [x, r] of [[-31, 7], [-21, 5.2], [22, 5.4], [32, 6.6]] as const) tree(garden, rnd, x, 1.4, r, id);
+  },
+  kalecik(row, id, front) {
+    const rnd = seeded(33);
+    row.add('rock', poly([[-37, 0], [-32, -8], [-25, -12], [-19, -19], [-10, -23], [9, -24], [17, -19], [24, -12], [32, -7], [38, 0]]), id);
+    for (const [x, y, l] of [[-28, -8, 6], [-19, -7, 6], [-6, -5, 5], [9, -5, 5], [20, -7, 6], [29, -5, 4]] as const) row.add('rockShade', cut([[x, y], [x + 1, y + l / 2], [x, y + l]], 1.4), id);
+    row.add('rockLight', poly([[-32, -8], [-25, -12], [-23, -9], [-31, -5]]), id);
+    // Kale gibi birbirine yaslanan evler.
+    const terrace = (from: number, to: number, y: number, h: number) => {
+      const houses = front();
+      for (let x = from; x < to - 5; ) {
+        const w = Math.min(9 + rnd() * 5, to - x);
+        const tall = h - 1.6 + rnd() * 5;
+        block(houses, x, y, w, tall, { tone: (['s0', 's1', 's2', 's3'] as const)[Math.floor(rnd() * 4)], side: x < 0 ? 'R' : 'L', sideW: 1.8, stop: id, cornice: 1.1 });
+        const count = Math.max(1, Math.floor((w - 2) / 5));
+        windows(houses, id, Array.from({ length: count }, (_, i) => x + 1.4 + ((w - 3) / count) * (i + 0.5)), y - tall * 0.42, 2.6, 4.4);
+        x += w + 0.3;
+      }
+    };
+    terrace(-13, 13, -22, 13);
+    terrace(-21, 21, -13, 9.4);
+    terrace(-13, 31, -5, 7.6);
+  },
+  'nusaybin-suriye-siniri'(row, id, front) {
+    // Gertrude Bell'in 1911'de fotoğrafladığı beş sütun.
+    const column = (x: number, w: number, h: number, capital = 0) => {
+      row.add('s1', poly([[x - w / 2, 0], [x - w * 0.42, -h], [x + w * 0.42, -h], [x + w / 2, 0]]), id);
+      row.add('sideR', poly([[x + w * 0.14, 0], [x + w * 0.12, -h], [x + w * 0.42, -h], [x + w / 2, 0]]), id);
+      if (capital) row.add('s2', poly([[x - w * 0.46, -h], [x - w * 0.8, -h - capital], [x + w * 0.8, -h - capital], [x + w * 0.46, -h]]), id);
+      row.add('edge', rect(x - w * (capital ? 0.86 : 0.6), -h - capital - 1.2, w * (capital ? 1.72 : 1.2), 1.7), id);
+    };
+    column(-26, 9, 30);
+    column(-9.4, 7, 28, 7);
+    column(3.4, 4.4, 23);
+    column(13.4, 6, 26, 6);
+    column(29, 6.6, 26, 6);
+    row.add('s0', rect(9.6, -39.4, 24, 6.2), id);
+    // Önündeki tel örgü.
+    const wire = front();
+    for (const x of [-35, -18, -1, 16, 36]) wire.add('ink', rect(x - 0.6, -10, 1.2, 11.4), id);
+    for (const y of [-8, -4]) {
+      wire.add('ink', cut([[-37, y], [-10, y + 0.7], [14, y - 0.2], [38, y + 0.3]], 0.9), id);
+      for (let x = -31; x < 36; x += 7.4) wire.add('ink', `${cut([[x - 1.2, y - 1.5], [x + 1.2, y + 1.9]], 0.7)}${cut([[x + 1.2, y - 1.5], [x - 1.2, y + 1.9]], 0.7)}`, id);
+    }
+  },
+
   /** Yöre görünüşünde şehrin kendisi: kaya, kademe kademe evler, minare ve kubbe. */
   mardin(row, id, front) {
     const rnd = seeded(47);

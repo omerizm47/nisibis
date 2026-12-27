@@ -17,6 +17,7 @@ export function useGo(): (place: Place) => void {
   const metersTo = useMetersTo();
   return useCallback(
     (place) => {
+      if (place.visit.storyOnly) return;
       const target = (place.visit.viewFrom && getPlaceById(place.visit.viewFrom)) || place;
       const coord = getDisplayCoordinate(target);
       if (!coord) return;

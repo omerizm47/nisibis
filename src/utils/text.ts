@@ -3,12 +3,15 @@ export function commas(parts: readonly (string | null | undefined)[], language: 
   return parts.filter(Boolean).join(language.startsWith('ar') ? '، ' : ', ');
 }
 
-/** Bilgileri tek cümle gibi dizer: ilki büyük harfle başlar, ötekiler küçükle. Türkçenin i'si ayrı büyür. */
+/**
+ * Bilgileri tek cümle gibi dizer: ilki büyük harfle başlar, ötekiler küçükle. Türkçenin i'si ayrı büyür.
+ * Kesmeyle ek alan sözcük özel addır ("Nusaybin’den"), küçülmez.
+ */
 export function phrase(parts: readonly (string | null | undefined)[], language: string): string {
   const tr = language.startsWith('tr');
   const upper = (ch: string) => (tr && ch === 'i' ? 'İ' : ch.toUpperCase());
   const lower = (ch: string) => (tr && ch === 'İ' ? 'i' : tr && ch === 'I' ? 'ı' : ch.toLowerCase());
-  return commas(parts.filter(Boolean).map((p, i) => (i ? lower : upper)(p![0]) + p!.slice(1)), language);
+  return commas(parts.filter(Boolean).map((p, i) => (i && !/^[^\s’]+’/.test(p!) ? lower : i ? String : upper)(p![0]) + p!.slice(1)), language);
 }
 
 /** Veride "08:30" yazan saati dile göre yazar: Türkçede "08.30". */

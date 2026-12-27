@@ -114,7 +114,7 @@ function shortest({ at, edges, doors }, from, to, unit) {
 const length = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
 
 const walkable = Object.fromEntries(['mardin', 'nusaybin'].map((c) => [c, network([c], (t) => WALK[t.highway])]));
-const roads = network(['region', 'mardin-wide', 'dara-wide', 'kiziltepe-wide', 'beyazsu-wide', 'nusaybin-wide', 'mardin', 'nusaybin', 'dara', 'deyrulzafaran', 'kiziltepe', 'beyazsu'], (t) => DRIVE[t.highway] && 1 / DRIVE[t.highway]);
+const roads = network(['region', 'mardin-wide', 'dara-wide', 'kiziltepe-wide', 'beyazsu-wide', 'morevgin-wide', 'kalecik-wide', 'nusaybin-wide', 'mardin', 'nusaybin', 'dara', 'deyrulzafaran', 'kiziltepe', 'beyazsu', 'girnavaz', 'kalecik', 'morevgin'], (t) => DRIVE[t.highway] && 1 / DRIVE[t.highway]);
 
 /** Nereden bakilirsa bakilsin izin eni ayni gorunsun diye dort boyda basilir: yore, yol, sehir, sokak. */
 const SIZES = {

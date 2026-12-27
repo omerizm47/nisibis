@@ -32,11 +32,13 @@ const font = openSync(join(root, 'node_modules/@expo-google-fonts/alegreya-sans/
  * `fade` kenarin alttaki paftaya karistigi pay, metre.
  */
 const SHEETS = {
-  region: { kind: 'region', box: [36.46, 40.42, 37.96, 41.48], mpp: 85, u: 130, fade: 9000 },
+  region: { kind: 'region', box: [36.46, 40.42, 37.96, 41.74], mpp: 85, u: 130, fade: 9000 },
   'mardin-wide': { kind: 'wide', city: 'mardin', box: [37.218, 40.668, 37.365, 40.822], mpp: 8, u: 8, fade: 900 },
   'dara-wide': { kind: 'wide', city: 'mardin', box: [37.115, 40.875, 37.245, 41.017], mpp: 8, u: 8, fade: 900 },
   'kiziltepe-wide': { kind: 'wide', city: 'mardin', box: [37.13, 40.51, 37.26, 40.652], mpp: 8, u: 8, fade: 900 },
   'beyazsu-wide': { kind: 'wide', city: 'nusaybin', box: [37.161, 41.262, 37.291, 41.404], mpp: 8, u: 8, fade: 900 },
+  'morevgin-wide': { kind: 'wide', city: 'nusaybin', box: [37.103, 41.337, 37.233, 41.479], mpp: 8, u: 8, fade: 900 },
+  'kalecik-wide': { kind: 'wide', city: 'nusaybin', box: [37.086, 41.171, 37.216, 41.313], mpp: 8, u: 8, fade: 900 },
   'nusaybin-wide': { kind: 'wide', city: 'nusaybin', box: [37.022, 41.145, 37.137, 41.287], mpp: 6.6, u: 7, fade: 900 },
   mardin: { kind: 'detail', city: 'mardin', box: [37.3012, 40.7135, 37.3248, 40.7535], mpp: 1.3, u: 2, cut: [2, 1], fade: 130 },
   'mardin-old': { kind: 'detail', city: 'mardin', from: 'mardin', box: [37.3086, 40.7298, 37.3182, 40.749], mpp: 0.62, u: 2, cut: [2, 1], fade: 40 },
@@ -46,6 +48,9 @@ const SHEETS = {
   dara: { kind: 'detail', city: 'mardin', box: [37.171, 40.9355, 37.187, 40.9565], mpp: 1.25, u: 2, fade: 170 },
   kiziltepe: { kind: 'detail', city: 'mardin', box: [37.1855, 40.5705, 37.2015, 40.5915], mpp: 1.25, u: 2, fade: 170 },
   beyazsu: { kind: 'detail', city: 'nusaybin', box: [37.2178, 41.3227, 37.2338, 41.3437], mpp: 1.25, u: 2, fade: 170 },
+  girnavaz: { kind: 'detail', city: 'nusaybin', box: [37.0972, 41.2201, 37.1132, 41.2411], mpp: 1.25, u: 2, fade: 170 },
+  kalecik: { kind: 'detail', city: 'nusaybin', box: [37.1422, 41.2318, 37.1582, 41.2528], mpp: 1.25, u: 2, fade: 170 },
+  morevgin: { kind: 'detail', city: 'nusaybin', box: [37.1597, 41.3978, 37.1757, 41.4188], mpp: 1.25, u: 2, fade: 170 },
 };
 
 // --- Veri --------------------------------------------------------------------------------

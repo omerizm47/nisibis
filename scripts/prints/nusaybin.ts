@@ -4,7 +4,8 @@ import {
 } from './shapes.ts';
 
 /**
- * Nusaybin, güneyden bakışla: arkada İzla dağları ve Beyazsu vadisi, ovada yan yana
+ * Nusaybin, güneyden bakışla: arkada İzla dağları, sırtında Kalecik, yamacında Mor Evgin ve
+ * Beyazsu vadisi; eteğinde Gırnavaz Höyüğü. Ovada yan yana
  * Zeynel Abidin'in minaresi ile Mor Yakup, önde kenti saran Çağ Çağ. İbn Cübeyr ve
  * İbn Battuta ırmağın kenti "bilezik gibi" sardığını yazar; çizimin tabanı odur.
  */
@@ -226,6 +227,96 @@ function river(row: Row, rnd: () => number) {
   }  return stone;
 }
 
+/** Kalecik: vadinin batısındaki kaya sırtında, kale gibi birbirine yaslanan evler. */
+function village(rnd: () => number): Row[] {
+  const id = 'kalecik';
+  const crag = new Row(0.2);
+  crag.add('rock', poly([[553, 250], [560, 240], [570, 233], [580, 229], [602, 230], [613, 236], [621, 245], [627, 256], [604, 260], [574, 258]]), id);
+  for (const [x, y, l] of [[566, 242, 9], [577, 249, 7], [593, 250, 7], [607, 248, 8], [617, 247, 7]] as const) crag.add('rockShade', cut([[x, y], [x + 1, y + l / 2], [x, y + l]], 1.2), id);
+  const rows = [crag];
+  const terrace = (from: number, to: number, y: number, h: number) => {
+    const row = new Row(0.16);
+    for (let x = from; x < to - 4; ) {
+      const w = Math.min(7 + rnd() * 4.6, to - x);
+      const tall = h - 1 + rnd() * 3.6;
+      block(row, x, y, w, tall, { tone: TONES[Math.floor(rnd() * 4)], side: 'L', sideW: 1.5, stop: id, cornice: 0.9 });
+      const count = Math.max(1, Math.floor((w - 1.6) / 3.8));
+      for (let i = 0; i < count; i++) row.add('window', rect(x + 2 + ((w - 2.4) / count) * (i + 0.5) - 0.9, y - tall + 2.4, 1.8, 3), id);
+      x += w + 0.2;
+    }
+    rows.push(row);
+  };
+  terrace(577, 602, 230, 11);
+  terrace(568, 610, 238, 8);
+  terrace(575, 619, 245, 6.6);
+  return rows;
+}
+
+/** Mor Evgin: doğu yamacında, keşiş mağaralarının önünde kiremit çatılı kilise ve çan kemeri. */
+function monastery(): Row[] {
+  const id = 'mor-evgin-manastiri';
+  const cliff = new Row(0.2);
+  cliff.add('rock', poly([[713, 272], [715, 255], [721, 244], [730, 237], [739, 240], [750, 230], [761, 233], [769, 243], [774, 256], [775, 272]]), id);
+  cliff.add('rockLight', poly([[750, 230], [761, 233], [759, 236.6], [749, 234]]), id);
+  for (const [x, y] of [[720.4, 259], [728, 253], [747, 243.4]] as const) cliff.add('void', roundArch(x, y, 3.6, 4.8), id);
+  const church = new Row(0.12);
+  block(church, 733, 272, 21, 14.6, { tone: 's1', side: 'L', sideW: 2.6, stop: id, cornice: 0 });
+  church.add('dome', poly([[730.8, 257.8], [734.4, 250.6], [752.6, 250.6], [756.2, 257.8]]), id);
+  for (const x of [738.4, 743.4, 748.4]) church.add('domeRib', rect(x, 251, 0.7, 6.6), id);
+  for (const x of [738.4, 743.6, 748.8]) church.add('window', roundArch(x, 266, 2.2, 4.2), id);
+  const yard = new Row(0.08);
+  block(yard, 716, 272, 19, 8.6, { tone: 's3', side: 'L', sideW: 1.8, stop: id });
+  for (const x of [720, 725, 730]) yard.add('void', roundArch(x, 272, 3.2, 5.4), id);
+  yard.add('s0', roundArch(757, 272, 9.4, 15), id);
+  yard.add('void', roundArch(759.2, 270, 5, 9.6), id);
+  yard.add('bare', poly([[760.8, 264.4], [762.6, 264.4], [763.6, 268], [759.8, 268]]), id);
+  yard.add('bare', rect(761, 251.4, 1.4, 6), id);
+  yard.add('bare', rect(759.6, 252.9, 4.2, 1.4), id);
+  return [cliff, church, yard];
+}
+
+/** Gırnavaz: kentin kuzeyindeki yuvarlak höyük; tepesinde Mir Osman ile Zeyneb'in mezarları. */
+function mound(): Row[] {
+  const id = 'girnavaz-hoyugu';
+  const [x, y] = [592, 338];
+  const hill = new Row(0.16);
+  hill.add('plain', `M${x - 50} ${y}C${x - 43} ${y - 12} ${x - 32} ${y - 24} ${x - 17} ${y - 27.6}C${x - 6} ${y - 29.8} ${x + 8} ${y - 29.6} ${x + 18} ${y - 27}C${x + 33} ${y - 22.6} ${x + 44} ${y - 11} ${x + 50} ${y}z`, id);
+  for (const [dy, l, r] of [[-22, -24, 25], [-16, -32, 33], [-10, -39, 40]] as const) hill.add('plainDark', cut([[x + l, y + dy + 1.6], [x + l * 0.4, y + dy - 0.4], [x + r * 0.3, y + dy - 0.6], [x + r, y + dy + 1.4]], 2.2), id);
+  const graves = new Row(0.08);
+  for (const dx of [-12, -4.2, 4.6, 12.4]) graves.add('trunk', rect(x + dx - 0.5, y - 39.6, 1, 11.6), id);
+  graves.add('water', rect(x - 9.8, y - 32.8, 8.6, 5), id);
+  graves.add('water', rect(x + 1.6, y - 33.2, 8.8, 5.2), id);
+  graves.add('dome', poly([[x - 15.6, y - 39], [x - 14.6, y - 41.6], [x + 16, y - 43], [x + 16.8, y - 40]]), id);
+  return [hill, graves];
+}
+
+/** Kentin güneyinde, sınırın iki çiti arasında kalan beş antik sütun. */
+function columns(): Row[] {
+  const id = 'nusaybin-suriye-siniri';
+  const [left, y] = [558, 404];
+  const row = new Row(0);
+  const column = (dx: number, w: number, h: number, capital = 0) => {
+    const x = left + dx;
+    row.add('s1', poly([[x - w / 2, y], [x - w * 0.42, y - h], [x + w * 0.42, y - h], [x + w / 2, y]]), id);
+    row.add('sideR', poly([[x + w * 0.14, y], [x + w * 0.12, y - h], [x + w * 0.42, y - h], [x + w / 2, y]]), id);
+    if (capital) row.add('s2', poly([[x - w * 0.46, y - h], [x - w * 0.8, y - h - capital], [x + w * 0.8, y - h - capital], [x + w * 0.46, y - h]]), id);
+    row.add('edge', rect(x - w * (capital ? 0.86 : 0.6), y - h - capital - 0.9, w * (capital ? 1.72 : 1.2), 1.3), id);
+  };
+  column(0, 6.8, 22);
+  column(12.4, 5.2, 20.6, 5);
+  column(21.6, 3.4, 17);
+  column(29, 4.6, 19.4, 4.6);
+  column(40.6, 5, 19.4, 4.6);
+  row.add('s0', rect(left + 26, y - 29.6, 18, 4.8), id);
+  const wire = new Row(0);
+  for (const dx of [-7, 6, 18, 34, 47]) wire.add('ink', rect(left + dx, y - 7.6, 0.9, 8.8), id);
+  for (const dy of [-6.2, -3]) {
+    wire.add('ink', cut([[left - 9, y + dy], [left + 10, y + dy + 0.5], [left + 28, y + dy - 0.2], [left + 50, y + dy + 0.2]], 0.7), id);
+    for (let x = left - 4; x < left + 48; x += 5.6) wire.add('ink', `${cut([[x - 0.9, y + dy - 1.1], [x + 0.9, y + dy + 1.4]], 0.5)}${cut([[x + 0.9, y + dy - 1.1], [x - 0.9, y + dy + 1.4]], 0.5)}`, id);
+  }
+  return [row, wire];
+}
+
 function build(): Scene {
   const rnd = seeded(359);
 
@@ -276,7 +367,7 @@ function build(): Scene {
   cypress(garden, 240, 397, 30, 'kultur-inanc-parki');
   for (const [x, r] of [[24, 14], [50, 11], [78, 9], [8, 10]] as const) tree(garden, rnd, x, 398, r);
   palm(garden, 62, 399, 46);
-  for (const [x, r] of [[462, 8], [520, 9], [584, 11], [742, 10], [766, 13]] as const) tree(garden, rnd, x, x > 700 ? 394 : 396, r);
+  for (const [x, r] of [[462, 8], [520, 9], [742, 10], [766, 13]] as const) tree(garden, rnd, x, x > 700 ? 394 : 396, r);
 
   // Suyun kırışıkları.
   for (let i = 0; i < 40; i++) {
@@ -291,7 +382,8 @@ function build(): Scene {
   teaTable(garden, 512, 405, 0.95);
   teaTable(garden, 46, 407, 0.9);
 
-  const order = [hills, back, mid, park, ground, shops, water, front, ruins, garden, stones, sky];
+  const north = seeded(33);
+  const order = [hills, ...village(north), ...monastery(), ...mound(), back, mid, park, ground, shops, water, front, ruins, garden, ...columns(), stones, sky];
   return {
     width: W,
     height: H,
@@ -304,6 +396,10 @@ function build(): Scene {
       'guzel-ticaret': { x: 550, y: 330 },
       'cagcag-deresi': { x: 636, y: 340 },
       beyazsu: { x: 676, y: 278 },
+      'girnavaz-hoyugu': { x: 592, y: 312 },
+      kalecik: { x: 593, y: 228 },
+      'mor-evgin-manastiri': { x: 744, y: 258 },
+      'nusaybin-suriye-siniri': { x: 578, y: 390 },
     },
     layers: [
       { depth: 0.35, shapes: far.shapes() },

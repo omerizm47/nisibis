@@ -18,7 +18,7 @@ function aspectOf(source: ImageSourcePropType): number {
 function Credited({ image, width, height, index, total, side = 'right' }: { image: PlaceImageEntry; width: number; height: number; index: number; total: number; side?: 'left' | 'right' }) {
   const { t } = useTranslation();
   const s = useStyles();
-  const { credit, license, sourceUrl } = image;
+  const { credit, license, sourceUrl, drawn } = image;
   return (
     <View style={{ width, height }}>
       <Photo source={image.source} style={{ width, height }} label={t('place.photoOf', { index, total })} />
@@ -32,7 +32,7 @@ function Credited({ image, width, height, index, total, side = 'right' }: { imag
           accessibilityRole={sourceUrl ? 'link' : undefined}
           style={[s.credit, side === 'left' ? s.left : s.right]}
         >
-          {license ? t('place.credit', { credit, license }) : t('place.creditOnly', { credit })}
+          {drawn ? t('place.drawn') : license ? t('place.credit', { credit, license }) : t('place.creditOnly', { credit })}
         </Txt>
       ) : null}
     </View>

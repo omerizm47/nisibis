@@ -89,7 +89,8 @@ for (const city of CITIES) {
     for (const p of places) {
       const text = own.places[p.id];
       if (!text?.name || !text.what || !text.short) fail(`place "${p.id}" needs name, what and short in src/i18n/content.${lang}.json`);
-      if (p.visit?.exteriorOnly && !(text?.warnings?.length && text.viewLabel)) fail(`place "${p.id}" cannot be entered, so it needs warnings and viewLabel in content.${lang}.json`);
+      if (p.visit?.storyOnly && !(text?.warnings?.length && text.story?.length)) fail(`place "${p.id}" is only read about, so it needs warnings and story in content.${lang}.json`);
+      else if (p.visit?.exteriorOnly && !p.visit.storyOnly && !(text?.warnings?.length && text.viewLabel)) fail(`place "${p.id}" cannot be entered, so it needs warnings and viewLabel in content.${lang}.json`);
     }
     for (const r of routes) if (!own.routes[r.id]?.title || !own.routes[r.id].description) fail(`route "${r.id}" has no title or description in content.${lang}.json`);
     for (const t of tasks) if (!own.tasks[t.id]?.title || !own.tasks[t.id].description) fail(`task "${t.id}" has no title or description in content.${lang}.json`);
@@ -112,7 +113,12 @@ for (const city of CITIES) {
     if (!v || typeof v !== 'object') fail(`place "${p.id}" -> "visit" is missing`);
     else {
       if (v.viewFrom && !ids.has(v.viewFrom)) fail(`place "${p.id}" -> viewFrom "${v.viewFrom}" does not exist`);
-      if (v.exteriorOnly && !(v.viewFrom && v.viewLabel)) fail(`place "${p.id}" -> exteriorOnly needs viewFrom and viewLabel, directions must not lead to its gate`);
+      // Gidilmeyen yere yol tarifi, rota ve bakis noktasi verilmez.
+      if (v.storyOnly) {
+        if (!v.exteriorOnly || !p.safetyNotes.length) fail(`place "${p.id}" -> storyOnly needs exteriorOnly and safetyNotes`);
+        if (v.viewFrom || v.byCar) fail(`place "${p.id}" -> storyOnly place must not send anyone there, remove viewFrom and byCar`);
+        for (const r of routes) if (r.poiIds?.includes(p.id)) fail(`route "${r.id}" goes to "${p.id}", which must not be visited`);
+      } else if (v.exteriorOnly && !(v.viewFrom && v.viewLabel)) fail(`place "${p.id}" -> exteriorOnly needs viewFrom and viewLabel, directions must not lead to its gate`);
       if (v.byCar && !new RegExp(`'${p.id}': \\d+,`).test(pathSrc)) fail(`place "${p.id}" has no driving distance, run scripts/generate-paths.mjs`);
       for (const d of [...(v.closedDays ?? []), ...(v.quietDays ?? [])]) {
         if (!Number.isInteger(d) || d < 0 || d > 6) fail(`place "${p.id}" -> weekday must be 0..6, got ${d}`);
@@ -173,7 +179,10 @@ for (const city of CITIES) {
       }
       // Uygulama kunyesi bos olan gorselin atif satirini hic cizmiyor, yani eksik
       // atif ekranda gorunmez. Yayin oncesi kapatilmasi gereken bir bosluk.
-      if (!p.imageCredit) {
+      // Bu uygulama icin cizilen resmin lisansi ve kaynagi yoktur.
+      if (p.drawn) {
+        if (p.imageLicense || p.imageSourceUrl) fail(`place "${p.id}" -> a drawing made for the app has no licence or source`);
+      } else if (!p.imageCredit) {
         warn(`place "${p.id}" -> paketlenmis gorseli var ama imageCredit BOS (${files[0]})`);
       } else if (!p.imageLicense || !p.imageSourceUrl) {
         warn(`place "${p.id}" -> "${p.imageCredit}" icin lisans ya da kaynak adresi eksik`);

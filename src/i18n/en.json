@@ -39,7 +39,8 @@
     "closedNow": "Closed now",
     "opensAt": "Opens {{time}}",
     "openUntil": "Last entry {{time}}",
-    "quietToday": "Most shops closed today"
+    "quietToday": "Most shops closed today",
+    "story": "Not a place to visit. Read its story."
   },
   "place": {
     "century": "{{count}}th century",
@@ -72,7 +73,10 @@
     "takes": "about {{count}} min",
     "headscarf": "Women cover their hair",
     "mosque": "Visit outside prayer times",
-    "church": "No visits during services"
+    "church": "No visits during services",
+    "askFirst": "Not certain, ask before you go",
+    "askOffice": "Call the Mardin tourism office: +90\u00A0482\u00A0280\u00A013\u00A000",
+    "drawn": "Drawn for this app"
   },
   "days": [
     "Sunday",
@@ -102,7 +106,9 @@
     "firstIdea": "A good place to start",
     "nextIdea": "This could be next",
     "syria": "SYRIA",
-    "drive": "{{distance}} by car from {{city}}"
+    "drive": "{{distance}} by car from {{city}}",
+    "read": "Read the story",
+    "askFirst": "ask first if it is open"
   },
   "routes": {
     "title": "How much time do you have?",
@@ -453,6 +459,7 @@
     "date": "Built",
     "time": "Visit",
     "way": "Getting there",
+    "where": "Where",
     "today": "Today",
     "hours": "Hours",
     "closed": "Closed",
@@ -467,7 +474,9 @@
     "resetConfirm": "Clear",
     "markNext": "Done, next stop",
     "painted": "Visited, and coloured in on the drawing.",
-    "done": "Visited"
+    "done": "Visited",
+    "read": "I’ve read it",
+    "paintedRead": "Read, and coloured in on the drawing."
   },
   "places": {
     "seen": "You have seen {{count}} of {{total}} places. Each one you visit gets its colour in the drawing.",
@@ -476,7 +485,8 @@
     "byCar": "Out of town, by car",
     "none": "Nothing found. Try another word.",
     "notHere": "Not in {{city}}, but there is one in the other city.",
-    "fresh": "There are {{total}} places. Each one you visit gets its colour in the drawing."
+    "fresh": "There are {{total}} places. Each one you visit gets its colour in the drawing.",
+    "toRead": "To read, not to visit"
   },
   "missions": {
     "one": "Mission",

@@ -39,6 +39,12 @@ export async function openDirections(coord: LatLng, travel: Travel): Promise<voi
   }
 }
 
+/** Saatleri belli olmayan yeri sormak için Mardin İl Kültür ve Turizm Müdürlüğü’nü arar. */
+export function callTourismOffice(): void {
+  // Telefon edemeyen cihazda sessizce yok sayılır; numara ekranda yazılıdır.
+  Linking.openURL('tel:+904822801300').catch(() => {});
+}
+
 /** Sistem paylaşım sayfasını açar. İptal/hata durumunda sessizce yok sayılır. */
 export async function shareContent(message: string, title?: string): Promise<void> {
   try {

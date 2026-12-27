@@ -183,6 +183,24 @@ export const PRINTS: Record<CityId, CityPrint> = {
         light: { box: [517, 350.5, 53.3, 53.3], source: require('../../assets/images/prints/light-guzel-ticaret.webp') },
       },
       {
+        id: 'nusaybin-suriye-siniri', x: 578, y: 420,
+        day: { box: [547.3, 402.5, 63, 35], source: require('../../assets/images/prints/day-nusaybin-suriye-siniri.webp') },
+        gold: { box: [547.3, 402.5, 63, 35], source: require('../../assets/images/prints/gold-nusaybin-suriye-siniri.webp') },
+        light: { box: [548, 403.3, 61.5, 33.5], source: require('../../assets/images/prints/light-nusaybin-suriye-siniri.webp') },
+      },
+      {
+        id: 'girnavaz-hoyugu', x: 592, y: 342,
+        day: { box: [546, 323.3, 91.8, 47.3], source: require('../../assets/images/prints/day-girnavaz-hoyugu.webp') },
+        gold: { box: [546, 323.3, 91.8, 47.3], source: require('../../assets/images/prints/gold-girnavaz-hoyugu.webp') },
+        light: { box: [547, 324, 89.8, 45.8], source: require('../../assets/images/prints/light-girnavaz-hoyugu.webp') },
+      },
+      {
+        id: 'kalecik', x: 593, y: 258,
+        day: { box: [551.8, 244.3, 77, 48], source: require('../../assets/images/prints/day-kalecik.webp') },
+        gold: { box: [551.8, 244.3, 77, 48], source: require('../../assets/images/prints/gold-kalecik.webp') },
+        light: { box: [552.5, 245, 75.3, 46.5], source: require('../../assets/images/prints/light-kalecik.webp') },
+      },
+      {
         id: 'cagcag-deresi', x: 636, y: 370,
         day: { box: [601.8, 379.5, 68.5, 18.5], source: require('../../assets/images/prints/day-cagcag-deresi.webp') },
         gold: { box: [601.8, 379.5, 68.5, 18.5], source: require('../../assets/images/prints/gold-cagcag-deresi.webp') },
@@ -193,6 +211,12 @@ export const PRINTS: Record<CityId, CityPrint> = {
         day: { box: [633.3, 334.3, 93.8, 54.3], source: require('../../assets/images/prints/day-beyazsu.webp') },
         gold: { box: [633.3, 334.3, 93.8, 54.3], source: require('../../assets/images/prints/gold-beyazsu.webp') },
         light: { box: [633.3, 334.8, 93.3, 53], source: require('../../assets/images/prints/light-beyazsu.webp') },
+      },
+      {
+        id: 'mor-evgin-manastiri', x: 744, y: 288,
+        day: { box: [711.8, 257.8, 65.5, 46.3], source: require('../../assets/images/prints/day-mor-evgin-manastiri.webp') },
+        gold: { box: [711.8, 257.8, 65.5, 46.3], source: require('../../assets/images/prints/gold-mor-evgin-manastiri.webp') },
+        light: { box: [712.5, 258.8, 64, 44.8], source: require('../../assets/images/prints/light-mor-evgin-manastiri.webp') },
       },
     ],
   },

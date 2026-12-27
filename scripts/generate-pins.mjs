@@ -50,7 +50,11 @@ const NAMES = {
   'kultur-inanc-parki': { tr: ['Kültür İnanç', 'Parkı'], en: ['Culture and', 'Faith Park'], ar: ['حديقة الثقافة', 'والإيمان'] },
   'kacakcilar-carsisi': { tr: ['Kaçakçılar', 'Çarşısı'], en: ['Smugglers’', 'Bazaar'], ar: ['سوق', 'المهربين'] },
   'guzel-ticaret': { tr: ['Güzel', 'Züccaciye'], en: ['Güzel', 'Züccaciye'], ar: ['Güzel', 'Züccaciye'] },
-  beyazsu: { tr: ['Beyazsu'], en: ['Beyazsu'], ar: ['بياض سو'] },
+  beyazsu: { tr: ['Beyazsu'], en: ['Beyazsu'], ar: ['بياض سو'], far: [11, -49] },
+  'girnavaz-hoyugu': { tr: ['Gırnavaz'], en: ['Girnavaz'], ar: ['تل كرنواز'], far: [-7, -70] },
+  kalecik: { tr: ['Kalecik'], en: ['Kalecik'], ar: ['قلعه جك'], far: [-13, -96] },
+  'mor-evgin-manastiri': { tr: ['Mor Evgin'], en: ['Mor Evgin', 'Monastery'], ar: ['دير مار', 'أوكين'], far: [-17, -20] },
+  'nusaybin-suriye-siniri': { tr: ['Suriye', 'Sınırı'], en: ['Syrian', 'Border'], ar: ['الحدود', 'السورية'], under: { tr: ['girilmez'], en: ['no entry'], ar: ['الدخول ممنوع'] }, warn: true },
 
   // Sehirlerin altinda, burada yasayan oteki dillerdeki adlari.
   mardin: { tr: ['Mardin'], en: ['Mardin'], ar: ['ماردين'], size: 21, under: { tr: ['Mêrdîn', 'ماردين', 'syriac'], en: ['Mêrdîn', 'ماردين', 'syriac'], ar: ['Mardin', 'Mêrdîn', 'syriac'] } },

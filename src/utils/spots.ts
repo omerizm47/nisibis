@@ -63,6 +63,19 @@ export function poseOf(spot: Pick<Spot, 'kind' | 'z0' | 'pin'>, z: number, far: 
   };
 }
 
+/**
+ * Açığa kaydırılmış resimden noktasına inen çizginin resim tarafındaki ucu, noktaya göre. Resim yukarıdaysa
+ * çizgi adın kutusuna değdiği yerde biter, yazının üstünden geçmez.
+ */
+export function threadEnd({ name }: Pick<Spot, 'name'>, { dx, dy, scale }: Pose): [number, number] {
+  'worklet';
+  if (dy >= 0) return [dx, dy];
+  const bottom = dy + name[1] * scale;
+  const beside = 1 - ((name[0] / 2) * scale + 3) / Math.max(1, Math.abs(dx));
+  const t = Math.max(0, beside, Math.min(1, -bottom / 6));
+  return [dx * t, Math.min(0, bottom) * t];
+}
+
 /** Resmin ve adının ekrandaki kutusu, noktasına göre: [sol, üst, sağ, alt]. */
 export function boxOf({ pin, name }: Pick<Spot, 'pin' | 'name'>, pose: Pose): [number, number, number, number] {
   'worklet';

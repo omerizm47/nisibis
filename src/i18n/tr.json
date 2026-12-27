@@ -39,7 +39,8 @@
     "closedNow": "Şu an kapalı",
     "opensAt": "Açılış {{time}}",
     "openUntil": "Son giriş {{time}}",
-    "quietToday": "Bugün çoğu dükkân kapalı"
+    "quietToday": "Bugün çoğu dükkân kapalı",
+    "story": "Gidilmez, hikâyesi okunur"
   },
   "place": {
     "century": "{{count}}. yüzyıl",
@@ -68,7 +69,10 @@
     "takes": "yaklaşık {{count}} dk",
     "headscarf": "Kadınlar başını örter",
     "mosque": "Namaz vakti dışında gezilir",
-    "church": "Ayin sırasında gezilmez"
+    "church": "Ayin sırasında gezilmez",
+    "askFirst": "Kesin değil, gitmeden sor",
+    "askOffice": "Turizm Müdürlüğü’nü ara: 0482\u00A0280\u00A013\u00A000",
+    "drawn": "Bu uygulama için çizildi"
   },
   "days": [
     "Pazar",
@@ -98,7 +102,9 @@
     "firstIdea": "Buradan başlayabilirsin",
     "nextIdea": "Sırada burası olabilir",
     "syria": "SURİYE",
-    "drive": "{{city}}’den arabayla {{distance}}"
+    "drive": "{{city}}’den arabayla {{distance}}",
+    "read": "Hikâyesini oku",
+    "askFirst": "açık mı, gitmeden sor"
   },
   "routes": {
     "title": "Ne kadar vaktin var?",
@@ -443,6 +449,7 @@
     "date": "Yapım",
     "time": "Gezmesi",
     "way": "Ulaşım",
+    "where": "Yeri",
     "today": "Bugün",
     "hours": "Saatler",
     "closed": "Kapalı",
@@ -457,7 +464,9 @@
     "resetConfirm": "Sil",
     "markNext": "Gezdim, sıradaki",
     "painted": "Gezdin, şehrin resminde boyandı.",
-    "done": "Gezdim"
+    "done": "Gezdim",
+    "read": "Okudum",
+    "paintedRead": "Okudun, şehrin resminde boyandı."
   },
   "places": {
     "seen": "{{total}} yerden {{count}} tanesini gezdin. Gezdiğin her yer resimde renklenir.",
@@ -466,7 +475,8 @@
     "byCar": "Şehir dışında, arabayla",
     "none": "Bulamadık. Başka bir sözcük dene.",
     "notHere": "{{city}}’de yok, ama öteki şehirde var.",
-    "fresh": "{{total}} yer var. Gezdiğin her yer resimde renklenir."
+    "fresh": "{{total}} yer var. Gezdiğin her yer resimde renklenir.",
+    "toRead": "Gidilmez, okunur"
   },
   "missions": {
     "one": "Görev",
