@@ -141,6 +141,11 @@
     "hourWord_one": "hour",
     "hourWord_other": "hours"
   },
+  "partner": {
+    "supportedBy": "With the support of NUSTOD",
+    "fullName": "Nusaybin Tourism Enterprises\nand Hoteliers Association",
+    "tagline": "A city on the border,\ntourism at its heart"
+  },
   "settings": {
     "title": "Settings",
     "language": "Language",

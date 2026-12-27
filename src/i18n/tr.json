@@ -131,6 +131,11 @@
     "difficulty_zor": "Yolu yorucu.",
     "hourWord": "saat"
   },
+  "partner": {
+    "supportedBy": "NUSTOD desteğiyle",
+    "fullName": "Nusaybin Turizm İşletmeleri ve\nOtelciler Derneği",
+    "tagline": "Sınırda bir şehir,\nmerkezde bir turizm"
+  },
   "settings": {
     "title": "Ayarlar",
     "language": "Dil",

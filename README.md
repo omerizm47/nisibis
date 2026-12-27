@@ -355,5 +355,9 @@ değildir: Kültür İnanç Parkı'nın fotoğrafı Sinan Doğan'a aittir, Kaça
 Züccaciye kayıtlarında ise künye alanı boştur ve bu durumda uygulama künye satırını hiç
 göstermez. Bu iki kayda fotoğraf eklenirken künyesinin de girilmesi gerekir.
 
+Nisibis, Nusaybin Turizm İşletmeleri ve Otelciler Derneği'nin (NUSTOD) desteğiyle hazırlanır. Bu destek üç
+yerde yazar: açılışta, ilk ekranda haritanın altında ve Ayarlar'da (`src/components/PartnerCredit.tsx`). Amblem
+derneğindir (`assets/nustod.webp`), renkleri değiştirilmez.
+
 Harita verisi © OpenStreetMap contributors (ODbL). Süryanice, Ermenice ve Yunanca şehir adlarının
 çizgileri Noto Sans'tan alınmıştır (SIL Open Font License 1.1).

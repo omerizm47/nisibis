@@ -5,6 +5,8 @@ export { LeadPhoto, PhotoStrip } from './Gallery';
 export { Fold } from './Fold';
 export { Header, HEADER } from './Header';
 export { Icon } from './Icon';
+export { Opening } from './Opening';
+export { PartnerCredit } from './PartnerCredit';
 export { PictureMap } from './PictureMap';
 export type { MapSpot, PictureMapHandle } from './PictureMap';
 export { PinPicture } from './PinPicture';

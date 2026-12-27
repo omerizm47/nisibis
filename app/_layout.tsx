@@ -14,7 +14,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { ErrorBoundary } from '@/components';
+import { ErrorBoundary, Opening } from '@/components';
 import {
   CityProvider, LocationProvider, OnboardingProvider, ProgressProvider, useFrame, WalkProvider,
 } from '@/hooks';
@@ -42,7 +42,10 @@ export default function RootLayout() {
 
   const ready = fontsLoaded && languageReady;
   useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
+    if (!ready) return;
+    // Bunu Opening kendi resmi hazır olunca yapar; sayfa açılamayıp hata ekranı gelirse burada yapılır.
+    const timer = setTimeout(() => void SplashScreen.hideAsync(), 800);
+    return () => clearTimeout(timer);
   }, [ready]);
 
   if (!ready) return null;
@@ -60,6 +63,7 @@ export default function RootLayout() {
                     <WalkProvider>
                       <Frame>
                         <Screens />
+                        <Opening />
                       </Frame>
                     </WalkProvider>
                   </ProgressProvider>

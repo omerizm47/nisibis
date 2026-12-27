@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ROUTE_PATHS } from '@/art/paths';
 import {
-  Button, Header, HEADER, PictureMap, PinPicture, PlaceCard, RoadSign, Txt, WhereAmI, Words, type CardRole, type PictureMapHandle,
+  Button, Header, HEADER, PartnerCredit, PictureMap, PinPicture, PlaceCard, RoadSign, Txt, WhereAmI, Words, type CardRole, type PictureMapHandle,
 } from '@/components';
 import { cityOf } from '@/data/cities';
 import {
@@ -55,15 +55,18 @@ export default function MapScreen() {
   const [tall, setTall] = useState(0);
   const size = useMemo<Size | null>(() => (tall ? { width: frame.width, height: tall, text: fontScale } : null), [frame.width, tall, fontScale]);
   const [card, setCard] = useState(186);
+  const [foot, setFoot] = useState(insets.bottom + 84);
   const [pickedId, setPicked] = useState<string | null>(null);
   const [where, setWhere] = useState<CityId | null>(welcome ? null : cityId);
   const mapRef = useRef<PictureMapHandle>(null);
+  /** İlk ekrandan şehre geçilen an. */
+  const leftWelcome = useRef(0);
 
   const top = insets.top + HEADER;
   const greeting = insets.top + 170;
   // Levha ile konum düğmesi hiçbir yerin adını örtmesin.
   const inset = useMemo(() => ({ top, bottom: card + 70 }), [top, card]);
-  const wide = useMemo(() => ({ top: welcome ? greeting : top, bottom: welcome ? insets.bottom + 16 : 70 }), [welcome, greeting, top, insets.bottom]);
+  const wide = useMemo(() => ({ top: welcome ? greeting : top, bottom: welcome ? foot + 16 : 70 }), [welcome, greeting, top, foot]);
   const layout = useMapLayout(size, inset, wide, isSeen, welcome);
 
   // Kartta hangi yer durur: dokunulan, yoksa yanında olunan, yoksa rotadaki sıradaki, yoksa öneri.
@@ -108,6 +111,7 @@ export default function MapScreen() {
         // Karşılandığı dil kalıcı olsun; kaydedilmezse sonraki açılışta eski kullanıcı sanılıp Türkçeye döner.
         void setAppLanguage(i18n.language as AppLanguage);
         markComplete();
+        leftWelcome.current = Date.now();
       }
       goTown(id);
       return;
@@ -128,6 +132,12 @@ export default function MapScreen() {
       setPicked(null);
     }
   };
+
+  // İlk ekrandan çıkınca sekmeler gelir ve harita kısalır; şehir yeni boyda yeniden ortalanmazsa üstteki resim kesilir.
+  useEffect(() => {
+    if (layout && Date.now() - leftWelcome.current < 1500) mapRef.current?.fly(layout.home[cityId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout?.home]);
 
   // Başka sayfadan "haritada göster" denince o yere gider. ts, aynı yer ikinci kez istenince de çalışsın diye.
   useEffect(() => {
@@ -234,7 +244,13 @@ export default function MapScreen() {
           <WhereAmI onFound={(at) => mapRef.current?.fly(lookAt(toWorld(at), Math.max(layout.home[cityId].z * 1.8, 0.3), inset))} />
         </Animated.View>
       )}
-      <Txt v="tiny" c="ink3" maxFontSizeMultiplier={1} style={[s.credit, { bottom: showCard ? card - 1 : welcome ? insets.bottom : 0 }]}>{MAP_ATTRIBUTION}</Txt>
+      <Txt v="tiny" c="ink3" maxFontSizeMultiplier={1} style={[s.credit, { bottom: showCard ? card - 1 : welcome ? foot - 1 : 0 }]}>{MAP_ATTRIBUTION}</Txt>
+
+      {welcome ? (
+        <View style={[s.foot, { paddingBottom: insets.bottom + 14 }]} onLayout={(e) => setFoot(Math.round(e.nativeEvent.layout.height))}>
+          <PartnerCredit at="foot" />
+        </View>
+      ) : null}
 
       {showCard && shown ? (
         <PlaceCard
@@ -273,6 +289,7 @@ const useStyles = makeStyles((c) => ({
   end: { alignSelf: 'center' },
   tools: { position: 'absolute', left: gutter, right: gutter, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 10, pointerEvents: 'box-none' },
   credit: { position: 'absolute', right: 0, paddingHorizontal: 5, paddingVertical: 1, fontSize: 10.5, lineHeight: 14, backgroundColor: c.ground, pointerEvents: 'none' },
+  foot: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: gutter, paddingTop: 14, backgroundColor: c.ground, borderTopWidth: 1.5, borderTopColor: c.ink },
   finished: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   done: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: 12, paddingHorizontal: gutter, paddingVertical: 18, backgroundColor: c.ground, borderTopWidth: 1.5, borderTopColor: c.ink },
 }));

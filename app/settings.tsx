@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Section, TopBar, Txt, Words } from '@/components';
+import { Button, PartnerCredit, Section, TopBar, Txt, Words } from '@/components';
 import { CITIES, CITY_IDS } from '@/data/cities';
 import { useCity, useContent, useLocation, useProgress, useStatusBar } from '@/hooks';
 import { setAppLanguage } from '@/i18n';
@@ -80,6 +80,10 @@ export default function SettingsScreen() {
           <Txt v="read">{t('settings.aboutBody')}</Txt>
           <Button label={t('settings.privacy')} kind="link" onPress={() => router.push('/privacy')} />
           <Txt v="small" c="ink3">{t('settings.version', { version: Constants.expoConfig?.version ?? '' })}</Txt>
+        </Section>
+
+        <Section title={t('partner.supportedBy')}>
+          <PartnerCredit at="about" />
         </Section>
 
         <Section title={t('settings.drawing')}>
