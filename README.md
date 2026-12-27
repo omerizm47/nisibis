@@ -154,7 +154,9 @@ Google ya da Apple haritası, anahtar, hesap ve internet gerekmez.
   arabayla gidilenleri karayollarından bulur, haritaya basar ve yolun uzunluğunu yazar. Ekrandaki mesafeler budur.
   Askerî alana giren sokaklar ağda yoktur; kalenin ayağı bakış noktasından başlar.
 - **Ne kadar yaklaşılır**: çizim nerede ne kadar ayrıntılıysa o kadar (`PictureMap.tsx` içindeki `MOST`).
-- **Hız**: kaydırırken yalnızca iki katman kımıldar, resimlerin yeri ancak yakınlık değişince hesaplanır.
+- **iPhone**: `scale` ile yüzde ikiye inen bir katmandaki görsel iPhone'da hiç çizilmez; Android ve tarayıcı bunu
+  göstermez. Paftalar bu yüzden tek tek, `scaleX` ve `scaleY` ile küçülür.
+- **Hız**: kaydırırken yalnızca iki katman kımıldar, paftaların ve resimlerin yeri ancak yakınlık değişince hesaplanır.
   Bellekte yalnızca yakındaki paftalar ile bakılan şehrin resimleri durur.
 
 ---

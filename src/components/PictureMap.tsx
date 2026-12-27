@@ -121,7 +121,7 @@ interface PictureMapProps {
  * Uygulamanın kendi haritası: basılmış paftalar ve üstünde duran yapılar. Parmakla kaydırılır,
  * iki parmakla ya da çift dokunuşla yaklaşılır. Telefonda ve tarayıcıda aynı koddur.
  *
- * Kaydırırken yalnızca iki katman kımıldar: paftalar ve resimler. Resimlerin tek tek yeri
+ * Kaydırırken yalnızca iki katman kımıldar: paftalar ve resimler. Her birinin tek tek yeri
  * yalnızca yakınlık değişince hesaplanır; eski telefonlarda da akıcı kalması buna bağlıdır.
  */
 export const PictureMap = forwardRef<PictureMapHandle, PictureMapProps>(function PictureMap(
@@ -326,10 +326,7 @@ export const PictureMap = forwardRef<PictureMapHandle, PictureMapProps>(function
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
-  const land = useAnimatedStyle(() => ({
-    transform: [{ translateX: size.width / 2 - x.value * z.value }, { translateY: size.height / 2 - y.value * z.value }, { scale: z.value }],
-  }));
-  const pictures = useAnimatedStyle(() => ({
+  const moving = useAnimatedStyle(() => ({
     transform: [{ translateX: size.width / 2 - x.value * z.value }, { translateY: size.height / 2 - y.value * z.value }],
   }));
 
@@ -348,7 +345,7 @@ export const PictureMap = forwardRef<PictureMapHandle, PictureMapProps>(function
     <GestureDetector gesture={Gesture.Simultaneous(drag, pinch, tap, twice)}>
       <View collapsable={false} {...westToEast} style={[styles.box, westToEastStyle, { backgroundColor: night ? '#271812' : '#EFE4CE' }]}>
         <View ref={box} style={StyleSheet.absoluteFill} />
-        <Animated.View style={[styles.layer, land]}>
+        <Animated.View style={[styles.layer, moving]}>
           {sheets.map((s) => <Sheet key={s.id} sheet={s} source={night ? s.night : s.day} fade={s.id.includes('-old') ? SHEET_FADE.sharp : SHEET_FADE[s.kind]} out={s.kind === 'region' ? REGION_OUT : null} z={z} />)}
           {(['far', 'mid', 'town', 'near'] as const).map((k) => {
             const s = path?.[k];
@@ -358,7 +355,7 @@ export const PictureMap = forwardRef<PictureMapHandle, PictureMapProps>(function
           {close ? sheets.map((s) => (s.names ? <Sheet key={`${s.id}-names`} sheet={s} source={night ? s.names.night : s.names.day} fade={SHEET_FADE.names} z={z} /> : null)) : null}
         </Animated.View>
         {/* Dokunuşları harita karşılar; ekran okuyucuyla gezen parmağı ise resimlerin kendisi. */}
-        <Animated.View style={[styles.pictures, { pointerEvents: reading ? 'box-none' : 'none' }, pictures]}>
+        <Animated.View style={[styles.pictures, { pointerEvents: reading ? 'box-none' : 'none' }, moving]}>
           <Country at={SYRIA} z={z}>{t('map.syria')}</Country>
           {standing.map((s) => (s.kind === 'city' && (s.pin.shift || s.pin.near) ? <Thread key={s.id} spot={s} z={z} fit={fit} far={far} color={night ? '#F6E7C9' : '#2B1A10'} paper={night ? '#271812' : '#F8F0DE'} /> : null))}
           {standing.map((s, i) => (
@@ -381,16 +378,25 @@ interface SheetProps {
   z: SharedValue<number>;
 }
 
-/** Düzleme serili bir görsel. */
+/**
+ * Düzleme serili bir görsel. iPhone, `scale` ile yüzde ikiye inen bir katmanın içindeki görseli hiç çizmez. Bu yüzden
+ * paftalar küçültülmüş bir katmanda durmaz: her biri kendisi, `scale` ile değil iki yönde ayrı ayrı küçülür.
+ */
 const Sheet = memo(function Sheet({ sheet, source, fade, out = null, z }: SheetProps) {
   const [w, h] = [sheet.px[0] / 3, sheet.px[1] / 3];
-  const shown = useAnimatedStyle(() => ({ opacity: (fade ? ramp(z.value, fade[0], fade[1]) : 1) * (out ? 1 - ramp(z.value, out[0], out[1]) : 1) }));
+  const laid = useAnimatedStyle(() => {
+    const k = (sheet.w * z.value) / w;
+    return {
+      opacity: (fade ? ramp(z.value, fade[0], fade[1]) : 1) * (out ? 1 - ramp(z.value, out[0], out[1]) : 1),
+      transform: [{ translateX: sheet.x * z.value }, { translateY: sheet.y * z.value }, { scaleX: k }, { scaleY: k }],
+    };
+  });
   return (
     <Animated.Image
       source={only3x(source)}
       fadeDuration={0}
       resizeMethod="scale"
-      style={[styles.sheet, { width: w + 0.4, height: h + 0.4, transform: [{ translateX: sheet.x }, { translateY: sheet.y }, { scale: sheet.w / w }] }, shown]}
+      style={[styles.sheet, { width: w + 0.4, height: h + 0.4 }, laid]}
     />
   );
 });
@@ -501,7 +507,7 @@ const origin = 'left top' as const;
 
 const styles = StyleSheet.create({
   box: { flex: 1, overflow: 'hidden' },
-  layer: { position: 'absolute', left: 0, top: 0, width: 1, height: 1, transformOrigin: origin, pointerEvents: 'none' },
+  layer: { position: 'absolute', left: 0, top: 0, width: 1, height: 1, pointerEvents: 'none' },
   pictures: { position: 'absolute', left: -REACH, top: -REACH, width: REACH * 2, height: REACH * 2 },
   sheet: { position: 'absolute', left: 0, top: 0, transformOrigin: origin },
   spot: { position: 'absolute' },
